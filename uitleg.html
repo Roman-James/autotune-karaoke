@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ableton en autotune instellen</title>
+<link rel="icon" href="icoon.svg">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body class="uitleg">
+<nav><a href="./">karaoke</a><a href="#geluid">geluid</a><a href="#midi">koppelen</a><a href="#tpain">t-pain</a><a href="#meten">meten</a><a href="#feest">feest</a><a href="#toetsen">toetsen</a></nav>
+<article>
+<h1>ableton en auto-tune</h1>
+<p class="onder">De muziek komt uit Chrome, de stem gaat door Ableton</p>
+<hr>
+<p>Chrome en Ableton gebruiken allebei je audio-interface, dus je hoeft geen geluid om te leiden. Haal de muziek niet door Ableton, want dan loopt hij achter op de tekst.</p>
+
+<h2 id="geluid">geluid aansluiten</h2>
+<ol>
+<li>Sluit de microfoon en de speakers aan op je audio-interface. Bluetooth-speakers zijn te traag voor live zingen.</li>
+<li>Kies op je Mac bij Systeeminstellingen, Geluid je audio-interface als uitvoer. Chrome speelt dan daarover.</li>
+<li>Kies in Ableton bij Settings, Audio dezelfde interface als input en output. Zet de Buffer Size op 128 samples, of op 64 als dat zonder gekraak kan.</li>
+<li>Zet Auto-Tune Artist op een <b>audiotrack</b>, dus niet op een MIDI-track. Kies bij Audio From je microfooningang en zet Monitor op In.</li>
+<li>Zet in de voorkeuren van Auto-Tune (het tandwiel) Use Low Latency aan.</li>
+</ol>
+
+<h2 id="midi">toonsoort vanzelf laten omzetten</h2>
+<p>Eén keer instellen, daarna gaat Auto-Tune bij elk nummer mee. De website houdt de noten van de toonsoort vast als midi en Auto-Tune stemt alleen op die noten.</p>
+<ol>
+<li>Open op je Mac de app Audio-MIDI-configuratie. Kies Venster, Toon MIDI-studio, dubbelklik op IAC Driver en vink aan dat het apparaat online is.</li>
+<li>Zet in Ableton bij Settings, Link/Tempo/MIDI bij de IAC Driver onder Input het vakje Track aan.</li>
+<li>Maak een MIDI-track. Kies bij MIDI From de IAC Driver en zet Monitor op In.</li>
+<li>Kies op diezelfde MIDI-track bij MIDI To de audiotrack met je microfoon, en in het vakje daaronder Auto-Tune Artist.</li>
+<li>Zet in Auto-Tune de weergave op Advanced. Zet bij MIDI <b>Target Notes</b> en <b>All Octaves</b> aan. Laat Scale op Chromatic staan.</li>
+<li>Klik op het karaokescherm op Koppel Auto-Tune en sta midi toe in Chrome.</li>
+<li>Test het: zing terwijl je op het karaokescherm zelf een andere toonsoort kiest. Je hoort de stem naar andere noten springen.</li>
+</ol>
+<p>Is de toonsoort van een nummer nog onbekend, dan stuurt de site alle twaalf noten. Hoor je de stem zonder effect, dan komen er geen noten binnen. Controleer dan stap 2 tot en met 4 en klik nog een keer op Auto-Tune gekoppeld.</p>
+<p>Lukt het koppelen niet, laat Target Notes dan uit en kies Key en Scale met de hand. Ze staan altijd groot in beeld.</p>
+
+<h2 id="tpain">het t-pain-geluid</h2>
+<ul>
+<li>Zet Retune Speed op 0. Op 20 klinkt het al een stuk natuurlijker.</li>
+<li>Laat Flex-Tune, Humanize en Natural Vibrato op 0.</li>
+<li>Zet Classic aan voor het geluid van Auto-Tune 5.</li>
+<li>Kies bij Input Type de stem die erbij past, bijvoorbeeld Alto/Tenor voor een gemengd gezelschap.</li>
+</ul>
+
+<h2 id="meten">de toonsoort meten</h2>
+<ol>
+<li>Klik op het karaokescherm op Meter aanzetten. Kies dit tabblad en zet het delen van het geluid aan. Er wordt niets opgenomen of verstuurd.</li>
+<li>Na ongeveer 20 seconden muziek staat de toonsoort vast. Hij wordt onthouden voor de volgende keer.</li>
+<li>Klik 's middags op Soundcheck. Dan speelt hij van elk nummer een stuk en meet hij alles alvast. Reken op ongeveer een uur voor de hele lijst, door de reclame.</li>
+<li>Klinkt het niet goed, kies dan zelf een toonsoort in het menu. Sommige nummers gaan halverwege omhoog, zoals Livin' on a Prayer.</li>
+</ol>
+
+<h2 id="feest">tijdens het feest</h2>
+<ul>
+<li>Houd de microfoon achter de speakers, anders gaat hij rondzingen.</li>
+<li>Zet de slaapstand van je Mac uit en zet Niet storen aan.</li>
+<li>YouTube toont vaak reclame voor een nummer. Druk dus al op start terwijl de zanger naar voren loopt. Met YouTube Premium, ingelogd in dezelfde Chrome, hoort die reclame weg te blijven.</li>
+</ul>
+
+<h2 id="toetsen">sneltoetsen</h2>
+<ul>
+<li><b>Spatie</b> start het nummer of pauzeert het</li>
+<li><b>/</b> zoekt een nummer, Enter zet het bovenste in de rij</li>
+<li><b>N</b> gaat naar de volgende</li>
+<li><b>F</b> is groot scherm</li>
+</ul>
+</article>
+</body>
+</html>

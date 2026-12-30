@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autotune Karaoke</title>
+<meta name="description" content="Karaoke met wachtrij, telefoons en de toonsoort voor je autotune.">
+<link rel="icon" href="icoon.svg">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body class="bediening">
+<header id="menu">
+  <i class="pijl" aria-hidden="true"></i>
+  <h1>Autotune Karaoke</h1>
+  <button id="scherm">Groot scherm</button>
+  <button id="soundcheck">Soundcheck</button>
+  <a href="uitleg.html" target="_blank">Ableton-uitleg</a>
+  <button id="leeg">Nieuwe avond</button>
+  <span id="klok"></span>
+</header>
+
+<aside id="kast">
+  <h2>Nummers</h2>
+  <label class="wie">Wie zingt?<input id="wie" maxlength="24" autocomplete="off" placeholder="mag leeg blijven"></label>
+  <div id="kiezer"></div>
+</aside>
+
+<main>
+  <div id="podium">
+    <div id="speler"></div>
+    <section id="tussen">
+      <canvas id="golf" aria-hidden="true"></canvas>
+      <div class="kaart">
+        <p id="t-boven"></p>
+        <h2 id="t-naam"></h2>
+        <p id="t-nummer"></p>
+        <p id="t-let"></p>
+        <button id="t-start" class="knop groot">Start het nummer</button>
+      </div>
+    </section>
+  </div>
+  <div id="balk">
+    <div id="toon">
+      <span id="toon-kop"></span>
+      <strong id="toon-naam">–</strong>
+      <span id="toon-bron"></span>
+    </div>
+    <div class="toonknoppen">
+      <button id="koppel" class="knop stil"><i class="lampje"></i><span>Koppel Auto-Tune</span></button>
+      <button id="meter" class="knop stil"><i class="lampje"></i><span>Meter aanzetten</span></button>
+      <select id="toon-kies" aria-label="Toonsoort zelf kiezen"></select>
+    </div>
+    <div class="spelknoppen">
+      <button id="pauze" class="knop stil">Pauze</button>
+      <button id="opnieuw" class="knop stil">Opnieuw</button>
+      <button id="volgende" class="knop">Volgende</button>
+    </div>
+  </div>
+</main>
+
+<aside id="zij">
+  <h2>Wachtrij</h2>
+  <ol id="rij"></ol>
+  <section id="gasten">
+    <a id="qr" target="_blank" title="Open de telefoonpagina"></a>
+    <p><b>Scan en vraag een nummer aan</b><span id="lijnstatus">Verbinden…</span></p>
+  </section>
+</aside>
+
+<footer id="voet"><i class="pijl" aria-hidden="true"></i><p id="strook"></p></footer>
+<div id="toost" role="status"></div>
+
+<script src="lib/mqtt.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="nummers.js"></script>
+<script src="kern.js"></script>
+<script src="toonsoort.js"></script>
+<script src="midi.js"></script>
+<script src="golf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

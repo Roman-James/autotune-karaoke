@@ -9,73 +9,115 @@
 <link rel="stylesheet" href="stijl.css">
 </head>
 <body class="bediening">
-<header id="menu">
-  <i class="pijl" aria-hidden="true"></i>
-  <h1>Autotune Karaoke</h1>
-  <button id="scherm">Groot scherm</button>
-  <button id="soundcheck">Soundcheck</button>
-  <a href="uitleg.html" target="_blank">Ableton-uitleg</a>
-  <button id="leeg">Nieuwe avond</button>
-  <span id="klok"></span>
-</header>
-
-<aside id="kast">
-  <h2>Nummers</h2>
-  <label class="wie">Wie zingt?<input id="wie" maxlength="24" autocomplete="off" placeholder="mag leeg blijven"></label>
-  <div id="kiezer"></div>
-</aside>
-
 <main>
   <div id="podium">
     <div id="speler"></div>
     <section id="tussen">
       <canvas id="golf" aria-hidden="true"></canvas>
       <div class="kaart">
-        <p id="t-boven"></p>
-        <h2 id="t-naam"></h2>
-        <p id="t-nummer"></p>
-        <p id="t-let"></p>
-        <button id="t-start" class="knop groot">Start het nummer</button>
+        <div>
+          <p id="t-boven"></p>
+          <h2 id="t-naam"></h2>
+          <p id="t-nummer"></p>
+          <p id="t-let"></p>
+          <button id="t-start" class="knop groot">Start het nummer</button>
+        </div>
+        <div id="t-qr"></div>
       </div>
     </section>
   </div>
   <div id="balk">
-    <div id="toon">
-      <span id="toon-kop"></span>
-      <strong id="toon-naam">–</strong>
-      <span id="toon-bron"></span>
+    <details id="toon">
+      <summary title="Toonsoort aanpassen">
+        <span id="toon-kop"></span>
+        <strong id="toon-naam">–</strong>
+        <span id="toon-bron"></span>
+      </summary>
+      <div class="uitklap">
+        <label>Zelf kiezen<select id="toon-kies"></select></label>
+        <button id="meter" class="knop stil">Meter aanzetten</button>
+        <button id="opnieuw-sturen" class="knop stil">Stuur opnieuw naar Auto-Tune</button>
+      </div>
+    </details>
+    <canvas id="stem" hidden role="img" aria-label="Live microfoon: signaal en noot"></canvas>
+    <div id="instellen">
+      <button id="micknop" class="knop stil">Toon microfoon</button>
+      <button id="koppel" class="knop stil">Koppel Auto-Tune</button>
     </div>
-    <div class="toonknoppen">
-      <button id="koppel" class="knop stil"><i class="lampje"></i><span>Koppel Auto-Tune</span></button>
-      <button id="meter" class="knop stil"><i class="lampje"></i><span>Meter aanzetten</span></button>
-      <select id="toon-kies" aria-label="Toonsoort zelf kiezen"></select>
-    </div>
-    <div class="spelknoppen">
-      <button id="pauze" class="knop stil">Pauze</button>
-      <button id="opnieuw" class="knop stil">Opnieuw</button>
-      <button id="volgende" class="knop">Volgende</button>
+    <div class="regel">
+      <div class="spelknoppen">
+        <button id="pauze" class="knop stil">Pauze</button>
+        <button id="volgende" class="knop">Volgende</button>
+      </div>
+      <div class="schuif"><button id="demp" title="Muziek dempen" aria-pressed="false">Muziek</button><input id="volume" type="range" min="0" max="100" aria-label="Muziekvolume"></div>
+      <div class="schuif" id="stemregel" hidden><span>Stem</span><input id="stemvolume" type="range" min="0" max="127" aria-label="Stemvolume in Ableton"></div>
+      <button id="effect" class="knop stil" hidden aria-pressed="true">Autotune aan</button>
     </div>
   </div>
 </main>
 
 <aside id="zij">
-  <h2>Wachtrij</h2>
-  <ol id="rij"></ol>
+  <header>
+    <h1>Autotune Karaoke</h1>
+    <details id="menu">
+      <summary>Menu</summary>
+      <div class="uitklap">
+        <button id="scherm">Groot scherm</button>
+        <button id="opnieuw">Nummer opnieuw starten</button>
+        <button id="mickeuze">Microfoon kiezen</button>
+        <button id="stemkoppel">Stemvolume uit Ableton tonen</button>
+        <button id="soundcheck">Soundcheck</button>
+        <button id="sleutelknop">YouTube-zoeken instellen</button>
+        <a href="uitleg.html" target="_blank">Ableton-uitleg</a>
+        <button id="leeg">Nieuwe avond</button>
+      </div>
+    </details>
+  </header>
+  <div id="kiezer"></div>
+  <section id="wachtrij">
+    <h2>Wachtrij</h2>
+    <ol id="rij"></ol>
+  </section>
   <section id="gasten">
     <a id="qr" target="_blank" title="Open de telefoonpagina"></a>
     <p><b>Scan en vraag een nummer aan</b><span id="lijnstatus">Verbinden…</span></p>
   </section>
 </aside>
 
-<footer id="voet"><i class="pijl" aria-hidden="true"></i><p id="strook"></p></footer>
+<dialog id="sleutelvak">
+  <form method="dialog">
+    <h2>YouTube-zoeken instellen</h2>
+    <p>Hiervoor geeft Google je een gratis sleutel. Dat hoeft maar één keer.</p>
+    <ol>
+      <li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Open de YouTube Data API</a>, maak een project als hij daarom vraagt en klik op Enable.</li>
+      <li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Open Credentials</a> en kies Create credentials, API key.</li>
+      <li>Beperk de sleutel tot de YouTube Data API v3 en tot de website <code id="adres"></code></li>
+      <li>Plak de sleutel hier.</li>
+    </ol>
+    <input id="sleutel" autocomplete="off" spellcheck="false" aria-label="YouTube-sleutel" placeholder="AIza…">
+    <p class="melding" role="status"></p>
+    <p class="klein">De sleutel blijft in deze browser. Je kunt er 100 keer per dag mee zoeken.</p>
+    <div class="rijtje"><button id="sleutel-op" class="knop" value="op">Test en bewaar</button><button class="knop stil" value="nee" formnovalidate>Sluiten</button></div>
+  </form>
+</dialog>
+<dialog id="micvak">
+  <form method="dialog">
+    <h2>Microfoon kiezen</h2>
+    <p>Kies je audio-interface. Dit is alleen voor het beeld, het geluid blijft via Ableton lopen.</p>
+    <select id="miclijst" aria-label="Microfoon"></select>
+    <div class="rijtje"><button class="knop">Klaar</button><button id="micuit" class="knop stil">Microfoon uit</button></div>
+  </form>
+</dialog>
 <div id="toost" role="status"></div>
 
 <script src="lib/mqtt.min.js"></script>
 <script src="lib/qrcode.js"></script>
 <script src="nummers.js"></script>
 <script src="kern.js"></script>
+<script src="youtube.js"></script>
 <script src="toonsoort.js"></script>
 <script src="midi.js"></script>
+<script src="stem.js"></script>
 <script src="golf.js"></script>
 <script src="app.js"></script>
 </body>

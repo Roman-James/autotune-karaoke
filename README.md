@@ -11,14 +11,13 @@ Karaoke met een wachtrij, telefoons en Auto-Tune dat vanzelf de goede toonsoort 
 1. Zoek een nummer en klik erop. Het komt in de wachtrij. Gasten scannen de QR-code en doen het op hun telefoon.
 2. Druk op de spatiebalk om te starten.
 3. Koppel Auto-Tune Artist één keer via Ableton. Daarna gaat de toonsoort bij elk nummer mee. Zie de [uitleg](https://roman-james.github.io/autotune-karaoke/uitleg.html).
+4. Zet je microfoon aan om live te zien wat je zingt en op welke noot Auto-Tune het zet.
 
 Wie nog niet heeft gezongen, komt eerder aan de beurt dan iemand die al geweest is.
 
-## Nummers
+## Zoeken
 
-De lijst staat in `nummers.js`. De video's komen van YouTube en mogen op andere sites spelen. Bijna alles van Sing King en KaraFun mag dat niet, en de site zegt dat ook als iemand zo'n link plakt.
-
-De toonsoorten in de lijst zijn schattingen. Met de meter of de soundcheck luistert de site naar het eigen tabblad en meet hij de toonsoort echt.
+In `nummers.js` staan 377 karaokevideo's die op andere sites mogen spelen. Voor al het andere zoekt de site op YouTube. Daarvoor is een gratis sleutel van Google nodig, die je in het menu invult. De sleutel blijft in je browser en staat niet in deze repository.
 
 ## Techniek
 

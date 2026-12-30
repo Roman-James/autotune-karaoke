@@ -51,7 +51,7 @@ class Lijn {
     this.clients = SERVERS.map(url => {
       const c = mqtt.connect(url, { clientId: 'ak' + nieuwId(12), reconnectPeriod: 2500, connectTimeout: 8000, keepalive: 25 });
       c.on('connect', () => {
-        c.subscribe(this.basis + luisterNaar);
+        for (const l of [].concat(luisterNaar)) c.subscribe(this.basis + l);
         if (this.laatste) c.publish(...this.laatste);
         this.meld();
       });
@@ -86,53 +86,75 @@ class Lijn {
   }
 }
 
-// De nummerkiezer, op de telefoon en op het grote scherm hetzelfde.
+// Eén zoekveld voor alles: de vaste lijst, YouTube en geplakte links.
+// opties.zoekYoutube(q) geeft een lijst video's of gooit een Error met een tekst voor de gebruiker.
 const NAMEN = { autotune: 'Autotune-klassiekers', meezingers: 'Meezingers', nederlands: 'Nederlands' };
-function nummerKiezer(plek, opKeuze) {
-  let groep = 'alles';
-  const zoek = maak('input', { type: 'search', placeholder: 'Zoek op nummer of artiest', 'aria-label': 'Zoek een nummer', oninput: teken });
-  const knoppen = maak('div', { class: 'groepen' });
-  for (const [g, naam] of [['alles', 'Alles'], ['autotune', 'Autotune'], ['meezingers', 'Meezingers'], ['nederlands', 'Nederlands']])
-    knoppen.append(maak('button', { type: 'button', 'data-g': g, 'aria-pressed': String(g === groep), onclick: () => {
-      groep = g;
-      for (const b of knoppen.children) b.setAttribute('aria-pressed', String(b.dataset.g === g));
-      teken();
-    } }, naam));
-  const lijst = maak('ul', { class: 'nummers' });
+const plat = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ø]/g, 'o').replace(/\$/g, 's').replace(/[^a-z0-9 ]/g, '');
+for (const n of NUMMERS) n.zoek = ' ' + plat(n.artiest + ' ' + n.titel);
 
-  const link = maak('input', { type: 'url', placeholder: 'Plak hier de YouTube-link', 'aria-label': 'YouTube-link', inputmode: 'url' });
-  const zoekYt = maak('a', { class: 'knop stil', target: '_blank', rel: 'noopener' }, 'Zoek op YouTube');
-  const melding = maak('p', { class: 'melding', role: 'status' });
-  const eigen = maak('form', { class: 'eigen', onsubmit: async e => {
-    e.preventDefault();
-    const vid = videoId(link.value);
-    if (!vid) { melding.textContent = 'Dit is geen link naar een YouTube-video.'; return; }
-    melding.textContent = 'Video controleren…';
-    try {
-      const v = await controleerVideo(vid);
-      if (v.bestaatNiet) { melding.textContent = 'YouTube kan deze video niet vinden.'; return; }
-      if (!v.mag) { melding.textContent = 'Deze video mag niet op andere sites spelen. Dat geldt voor bijna alles van Sing King en KaraFun. Kies een andere versie, bijvoorbeeld van Zoom Karaoke of Party Tyme.'; return; }
-      melding.textContent = ''; link.value = '';
-      opKeuze({ vid, titel: v.titel.slice(0, 90), artiest: '', toon: null });
-    } catch { melding.textContent = 'Geen verbinding met YouTube. Probeer het nog een keer.'; }
-  } },
-    maak('h3', {}, 'Staat het er niet bij?'),
-    maak('p', {}, 'Zoek een karaokeversie op YouTube, kopieer de link en plak hem hier.'),
-    zoekYt, link, maak('button', { class: 'knop' }, 'Gebruik deze video'), melding);
+function zoekInLijst(q) {
+  const woorden = plat(q).split(' ').filter(Boolean);
+  if (!woorden.length) return [];
+  return NUMMERS.map(n => ({ n, p: woorden.reduce((p, w) => p < 0 ? p : n.zoek.includes(' ' + w) ? p + 2 : w.length > 2 && n.zoek.includes(w) ? p + 1 : -1, 0) }))
+    .filter(x => x.p >= 0).sort((a, b) => b.p - a.p).map(x => x.n);
+}
 
-  const plat = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '');
-  function teken() {
-    const q = plat(zoek.value.trim());
-    const gevonden = NUMMERS.filter(n => (groep === 'alles' || n.groep === groep) && plat(n.artiest + ' ' + n.titel).includes(q));
-    let vorige = null;
-    lijst.replaceChildren(...gevonden.flatMap(n => {
-      const kop = n.groep !== vorige && maak('li', { class: 'kop' }, NAMEN[n.groep]);
-      vorige = n.groep;
-      return [kop, maak('li', {}, maak('button', { type: 'button', onclick: () => opKeuze(n) }, maak('b', {}, n.titel), ' ', maak('span', {}, n.artiest)))].filter(Boolean);
-    }));
-    if (!gevonden.length) lijst.append(maak('li', { class: 'leeg' }, 'Niet gevonden in de lijst. Je kunt hieronder zelf een video toevoegen.'));
-    zoekYt.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent((zoek.value.trim() + ' karaoke zoom').trim());
+function nummerKiezer(plek, opKeuze, { zoekYoutube, bladeren = false, vanzelf = false, opTypen }) {
+  let beurt = 0, wacht;
+  const veld = maak('input', { type: 'search', placeholder: 'Zoek een nummer', 'aria-label': 'Zoek een nummer of plak een YouTube-link', autocomplete: 'off', enterkeyhint: 'search' });
+  const form = maak('form', { class: 'zoekbalk', role: 'search', onsubmit: e => { e.preventDefault(); clearTimeout(wacht); ophalen(); } }, veld, maak('button', { class: 'knop' }, 'Zoek'));
+  const uit = maak('div', { class: 'uitkomst' });
+  plek.replaceChildren(form, uit);
+
+  const rij = n => maak('li', {}, maak('button', { type: 'button', onclick: () => kies(n) },
+    n.beeld && maak('img', { src: n.beeld, alt: '', width: 80, height: 45, loading: 'lazy' }),
+    maak('span', {}, maak('b', {}, n.titel), maak('small', {}, n.artiest || n.kanaal || ''))));
+  function kies(n) { opKeuze(n); }
+  function leeg() { veld.value = ''; teken(); }
+
+  function teken(youtube) {
+    const q = veld.value.trim();
+    opTypen?.(!!q);
+    if (!q) {
+      uit.replaceChildren(...!bladeren ? [] : Object.keys(NAMEN).map(g => maak('details', { class: 'groep' }, maak('summary', {}, NAMEN[g]), maak('ul', { class: 'nummers' }, ...NUMMERS.filter(n => n.groep === g).map(rij)))));
+      return;
+    }
+    const deel = [];
+    const link = videoId(q);
+    const eigen = link ? [] : zoekInLijst(q).slice(0, youtube?.lijst?.length ? 4 : 30);
+    if (eigen.length) deel.push(maak('ul', { class: 'nummers' }, ...eigen.map(rij)));
+    if (youtube?.bezig) deel.push(maak('p', { class: 'hint' }, link ? 'Video controleren…' : 'Zoeken op YouTube…'));
+    else if (youtube?.fout) deel.push(maak('p', { class: 'melding' }, youtube.fout));
+    else if (youtube?.lijst) deel.push(maak('h3', {}, 'YouTube'), youtube.lijst.length ? maak('ul', { class: 'nummers' }, ...youtube.lijst.map(rij)) : maak('p', { class: 'hint' }, 'Geen karaokeversie gevonden die hier mag spelen.'));
+    else if (!link) deel.push(maak('button', { type: 'button', class: 'meer', onclick: ophalen }, `Zoek “${q}” op YouTube`));
+    uit.replaceChildren(...deel);
   }
-  plek.replaceChildren(zoek, knoppen, lijst, eigen);
+
+  async function ophalen() {
+    const q = veld.value.trim(), ik = ++beurt;
+    if (!q) return;
+    teken({ bezig: true });
+    try {
+      const vid = videoId(q);
+      if (vid) {
+        const v = await controleerVideo(vid).catch(() => { throw new Error('Geen verbinding met YouTube. Probeer het nog een keer.'); });
+        if (ik !== beurt) return;
+        if (v.bestaatNiet) throw new Error('YouTube kan deze video niet vinden.');
+        if (!v.mag) throw new Error('Deze video mag niet op andere sites spelen. Dat geldt voor bijna alles van Sing King en KaraFun. Kies een andere versie.');
+        return kies({ vid, titel: v.titel.slice(0, 90), artiest: '' });
+      }
+      const lijst = await zoekYoutube(q);
+      if (ik === beurt) teken({ lijst });
+    } catch (e) { if (ik === beurt) teken({ fout: e.message }); }
+  }
+
+  veld.addEventListener('input', () => {
+    beurt++; clearTimeout(wacht); teken();
+    const q = veld.value.trim();
+    if (videoId(q)) ophalen();
+    // Staat het niet in de vaste lijst, dan zoekt hij na een korte pauze zelf door op YouTube.
+    else if (vanzelf && q.length > 3 && !zoekInLijst(q).length) wacht = setTimeout(ophalen, 1100);
+  });
   teken();
+  return { veld, leeg };
 }

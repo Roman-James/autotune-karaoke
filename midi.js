@@ -3,7 +3,7 @@
 // dus zeven noten vasthouden is hetzelfde als de toonsoort kiezen.
 const LADDER = [0, 2, 4, 5, 7, 9, 11];
 const autotune = {
-  uit: null, aan: [], stand: undefined,
+  uit: null, aan: [], stand: undefined, effect: true,
   async koppel(opVerandering) {
     if (!navigator.requestMIDIAccess) throw new Error('Deze browser kent geen midi. Gebruik Chrome op je Mac.');
     const toegang = await navigator.requestMIDIAccess();
@@ -18,13 +18,19 @@ const autotune = {
   },
   // toon = 0 t/m 11, of null als hij nog onbekend is: dan alle twaalf noten (chromatic).
   zet(toon, opnieuw = false) {
-    if (!this.uit || (toon === this.stand && !opnieuw)) return;
+    this.gewenst = toon;
+    if (!this.uit || !this.effect || (toon === this.stand && !opnieuw)) return;
     const nieuw = toon == null ? [...Array(12).keys()] : LADDER.map(i => (toon + i) % 12);
     // Eerst de nieuwe noten aan, dan pas de oude uit, zodat er nooit nul noten aan staan.
     if (opnieuw) this.stil();
     for (const n of nieuw) if (!this.aan.includes(n)) this.uit.send([0x90, 60 + n, 100]);
     for (const n of this.aan) if (!nieuw.includes(n)) this.uit.send([0x80, 60 + n, 0]);
     this.aan = nieuw; this.stand = toon;
+  },
+  // Zonder noten laat Auto-Tune de stem onbewerkt door. Zo zet je het effect aan en uit.
+  zetEffect(aan) {
+    this.effect = aan;
+    aan ? this.zet(this.gewenst ?? null, true) : this.stil();
   },
   stil() {
     if (!this.uit) return;

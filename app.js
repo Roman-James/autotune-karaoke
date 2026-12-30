@@ -3,6 +3,7 @@ let avond = bewaar.lees('avond', null) || { kamer: nieuwId(8), sleutel: nieuwId(
 let tonen = bewaar.lees('tonen', {});        // gemeten of zelf gekozen toonladders per video
 const zoekers = new Map();                   // wanneer een telefoon voor het laatst zocht
 const gezien = new Set();                    // aanvragen die al verwerkt zijn
+let lijn = null;
 let speler = null, spelerKlaar = false, bezig = false, los = null, check = null;
 
 const kort = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -366,11 +367,13 @@ document.addEventListener('click', e => {
 bezig = false;
 bewaar.zet('avond', avond);
 const adres = new URL('mee.html', location.href); adres.hash = avond.kamer + '.' + avond.sleutel;
-const qr = qrcode(0, 'M'); qr.addData(adres.href); qr.make();
-$('#qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
 $('#qr').href = adres.href;
-$('#t-qr').append($('#qr svg').cloneNode(true), maak('b', {}, 'Scan en zing mee'));
-const lijn = new Lijn(avond.kamer, avond.sleutel, { luisterNaar: 'vraag', opBericht: vanTelefoon, opStatus: ok => { $('#lijnstatus').textContent = ok ? 'Telefoons kunnen meedoen' : 'Geen verbinding, opnieuw proberen…'; } });
+if (window.qrcode) {
+  const qr = qrcode(0, 'M'); qr.addData(adres.href); qr.make();
+  $('#qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  $('#t-qr').append($('#qr svg').cloneNode(true), maak('b', {}, 'Scan en zing mee'));
+} else $('#qr').textContent = 'Telefoonpagina';
+lijn = new Lijn(avond.kamer, avond.sleutel, { luisterNaar: 'vraag', opBericht: vanTelefoon, opStatus: ok => { $('#lijnstatus').textContent = ok ? 'Telefoons kunnen meedoen' : 'Geen verbinding, opnieuw proberen…'; } });
 golf($('#golf'));
 teken(); zend();
 setInterval(zend, 20000);

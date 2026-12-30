@@ -39,6 +39,16 @@ async function controleerVideo(vid) {
 // zodat de avond doorgaat als er een uitvalt. Alles is versleuteld met de sleutel uit de QR-code.
 const SERVERS = window.TESTSERVERS || ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
 
+// Laadt de verbindingscode los van de rest, met nieuwe pogingen. Zo werkt het scherm ook als dit een keer mislukt.
+async function laadMqtt() {
+  for (let poging = 0; !window.mqtt; poging++) {
+    await new Promise(klaar => document.head.append(maak('script', { src: 'lib/mqtt.min.js' + (poging ? '?' + poging : ''), onload: klaar, onerror: klaar })));
+    if (!window.mqtt) await new Promise(r => setTimeout(r, Math.min(15000, 1000 * 2 ** poging)));
+  }
+}
+
+const publiceer = (c, [onderwerp, pakket, opties]) => c.publish(onderwerp, mqtt.Buffer ? mqtt.Buffer.from(pakket) : pakket, opties);
+
 class Lijn {
   constructor(kamer, sleutel, { luisterNaar, opBericht, opStatus }) {
     this.basis = 'autotune-karaoke/' + kamer + '/';
@@ -48,11 +58,12 @@ class Lijn {
       .then(h => crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['encrypt', 'decrypt']))
       .then(k => { this.k = k; });
     this.laatste = null;
-    this.clients = SERVERS.map(url => {
+    this.clients = [];
+    laadMqtt().then(() => { this.clients = SERVERS.map(url => {
       const c = mqtt.connect(url, { clientId: 'ak' + nieuwId(12), reconnectPeriod: 2500, connectTimeout: 8000, keepalive: 25 });
       c.on('connect', () => {
         for (const l of [].concat(luisterNaar)) c.subscribe(this.basis + l);
-        if (this.laatste) c.publish(...this.laatste);
+        if (this.laatste) publiceer(c, this.laatste);
         this.meld();
       });
       c.on('close', () => this.meld());
@@ -69,7 +80,7 @@ class Lijn {
         } catch { /* niet voor ons */ }
       });
       return c;
-    });
+    }); });
   }
   get verbonden() { return this.clients.some(c => c.connected); }
   meld() { this.opStatus?.(this.verbonden); }
@@ -80,9 +91,9 @@ class Lijn {
       new TextEncoder().encode(JSON.stringify({ ...inhoud, _: nieuwId(12) }))));
     const pakket = new Uint8Array(12 + dicht.length);
     pakket.set(iv); pakket.set(dicht, 12);
-    const args = [this.basis + naar, mqtt.Buffer ? mqtt.Buffer.from(pakket) : pakket, { retain: onthoud, qos: 0 }];
+    const args = [this.basis + naar, pakket, { retain: onthoud, qos: 0 }];
     if (onthoud) this.laatste = args;
-    for (const c of this.clients) if (c.connected) c.publish(...args);
+    for (const c of this.clients) if (c.connected) publiceer(c, args);
   }
 }
 

@@ -248,7 +248,7 @@ const geluid = bewaar.lees('geluid', { v: 100, demp: false });
 function zetVolume() {
   bewaar.zet('geluid', geluid);
   $('#volume').value = geluid.v;
-  $('#volume').style.setProperty('--vol', geluid.v + '%');
+  $('#volume').style.setProperty('--vol', (geluid.demp ? 0 : geluid.v) + '%');
   $('#demp').textContent = geluid.demp ? T('Muted', 'Gedempt') : T('Music', 'Muziek');
   $('#demp').setAttribute('aria-pressed', String(geluid.demp));
   if (spelerKlaar) { speler.setVolume(geluid.v); geluid.demp ? speler.mute() : speler.unMute(); }

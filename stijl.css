@@ -64,7 +64,7 @@ label { display: grid; gap: .3rem; }
 .zoekbalk { display: flex; gap: .4rem; flex: none; }
 .zoekbalk input { flex: 1; min-width: 0; }
 .zoekbalk .knop { flex: none; }
-.uitkomst { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--z) transparent; }
+.uitkomst { min-height: 0; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--z) transparent; }
 .uitkomst h3 { margin: .9rem 0 .2rem; color: var(--a); font-size: calc(.95rem * var(--k-maat)); }
 .nummers { list-style: none; margin: 0; padding: 0; }
 .nummers button { width: 100%; display: flex; gap: .6rem; align-items: center; padding: .36rem 0; background: none; border: 0; border-bottom: 1px solid var(--l); box-shadow: 0 1px 0 var(--l2); text-align: left; line-height: 1.25; }
@@ -106,7 +106,7 @@ main { position: relative; min-width: 0; min-height: 0; }
 #menu { position: relative; margin-left: auto; }
 #menu summary { padding-left: .9rem; border-left: 1px solid; line-height: 2.4rem; }
 #kiezer { flex: 1; }
-#kast .groep summary { font-size: calc(.86rem * var(--k-maat)); white-space: nowrap; }
+#kast .groep summary { font-size: calc(.8rem * var(--k-maat)); white-space: nowrap; }
 #kast .uitkomst { flex: 1; margin-top: .4rem; margin-right: -.7rem; padding-right: .7rem; }
 #kast .zoekbalk input { padding-inline: calc(.5rem + var(--rond) * .15); }
 input[type=search]::-webkit-search-cancel-button { display: none; }

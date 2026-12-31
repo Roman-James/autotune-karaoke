@@ -4,7 +4,7 @@ Karaoke with a queue, phones, and Auto-Tune that follows the key of every song.
 
 ![The karaoke screen](docs/scherm.png)
 
-**[Open the karaoke screen](https://roman-james.github.io/autotune-karaoke/)** in Chrome or Brave on a computer. Also available [in Dutch](https://roman-james.github.io/autotune-karaoke/?lang=nl).
+**[Open the karaoke screen](https://roman-james.github.io/autotune-karaoke/)** in Chrome or Brave on a computer. Also available [in Dutch](https://roman-james.github.io/autotune-karaoke/?language=nl).
 
 ## How it works
 

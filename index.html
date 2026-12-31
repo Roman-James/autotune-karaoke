@@ -24,7 +24,7 @@
         <button id="mickeuze" data-nl="Microfoon kiezen">Choose microphone</button>
         <button id="stemkoppel"></button>
         <a id="uitleglink" href="guide.html" target="_blank" data-nl="Ableton-uitleg">Ableton guide</a>
-        <a id="taal" href="?lang=nl" data-nl="English">Nederlands</a>
+        <a id="taal" href="?language=nl" data-nl="English">Nederlands</a>
         <button id="leeg" data-nl="Nieuwe avond">New night</button>
       </div>
     </details>
@@ -50,16 +50,16 @@
 
 <aside id="zij">
   <h2 data-nl="Wachtrij">Queue</h2>
+  <ol id="rij" class="scherm"></ol>
   <div id="spelen">
     <button id="pauze" class="knop"></button>
     <button id="volgende" class="knop"></button>
   </div>
   <div class="schuif"><button id="demp" title="Mute the music" data-nl-tip="Muziek dempen" aria-pressed="false"></button><input id="volume" type="range" min="0" max="100" aria-label="Music volume" data-nl-tip="Muziekvolume"></div>
   <div class="schuif" id="stemregel" hidden><span data-nl="Stem">Voice</span><input id="stemvolume" type="range" min="0" max="127" aria-label="Voice volume in Ableton" data-nl-tip="Stemvolume in Ableton"></div>
-  <ol id="rij" class="scherm"></ol>
   <section id="gasten">
     <a id="qr" target="_blank"></a>
-    <p><b data-nl="Scan en vraag een nummer aan">Scan to request a song</b><span id="lijnstatus" data-nl="Verbinden…">Connecting…</span></p>
+    <p><b data-nl="Scan en vraag een nummer aan">Scan to request a song</b><span id="lijnstatus"></span></p>
   </section>
 </aside>
 

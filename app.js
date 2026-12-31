@@ -255,8 +255,9 @@ function zetVolume() {
   if (spelerKlaar) { speler.setVolume(geluid.v); geluid.demp ? speler.mute() : speler.unMute(); }
 }
 $('#volume').oninput = e => { geluid.v = +e.target.value; geluid.demp = false; zetVolume(); };
-if (TAAL === 'nl') { $('#taal').href = '?lang=en'; $('#uitleglink').href = 'uitleg.html'; }
+if (TAAL === 'nl') { $('#taal').href = '?language=en'; $('#uitleglink').href = 'uitleg.html'; }
 $('#demp').onclick = () => { geluid.demp = !geluid.demp; zetVolume(); };
+zetVolume();
 
 // Stemvolume: stuurt midi-cc 20 op kanaal 16, dat je in Ableton aan de volumeschuif koppelt.
 const stemregel = aan => { $('#stemregel').hidden = !aan; bewaar.zet('stemregel', aan); $('#stemkoppel').textContent = aan ? T('Hide voice volume', 'Stemvolume verbergen') : T('Show Ableton voice volume', 'Stemvolume uit Ableton tonen'); };
@@ -457,14 +458,14 @@ document.addEventListener('click', e => {
 /* ---------- start ---------- */
 bezig = false;
 bewaar.zet('avond', avond);
-const adres = new URL('join.html', location.href); adres.search = TAAL === 'nl' ? '?lang=nl' : '?lang=en'; adres.hash = avond.kamer + '.' + avond.sleutel;
+const adres = new URL('join.html', location.href); adres.search = TAAL === 'nl' ? '?language=nl' : '?language=en'; adres.hash = avond.kamer + '.' + avond.sleutel;
 $('#qr').href = adres.href;
 if (window.qrcode) {
   const qr = qrcode(0, 'M'); qr.addData(adres.href); qr.make();
   $('#qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
   $('#t-qr').append($('#qr svg').cloneNode(true), maak('b', {}, T('Scan to sing', 'Scan en zing mee')));
 } else $('#qr').textContent = T('Phone page', 'Telefoonpagina');
-lijn = new Lijn(avond.kamer, avond.sleutel, { luisterNaar: 'vraag', opBericht: vanTelefoon, opStatus: ok => { $('#lijnstatus').textContent = ok ? T('Phones can join', 'Telefoons kunnen meedoen') : T('No connection, trying again…', 'Geen verbinding, opnieuw proberen…'); } });
+lijn = new Lijn(avond.kamer, avond.sleutel, { luisterNaar: 'vraag', opBericht: vanTelefoon, opStatus: ok => { $('#lijnstatus').textContent = ok ? '' : T('No connection, trying again…', 'Geen verbinding, opnieuw proberen…'); } });
 decor.voeg($('#kast'), 'kolom'); decor.voeg($('#zij'), 'kolom'); decor.voeg($('#balk'), 'plat'); decor.voeg($('#tussen'), 'groot');
 kiesSkin(bewaar.lees('look', 'deck')); decor.loop();
 new ResizeObserver(() => { if (!stem.aan) stem.teken(); }).observe($('#stem'));

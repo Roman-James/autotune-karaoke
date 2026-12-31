@@ -1,7 +1,7 @@
-// Taal: Engels is de standaard, ?lang=nl is Nederlands. De keuze wordt onthouden.
+// Taal: Engels is de standaard, ?language=nl is Nederlands. De keuze wordt onthouden.
 const TAAL = (() => {
-  const q = new URLSearchParams(location.search).get('lang');
-  try { if (q) localStorage.setItem('ak-taal', q); return (q || localStorage.getItem('ak-taal')) === 'nl' ? 'nl' : 'en'; } catch { return q === 'nl' ? 'nl' : 'en'; }
+  const q = new URLSearchParams(location.search).get('language');
+  try { if (q) localStorage.setItem('ak-language', q); return (q || localStorage.getItem('ak-language')) === 'nl' ? 'nl' : 'en'; } catch { return q === 'nl' ? 'nl' : 'en'; }
 })();
 const T = (en, nl) => TAAL === 'nl' ? nl : en;
 if (TAAL === 'nl') {

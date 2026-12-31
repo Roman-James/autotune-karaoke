@@ -116,18 +116,63 @@ const zoekAdres = q => 'https://www.youtube.com/results?search_query=' + encodeU
 // Eén zoekveld voor alles: de vaste lijst, YouTube en geplakte links.
 // opties.openYoutube(q) opent YouTube en geeft een Error-tekst terug als dat niet lukt; opties.uitleg is de hulptekst daarna.
 const NAMEN = { autotune: T('Autotune classics', 'Autotune-klassiekers'), meezingers: T('Sing-alongs', 'Meezingers'), nederlands: T('Dutch', 'Nederlands') };
-const plat = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ø]/g, 'o').replace(/\$/g, 's').replace(/[^a-z0-9 ]/g, '');
-for (const n of NUMMERS) n.zoek = ' ' + plat(n.artiest + ' ' + n.titel);
+const plat = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/\$/g, 's').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// 'AC/DC' en 'Jay-Z' ook aan elkaar vindbaar maken.
+const maakVindbaar = n => {
+  const t = n.artiest + ' ' + n.titel;
+  n.zoek = ' ' + plat(t) + (/\w[-/]\w/.test(t) ? ' ' + plat(t.replace(/[-/]/g, '')) : '');
+  n.kop = plat(n.titel); n.wie = plat(n.artiest);
+  return n;
+};
+NUMMERS.forEach(maakVindbaar);
 
+// De grote lijst: per regel artiest, titel, video en duur, met de bekendste nummers bovenaan.
+// Komt pas na de pagina zelf binnen en wordt in stukjes klaargezet, zodat niets hapert.
+const BIEB = [];
+const biebKlaar = (async () => {
+  if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+  for (let poging = 0; poging < 5; poging++) {
+    try {
+      const r = await fetch('bieb.txt');
+      if (!r.ok) throw 0;
+      const regels = (await r.text()).split('\n');
+      for (let i = 0; i < regels.length;) {
+        for (const eind = performance.now() + 8; i < regels.length && performance.now() < eind; i++) {
+          const [artiest, titel, vid] = regels[i].split('\t');
+          if (vid) BIEB.push(maakVindbaar({ artiest, titel, vid }));
+        }
+        await new Promise(r => setTimeout(r));
+      }
+      return true;
+    } catch { await new Promise(r => setTimeout(r, 2000 * 2 ** poging)); }
+  }
+  return false;
+})();
+
+const VULWOORD = new Set(['the', 'and', 'en', 'n', 'ft', 'feat', 'karaoke']);
 function zoekInLijst(q) {
-  const woorden = plat(q).split(' ').filter(Boolean);
+  const heel = plat(q), alle = heel.split(' ').filter(Boolean), echt = alle.filter(w => !VULWOORD.has(w));
+  const woorden = (echt.length ? echt : alle).map(w => [w, ' ' + w]);
   if (!woorden.length) return [];
-  return NUMMERS.map(n => ({ n, p: woorden.reduce((p, w) => p < 0 ? p : n.zoek.includes(' ' + w) ? p + 2 : w.length > 2 && n.zoek.includes(w) ? p + 1 : -1, 0) }))
-    .filter(x => x.p >= 0).sort((a, b) => b.p - a.p).map(x => x.n);
+  const goed = [], eigen = [];
+  const kijk = n => {
+    let p = 0;
+    for (const [w, begin] of woorden) {
+      if (n.zoek.includes(begin)) p += 2;
+      else if (w.length > 2 && n.zoek.includes(w)) p += 1;
+      else return;
+    }
+    if (n.wie === heel) eigen.push(goed.length); else if (n.kop === heel) p += 3; else if (n.kop.startsWith(heel)) p += 1;
+    goed.push({ n, p });
+  };
+  NUMMERS.forEach(kijk); BIEB.forEach(kijk);
+  // 'queen' is de band, 'hello' is een titel: alleen een artiest met veel nummers gaat voor.
+  for (const i of eigen) goed[i].p += eigen.length > 7 ? 4 : 2;
+  return goed.sort((a, b) => b.p - a.p).map(x => x.n);
 }
 
 function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, magApart = false }) {
-  let beurt = 0, laatste = '', gehad = null;
+  let beurt = 0, laatste = '', gehad = null, toon = 50, stand = {};
   const veld = maak('input', { type: 'search', placeholder: T('Search a song', 'Zoek een nummer'), 'aria-label': T('Search a song or paste a YouTube link', 'Zoek een nummer of plak een YouTube-link'), autocomplete: 'off', enterkeyhint: 'search' });
   const form = maak('form', { class: 'zoekbalk', role: 'search', onsubmit: e => { e.preventDefault(); naarYoutube(); } }, veld, maak('button', { class: 'knop' }, T('Search', 'Zoek')));
   const uit = maak('div', { class: 'uitkomst' });
@@ -137,18 +182,21 @@ function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, ma
   const knop = (tekst, onclick) => maak('button', { type: 'button', class: 'knop breed', onclick }, tekst);
   function leeg() { beurt++; veld.value = ''; teken(); }
 
-  function teken(stand = {}) {
+  function teken(nieuw = {}, meer = 50) {
+    stand = nieuw; toon = meer;
+    const hoog = uit.scrollTop;
     const q = veld.value.trim(), deel = [];
     if (stand.bezig) deel.push(maak('p', { class: 'hint' }, T('Checking the video…', 'Video controleren…')));
     if (stand.fout) deel.push(maak('p', { class: 'melding', role: 'alert' }, stand.fout));
     if (stand.apart) deel.push(knop(T('Add it anyway', 'Toch toevoegen'), () => opKeuze(stand.apart)), maak('p', { class: 'hint' }, T('It will open in its own window when it\'s their turn.', 'Hij opent in een eigen venster als het zover is.')));
     if (stand.open) deel.push(maak('p', { class: 'hint' }, uitleg), knop(T('Paste link', 'Plak link'), plakken));
     else if (q && !stand.bezig) deel.push(knop(T('Search on YouTube', 'Zoek op YouTube'), naarYoutube));
-    const eigen = q && !videoId(q) ? zoekInLijst(q).slice(0, 30) : [];
-    if (eigen.length) deel.push(maak('ul', { class: 'nummers' }, ...eigen.map(rij)));
+    const eigen = q && !videoId(q) ? zoekInLijst(q) : [];
+    if (eigen.length) deel.push(maak('ul', { class: 'nummers' }, ...eigen.slice(0, toon).map(rij)));
+    if (eigen.length > toon) deel.push(knop(T('Show more', 'Meer tonen'), () => teken(stand, toon + 100)));
     if (!q && bladeren) deel.push(...Object.keys(NAMEN).map((g, i) => maak('details', { class: 'groep', open: !i && !stand.open }, maak('summary', {}, NAMEN[g]), maak('ul', { class: 'nummers' }, ...NUMMERS.filter(n => n.groep === g).map(rij)))));
     uit.replaceChildren(...deel);
-    uit.scrollTop = 0;
+    uit.scrollTop = meer > 50 ? hoog : 0;
   }
 
   // Moet direct in de klik gebeuren, anders houdt de browser het venster tegen.
@@ -186,5 +234,11 @@ function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, ma
   }
   veld.addEventListener('input', () => { beurt++; teken(); if (videoId(veld.value)) uitLink(veld.value); });
   teken();
+  biebKlaar.then(() => {
+    if (!BIEB.length) return;
+    const aantal = (Math.floor((BIEB.length + NUMMERS.length) / 1000) * 1000).toLocaleString(T('en-US', 'nl-NL'));
+    veld.placeholder = T(`Search ${aantal} songs`, `Zoek in ${aantal} nummers`);
+    if (veld.value.trim() && !stand.bezig && !stand.fout) teken(stand);
+  });
   return { veld, leeg, uitLink, kijkKlembord, sla: t => { gehad = videoId(t) || gehad; } };
 }

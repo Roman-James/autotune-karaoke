@@ -17,7 +17,7 @@ Anyone who hasn't sung yet goes before people who already had a turn.
 
 ## Search
 
-`nummers.js` holds 377 karaoke videos that are allowed to play on other sites. For anything else, press Enter: YouTube opens in its own window with your search. Drag a video onto the karaoke page, or copy its link and go back. No key and no daily limit. The site checks right away whether the video may play here.
+The list holds about 82,500 songs, and each video was checked on 31 December 2026 to be allowed to play on other sites. `nummers.js` has the 377 picks you can browse, `bieb.txt` has the other 82,157 (artist, title, video, seconds, best known first). For anything else, press Enter: YouTube opens in its own window with your search. Drag a video onto the karaoke page, or copy its link and go back. No key and no daily limit. The site checks right away whether the video may play here.
 
 ## Tech
 

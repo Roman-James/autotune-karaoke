@@ -116,38 +116,51 @@ const zoekAdres = q => 'https://www.youtube.com/results?search_query=' + encodeU
 // Eén zoekveld voor alles: de vaste lijst, YouTube en geplakte links.
 // opties.openYoutube(q) opent YouTube en geeft een Error-tekst terug als dat niet lukt; opties.uitleg is de hulptekst daarna.
 const plat = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/\$/g, 's').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-// 'AC/DC' en 'Jay-Z' ook aan elkaar vindbaar maken.
-const maakVindbaar = n => {
-  const t = n.artiest + ' ' + n.titel;
-  n.zoek = ' ' + plat(t) + (/\w[-/]\w/.test(t) ? ' ' + plat(t.replace(/[-/]/g, '')) : '');
-  n.kop = plat(n.titel); n.wie = plat(n.artiest);
-  return n;
-};
-for (const n of NUMMERS) maakVindbaar(n).l = LABELS[n.vid] || '';
+// Voor snel zoeken staat elk stukje van de lijst als één lange tekst klaar, met per nummer een regel ' titel \t artiest \t extra'.
+const ZOEKTEKST = [];
+function maakVindbaar(nummers) {
+  const plek = new Int32Array(nummers.length + 1); let s = '';
+  nummers.forEach((n, i) => {
+    plek[i] = s.length;
+    const t = n.artiest + ' ' + n.titel;
+    // 'AC/DC' en 'Jay-Z' ook aan elkaar vindbaar maken.
+    s += ' ' + plat(n.titel) + ' \t ' + plat(n.artiest) + ' \t' + (/\w[-/]\w/.test(t) ? ' ' + plat(t.replace(/[-/]/g, '')) : '') + '\n';
+  });
+  plek[nummers.length] = s.length;
+  ZOEKTEKST.push({ s, plek, nummers });
+}
+for (const n of NUMMERS) n.l = LABELS[n.vid] || '';
+maakVindbaar(NUMMERS);
 
 // De grote lijst: per regel artiest, titel, video en labels, met de bekendste nummers bovenaan.
-// Komt pas na de pagina zelf binnen en wordt in stukjes klaargezet, zodat niets hapert.
+// Komt pas na de pagina zelf binnen en wordt in stukjes klaargezet, zodat niets hapert. De minder bekende helft volgt daarna.
 const BIEB = [];
 let biebBinnen = false;
-const biebKlaar = (async () => {
-  if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+async function haalBieb(bestand) {
   for (let poging = 0; poging < 5; poging++) {
     try {
-      const r = await fetch('bieb.txt');
+      const r = await fetch(bestand);
       if (!r.ok) throw 0;
       const regels = (await r.text()).split('\n');
-      for (let i = 0; i < regels.length;) {
-        for (const eind = performance.now() + 8; i < regels.length && performance.now() < eind; i++) {
-          const [artiest, titel, vid, l = ''] = regels[i].split('\t');
-          if (vid) BIEB.push(maakVindbaar({ artiest, titel, vid, l }));
+      for (let i = 0; i < regels.length; i += 1500) {
+        const deel = [];
+        for (const regel of regels.slice(i, i + 1500)) {
+          const [artiest, titel, vid, l = ''] = regel.split('\t');
+          if (vid) deel.push({ artiest, titel, vid, l });
         }
+        maakVindbaar(deel); BIEB.push(...deel);
         await new Promise(r => setTimeout(r));
       }
       return true;
     } catch { await new Promise(r => setTimeout(r, 2000 * 2 ** poging)); }
   }
   return false;
+}
+const biebKlaar = (async () => {
+  if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }));
+  return haalBieb('bieb.txt');
 })();
+const biebHelemaal = biebKlaar.then(() => haalBieb('bieb2.txt'));
 
 const VULWOORD = new Set(['the', 'and', 'en', 'n', 'ft', 'feat', 'karaoke']);
 // Elk nummer heeft labels: een kleine letter voor de taal, een cijfer voor de jaren, hoofdletters voor de categorieën.
@@ -168,21 +181,27 @@ const lijn2 = naam => { const s = maak('span', { class: 'teken', 'aria-hidden': 
 
 function zoekInLijst(q, past = () => true) {
   const heel = plat(q), alle = heel.split(' ').filter(Boolean), echt = alle.filter(w => !VULWOORD.has(w));
-  const woorden = (echt.length ? echt : alle).map(w => [w, ' ' + w]);
+  const woorden = (echt.length ? echt : alle).sort((a, b) => b.length - a.length);
   if (!woorden.length) return [];
-  const goed = [], eigen = [];
-  const kijk = n => {
-    if (!past(n)) return;
-    let p = 0;
-    for (const [w, begin] of woorden) {
-      if (n.zoek.includes(begin)) p += 2;
-      else if (w.length > 2 && n.zoek.includes(w)) p += 1;
-      else return;
+  const goed = [], eigen = [], eerst = woorden[0], naald = eerst.length > 2 ? eerst : ' ' + eerst;
+  // Het langste woord wijst de regels aan, de andere woorden hoeven alleen daar te kloppen.
+  for (const { s, plek, nummers } of ZOEKTEKST) {
+    for (let p = s.indexOf(naald), i = 0; p >= 0; p = s.indexOf(naald, plek[i + 1])) {
+      if (p >= plek[i + 1]) { let a = i + 1, z = nummers.length; while (z - a > 1) { const m = (a + z) >> 1; if (plek[m] <= p) a = m; else z = m; } i = a; }
+      const kop = s.startsWith(heel, plek[i] + 1), precies = kop && s[plek[i] + 1 + heel.length] === ' ' && s[plek[i] + 2 + heel.length] === '\t';
+      if (goed.length > 2e4 && !precies || !past(nummers[i])) continue;   // bij één letter past bijna alles
+      const regel = s.slice(plek[i], plek[i + 1]);
+      let punten = 0;
+      for (const w of woorden) {
+        if (regel.includes(' ' + w)) punten += 2;
+        else if (w.length > 2 && regel.includes(w)) punten += 1;
+        else { punten = -1; break; }
+      }
+      if (punten < 0) continue;
+      if (regel.includes('\t ' + heel + ' \t')) eigen.push(goed.length); else if (precies) punten += 3; else if (kop) punten += 1;
+      goed.push({ n: nummers[i], p: punten });
     }
-    if (n.wie === heel) eigen.push(goed.length); else if (n.kop === heel) p += 3; else if (n.kop.startsWith(heel)) p += 1;
-    goed.push({ n, p });
-  };
-  NUMMERS.forEach(kijk); BIEB.forEach(kijk);
+  }
   // 'queen' is de band, 'hello' is een titel: alleen een artiest met veel nummers gaat voor.
   for (const i of eigen) goed[i].p += eigen.length > 7 ? 4 : 2;
   return goed.sort((a, b) => b.p - a.p).map(x => x.n);
@@ -290,14 +309,15 @@ function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, ma
   veld.addEventListener('keydown', e => { if (e.key === 'Escape' && veld.value) { e.preventDefault(); e.stopImmediatePropagation(); wissen(); } });
   veld.addEventListener('input', () => { beurt++; teken(); if (videoId(veld.value)) uitLink(veld.value); });
   teken();
-  biebKlaar.then(() => {
+  function lijstErbij() {
     biebBinnen = true;
     if (!BIEB.length) return teken(stand);
     tel();
-    if (!veld.value.trim() && !stand.bezig && !stand.fout) { const hoog = uit.scrollTop; teken(stand, toon); uit.scrollTop = hoog; }
+    const hoog = uit.scrollTop;
+    if (!stand.bezig && !stand.fout && !stand.open) { teken(stand, toon); uit.scrollTop = hoog; }
     const aantal = (Math.floor((BIEB.length + NUMMERS.length) / 1000) * 1000).toLocaleString(T('en-US', 'nl-NL'));
     veld.placeholder = T(`${aantal} songs`, `${aantal} nummers`);
-    if (veld.value.trim() && !stand.bezig && !stand.fout) teken(stand);
-  });
+  }
+  biebKlaar.then(lijstErbij); biebHelemaal.then(lijstErbij);
   return { veld, leeg, uitLink, kijkKlembord, sla: t => { gehad = videoId(t) || gehad; } };
 }

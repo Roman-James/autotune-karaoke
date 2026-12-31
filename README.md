@@ -17,7 +17,7 @@ Anyone who hasn't sung yet goes before people who already had a turn.
 
 ## Search
 
-The list holds about 133,200 songs, and each video was checked on 31 December 2026 to be allowed to play on other sites. `groepen.js` has 19 categories with hand-picked favourites and a label per song, `nummers.js` has well-known songs with some known keys, `bieb.txt` has the other 132,838 (artist, title, video, labels, best known first). A label is a lowercase letter for the language, a digit for the decade and capitals for the categories; the two filters use the first two. For anything else, press Enter: YouTube opens in its own window with your search. Drag a video onto the karaoke page, or copy its link and go back. No key and no daily limit. The site checks right away whether the video may play here.
+The list holds about 230,000 songs. On 31 December 2026 YouTube confirmed for every video that it may be embedded; about 133,000 were also checked against the player itself. If a video still refuses, the screen skips it. `groepen.js` has 19 categories with hand-picked favourites and a label per song, `nummers.js` has well-known songs with some known keys, `bieb.txt` (first 100,000) and `bieb2.txt` (loaded after it) have the rest (artist, title, video, labels, best known first). A label is a lowercase letter for the language, a digit for the decade and capitals for the categories; the two filters use the first two. For anything else, press Enter: YouTube opens in its own window with your search. Drag a video onto the karaoke page, or copy its link and go back. No key and no daily limit. The site checks right away whether the video may play here.
 
 ## Tech
 

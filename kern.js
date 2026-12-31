@@ -115,7 +115,6 @@ const zoekAdres = q => 'https://www.youtube.com/results?search_query=' + encodeU
 
 // Eén zoekveld voor alles: de vaste lijst, YouTube en geplakte links.
 // opties.openYoutube(q) opent YouTube en geeft een Error-tekst terug als dat niet lukt; opties.uitleg is de hulptekst daarna.
-const NAMEN = { autotune: T('Autotune classics', 'Autotune-klassiekers'), meezingers: T('Sing-alongs', 'Meezingers'), nederlands: T('Dutch', 'Nederlands') };
 const plat = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/\$/g, 's').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 // 'AC/DC' en 'Jay-Z' ook aan elkaar vindbaar maken.
 const maakVindbaar = n => {
@@ -172,15 +171,16 @@ function zoekInLijst(q) {
 }
 
 function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, magApart = false }) {
-  let beurt = 0, laatste = '', gehad = null, toon = 50, stand = {};
+  let groep = null, beurt = 0, laatste = '', gehad = null, toon = 50, stand = {};
   const veld = maak('input', { type: 'search', placeholder: T('Search a song', 'Zoek een nummer'), 'aria-label': T('Search a song or paste a YouTube link', 'Zoek een nummer of plak een YouTube-link'), autocomplete: 'off', enterkeyhint: 'search' });
-  const form = maak('form', { class: 'zoekbalk', role: 'search', onsubmit: e => { e.preventDefault(); naarYoutube(); } }, veld, maak('button', { class: 'knop' }, T('Search', 'Zoek')));
-  const uit = maak('div', { class: 'uitkomst' });
+  const form = maak('form', { class: 'zoekbalk', role: 'search', onsubmit: e => { e.preventDefault(); naarYoutube(); } }, veld, maak('button', { class: 'knop', 'aria-label': T('Search on YouTube', 'Zoek op YouTube') }, T('Search', 'Zoek')));
+  const uit = maak('div', { class: 'uitkomst scherm' });
   plek.replaceChildren(form, uit);
 
   const rij = n => maak('li', {}, maak('button', { type: 'button', onclick: () => opKeuze(n) }, maak('span', {}, maak('b', {}, n.titel), maak('small', {}, n.artiest || ''))));
   const knop = (tekst, onclick) => maak('button', { type: 'button', class: 'knop breed', onclick }, tekst);
-  function leeg() { beurt++; veld.value = ''; teken(); }
+  // Na het kiezen blijft de categorie open staan, op dezelfde plek.
+  function leeg() { const hoog = veld.value ? 0 : uit.scrollTop; beurt++; veld.value = ''; teken(); uit.scrollTop = hoog; }
 
   function teken(nieuw = {}, meer = 50) {
     stand = nieuw; toon = meer;
@@ -194,7 +194,10 @@ function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, ma
     const eigen = q && !videoId(q) ? zoekInLijst(q) : [];
     if (eigen.length) deel.push(maak('ul', { class: 'nummers' }, ...eigen.slice(0, toon).map(rij)));
     if (eigen.length > toon) deel.push(knop(T('Show more', 'Meer tonen'), () => teken(stand, toon + 100)));
-    if (!q && bladeren) deel.push(...Object.keys(NAMEN).map((g, i) => maak('details', { class: 'groep', open: !i && !stand.open }, maak('summary', {}, NAMEN[g]), maak('ul', { class: 'nummers' }, ...NUMMERS.filter(n => n.groep === g).map(rij)))));
+    if (!q && bladeren && !groep) for (const [en, nl, soorten] of GROEPEN) deel.push(maak('h3', {}, T(en, nl)), maak('ul', { class: 'groepen' }, ...soorten.map(g => maak('li', {}, maak('button', { type: 'button', onclick: () => { groep = g; teken(); } }, T(g[1], g[2]), maak('small', {}, String(g[3].length)))))));
+    if (!q && bladeren && groep) deel.push(
+      maak('div', { class: 'terug' }, maak('button', { type: 'button', class: 'knop', 'aria-label': T('All categories', 'Alle categorieën'), onclick: () => { groep = null; teken(); } }, '←'), maak('h3', {}, T(groep[1], groep[2]))),
+      maak('ul', { class: 'nummers' }, ...groep[3].map(([artiest, titel, vid]) => rij({ artiest, titel, vid }))));
     uit.replaceChildren(...deel);
     uit.scrollTop = meer > 50 ? hoog : 0;
   }

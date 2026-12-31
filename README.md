@@ -10,17 +10,17 @@ Karaoke with a queue, phones, and Auto-Tune that follows the key of every song.
 
 1. Search for a song and click it to put it in the queue. Guests scan the QR code and do the same on their phone.
 2. Press space to start.
-3. Connect Auto-Tune Artist once through Ableton. After that the key follows every song. See the [guide](https://roman-james.github.io/autotune-karaoke/guide.html).
+3. Set up Auto-Tune Artist once in Ableton. The site connects to it by itself. After that the key follows every song. See the [guide](https://roman-james.github.io/autotune-karaoke/guide.html).
 4. Turn on your microphone to see live what you sing and which note Auto-Tune puts it on.
 
 Anyone who hasn't sung yet goes before people who already had a turn.
 
 ## Search
 
-The list holds about 82,300 songs, and each video was checked on 31 December 2026 to be allowed to play on other sites. `nummers.js` has the 377 picks you can browse, `bieb.txt` has the other 81,971 (artist, title, video, seconds, best known first). For anything else, press Enter: YouTube opens in its own window with your search. Drag a video onto the karaoke page, or copy its link and go back. No key and no daily limit. The site checks right away whether the video may play here.
+The list holds about 82,300 songs, and each video was checked on 31 December 2026 to be allowed to play on other sites. `groepen.js` has 35 categories with about 2,300 hand-picked favourites, `nummers.js` has 377 well-known songs with some known keys, `bieb.txt` has the other 81,971 (artist, title, video, seconds, best known first). For anything else, press Enter: YouTube opens in its own window with your search. Drag a video onto the karaoke page, or copy its link and go back. No key and no daily limit. The site checks right away whether the video may play here.
 
 ## Tech
 
 Plain HTML, CSS and JavaScript, no build step. The screen and the phones talk through two public MQTT servers. Messages are encrypted with a key that is only in the QR code. Code comments are in Dutch.
 
-Uses [MQTT.js](https://github.com/mqttjs/MQTT.js), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) and the typefaces Michroma, Silkscreen, Aldrich, Saira, Syncopate and Jura.
+Uses [MQTT.js](https://github.com/mqttjs/MQTT.js), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) and the typefaces Michroma and Silkscreen.

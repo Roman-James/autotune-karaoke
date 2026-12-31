@@ -81,7 +81,7 @@ class Stem {
     if (el.width !== Math.round(b * d) || el.height !== Math.round(h * d)) { el.width = Math.round(b * d); el.height = Math.round(h * d); }
     const c = el.getContext('2d'), nu = performance.now(), toon = this.toonNu();
     c.setTransform(d, 0, 0, d, 0, 0);
-    const S = SKINS[decor.skin];
+    const S = { ...SKINS[decor.skin], ...SKINS[decor.skin].mic, vlak: ['#000', '#000'] };
     c.fillStyle = verloop(c, 0, 0, 0, h, ...S.vlak); c.fillRect(0, 0, b, h);
     c.fillStyle = S.raster; const vak = Math.max(12, h / 7);
     for (let x = 0; x < b; x += vak) c.fillRect(x, 0, 1, h);

@@ -18,7 +18,7 @@ function besteToonladder(chroma) {
     scores.push({ t, s: Math.max(samenhang(vanaf(t), PROFIEL_MAJ), samenhang(vanaf((t + 9) % 12), PROFIEL_MIN)) });
   }
   scores.sort((a, b) => b.s - a.s);
-  return { toon: scores[0].t, zeker: scores[0].s - scores[1].s };
+  return { toon: scores[0].t, tweede: scores[1].t, zeker: scores[0].s - scores[1].s, scores: scores.reduce((r, x) => { r[x.t] = x.s; return r; }, []) };
 }
 
 // Telt de pieken in één spectrum (in dB) op bij de 12 noten.
@@ -85,7 +85,7 @@ class ToonsoortMeter {
     const seconden = this.n / 4;
     // Pas klaar na 20 seconden muziek, als de uitslag 8 seconden hetzelfde bleef.
     const klaar = seconden >= 20 && this.gelijk >= 32 && (u.zeker > 0.05 || seconden >= 40);
-    this.opUitslag({ ...u, seconden, klaar });
+    this.opUitslag({ ...u, seconden, klaar, vast: this.gelijk / 4 });
   }
 }
 if (typeof module !== 'undefined') module.exports = { besteToonladder, telPieken };

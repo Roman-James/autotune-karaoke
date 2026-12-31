@@ -1,11 +1,11 @@
 // De skins. Elke skin heeft een stilstaande laag die één keer wordt getekend en een dunne bewegende laag.
 // Die beweegt rustig op 24 beelden per seconde, want Ableton draait op dezelfde computer.
 const SKINS = {
-  deck: { naam: 'Deck', noot: '#42bfff', stem: '#fff', raster: 'rgba(120,200,255,.13)', vlak: ['#000', '#000'], groteNoot: '#fff' },
-  titanium: { naam: 'Titanium', noot: '#ff7a26', stem: '#ffd9b8', raster: 'rgba(255,140,60,.13)', vlak: ['#070a0d', '#1b2229'], gloed: '#ff5a00' },
-  blue: { naam: 'Electric blue', noot: '#fff', stem: '#7fd0ff', raster: 'rgba(140,200,255,.15)', vlak: ['#020828', '#0a37b4'], gloed: '#3f9bff' },
-  ice: { naam: 'Ice', noot: '#0067c5', stem: '#02386e', raster: 'rgba(0,90,180,.15)', vlak: ['#fff', '#b4dffa'], groteNoot: '#fff' },
-  black: { naam: 'Black', noot: '#ff2438', stem: '#fff', raster: 'rgba(255,255,255,.09)', vlak: ['#000', '#121316'], gloed: '#ff0a20' }
+  deck: { naam: 'Deck', noot: '#42bfff', stem: '#fff', raster: 'rgba(120,200,255,.13)', groteNoot: '#fff' },
+  titanium: { naam: 'Titanium', noot: '#ff7a26', stem: '#ffd9b8', raster: 'rgba(255,140,60,.13)', gloed: '#ff5a00' },
+  blue: { naam: 'Electric blue', noot: '#fff', stem: '#7fd0ff', raster: 'rgba(140,200,255,.15)', gloed: '#3f9bff' },
+  ice: { naam: 'Ice', noot: '#0067c5', stem: '#02386e', raster: 'rgba(0,90,180,.15)', groteNoot: '#fff', mic: { noot: '#7fd8ff', stem: '#fff', raster: 'rgba(140,215,255,.14)' } },
+  black: { naam: 'Black', noot: '#ff2438', stem: '#fff', raster: 'rgba(255,255,255,.09)', gloed: '#ff0a20' }
 };
 const RUSTIG = matchMedia('(prefers-reduced-motion: reduce)');
 const verloop = (c, x0, y0, x1, y1, ...k) => { const g = c.createLinearGradient(x0, y0, x1, y1); k.forEach((q, i) => g.addColorStop(i / (k.length - 1), q)); return g; };

@@ -123,9 +123,9 @@ const maakVindbaar = n => {
   n.kop = plat(n.titel); n.wie = plat(n.artiest);
   return n;
 };
-NUMMERS.forEach(maakVindbaar);
+for (const n of NUMMERS) maakVindbaar(n).l = LABELS[n.vid] || '';
 
-// De grote lijst: per regel artiest, titel, video en duur, met de bekendste nummers bovenaan.
+// De grote lijst: per regel artiest, titel, video en labels, met de bekendste nummers bovenaan.
 // Komt pas na de pagina zelf binnen en wordt in stukjes klaargezet, zodat niets hapert.
 const BIEB = [];
 let biebBinnen = false;
@@ -138,8 +138,8 @@ const biebKlaar = (async () => {
       const regels = (await r.text()).split('\n');
       for (let i = 0; i < regels.length;) {
         for (const eind = performance.now() + 8; i < regels.length && performance.now() < eind; i++) {
-          const [artiest, titel, vid] = regels[i].split('\t');
-          if (vid) BIEB.push(maakVindbaar({ artiest, titel, vid }));
+          const [artiest, titel, vid, l = ''] = regels[i].split('\t');
+          if (vid) BIEB.push(maakVindbaar({ artiest, titel, vid, l }));
         }
         await new Promise(r => setTimeout(r));
       }
@@ -150,12 +150,28 @@ const biebKlaar = (async () => {
 })();
 
 const VULWOORD = new Set(['the', 'and', 'en', 'n', 'ft', 'feat', 'karaoke']);
-function zoekInLijst(q) {
+// Elk nummer heeft labels: een kleine letter voor de taal, een cijfer voor de jaren, hoofdletters voor de categorieën.
+const TALEN = [['e', 'English', 'Engels'], ['n', 'Dutch', 'Nederlands'], ['d', 'German', 'Duits'], ['f', 'French', 'Frans'], ['i', 'Italian', 'Italiaans'], ['s', 'Spanish', 'Spaans']];
+const JAREN = [['6', '60s and older', '60 en ouder'], ['7', '70s', 'Jaren 70'], ['8', '80s', 'Jaren 80'], ['9', '90s', 'Jaren 90'], ['0', '2000s', 'Jaren 00'], ['1', '2010s', 'Jaren 10'], ['2', '2020s', 'Jaren 20']];
+// Lijntekeningen op een raster van 16, allemaal even dik.
+const LIJNEN = {
+  alles: 'M2 3.5h12M2 8h12M2 12.5h12', mee: 'M3.3 5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0M1 14c0-3.2 1.6-4.8 4.5-4.8S10 10.8 10 14M10.5 2.9a2.2 2.2 0 0 1 0 4.2M12 9.6c2 .6 3 2 3 4.4',
+  golf: 'M1 12h4V7h4V3h3v6h3', duet: 'M1.5 8a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0-8.4 0M6.1 8a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0-8.4 0', hart: 'M8 14L2.2 8.2a3.5 3.5 0 0 1 5-5L8 4l.8-.8a3.5 3.5 0 0 1 5 5z',
+  vlag: 'M1.5 3h13v10h-13zM1.5 6.3h13M1.5 9.7h13', bier: 'M3 4.5h7.5V14H3zM10.5 6.5H14V11h-3.5M5.5 7.5v3.5M8 7.5v3.5M3 4.5c0-3 3-3 3.7-1.4C8 1.6 10.500 2.200 10.500 4.500', traan: 'M8 1.500C5 6 3.500 8 3.500 10.200a4.500 4.500 0 0 0 9 0C12.500 8 11 6 8 1.500z',
+  ster: 'M8 1.500l2 4.300 4.700.600-3.500 3.200.900 4.700L8 12l-4.100 2.300.900-4.700L1.300 6.400 6 5.800z', flits: 'M9.500 1L3 9h4.500L6.500 15 13 7H8.500z', mic: 'M6 1.500h4V9H6zM3 7c0 3.200 2 5 5 5s5-1.800 5-5M8 12v3', plaat: 'M1.500 8a6.500 6.500 0 1 0 13 0a6.500 6.500 0 1 0-13 0M6.500 8a1.500 1.500 0 1 0 3 0a1.500 1.500 0 1 0-3 0',
+  bal: 'M2.500 9.500a5.500 5.500 0 1 0 11 0a5.500 5.500 0 1 0-11 0M8 1v3M2.500 9.500h11M8 4c-3 3.500-3 7.500 0 11M8 4c3 3.500 3 7.500 0 11', hoed: 'M1 10c2 3.600 12 3.600 14 0M3.800 11.700L5 4.500C5.800 2.600 7 3.200 8 4c1-.800 2.200-1.400 3 .500l1.200 7.200', zon: 'M5 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.500 1.500M11.500 11.500L13 13M13 3l-1.500 1.500M4.500 11.500L3 13',
+  stick: 'M4 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M7 9v6h2V9', masker: 'M2.500 2.500h11V8c0 3.500-2.500 6-5.500 6s-5.500-2.500-5.500-6zM5 6.300h2M9 6.300h2M5.500 9.700c1.500 1.500 3.500 1.500 5 0', ballon: 'M4 5.800a4 4.600 0 1 0 8 0a4 4.600 0 1 0-8 0M8 10.500c-1.500 1.500 1.500 3 0 4.500', boom: 'M8 1L4 6.500h2L2.500 12h11L10 6.500h2zM8 12v3',
+  taal: 'M1.500 8a6.500 6.500 0 1 0 13 0a6.500 6.500 0 1 0-13 0M1.500 8h13M8 1.500c-3.500 4-3.500 9 0 13M8 1.500c3.500 4 3.500 9 0 13', jaren: 'M2 3.500h12V14H2zM2 7h12M5 1.500v3M11 1.500v3'
+};
+const lijn2 = naam => { const s = maak('span', { class: 'teken', 'aria-hidden': 'true' }); s.innerHTML = `<svg viewBox="0 0 16 16"><path d="${LIJNEN[naam]}"/></svg>`; return s; };
+
+function zoekInLijst(q, past = () => true) {
   const heel = plat(q), alle = heel.split(' ').filter(Boolean), echt = alle.filter(w => !VULWOORD.has(w));
   const woorden = (echt.length ? echt : alle).map(w => [w, ' ' + w]);
   if (!woorden.length) return [];
   const goed = [], eigen = [];
   const kijk = n => {
+    if (!past(n)) return;
     let p = 0;
     for (const [w, begin] of woorden) {
       if (n.zoek.includes(begin)) p += 2;
@@ -176,12 +192,37 @@ function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, ma
   const veld = maak('input', { type: 'search', placeholder: T('Search a song', 'Zoek een nummer'), 'aria-label': T('Search a song or paste a YouTube link', 'Zoek een nummer of plak een YouTube-link'), autocomplete: 'off', enterkeyhint: 'search' });
   const form = maak('form', { class: 'zoekbalk', role: 'search', onsubmit: e => { e.preventDefault(); naarYoutube(); } }, veld, maak('button', { class: 'knop', 'aria-label': T('Search on YouTube', 'Zoek op YouTube') }, T('Search', 'Zoek')));
   const uit = maak('div', { class: 'uitkomst scherm' });
-  plek.replaceChildren(form, uit);
+  // Twee filters, die overal op werken: op de categorieën, op een open lijst en op zoeken.
+  const kies = { taal: '', jaren: '' };
+  const past = n => (!kies.taal || n.l.includes(kies.taal)) && (!kies.jaren || n.l.includes(kies.jaren));
+  const filter = (soort, naam, alle, keuzes) => {
+    const s = maak('select', { 'aria-label': naam, onchange: () => { kies[soort] = s.value; vak.classList.toggle('aan', !!s.value); s.options[0].textContent = s.value ? alle : naam; tel(); teken(stand); } }, maak('option', { value: '' }, naam), ...keuzes.map(([w, en, nl]) => maak('option', { value: w }, T(en, nl))));
+    const vak = maak('label', { class: 'filter' }, lijn2(soort), s);
+    return vak;
+  };
+  const filters = maak('div', { class: 'filters' }, filter('taal', T('Language', 'Taal'), T('All languages', 'Alle talen'), TALEN), filter('jaren', T('Decade', 'Jaren'), T('All decades', 'Alle jaren'), JAREN));
+  plek.replaceChildren(form, ...(bladeren ? [filters] : []), uit);
+  let aantallen = null;
+  function tel() {
+    if (!biebBinnen) return;
+    aantallen = { '': 0 };
+    for (const l of [NUMMERS, BIEB]) for (const n of l) if (past(n)) { aantallen['']++; for (const k of n.l) aantallen[k] = (aantallen[k] || 0) + 1; }
+  }
+  // Een categorie begint met het handgekozen deel, daarna komt de rest van de grote lijst op bekendheid.
+  function inhoud(g) {
+    if (!g[0]) return [...NUMMERS, ...BIEB].filter(past);
+    const begin = g[4].map(([artiest, titel, vid, l]) => ({ artiest, titel, vid, l })), al = new Set(begin.map(n => n.vid));
+    return [...begin, ...NUMMERS.filter(n => n.l.includes(g[0]) && !al.has(n.vid)), ...BIEB.filter(n => n.l.includes(g[0]) && !al.has(n.vid))].filter(past);
+  }
 
   const rij = n => maak('li', {}, maak('button', { type: 'button', onclick: () => opKeuze(n) }, maak('span', {}, maak('b', {}, n.titel), maak('small', {}, n.artiest || ''))));
   const knop = (tekst, onclick) => maak('button', { type: 'button', class: 'knop breed', onclick }, tekst);
   // Na het kiezen blijft de categorie open staan, op dezelfde plek.
-  function leeg() { const hoog = veld.value ? 0 : uit.scrollTop; beurt++; veld.value = ''; teken(); uit.scrollTop = hoog; }
+  function leeg() { beurt++; if (!veld.value && groep) return; const hoog = veld.value ? 0 : uit.scrollTop; veld.value = ''; teken(); uit.scrollTop = hoog; }
+
+  // Scrol je naar het einde, dan komt de rest er vanzelf bij.
+  const eind = new IntersectionObserver(r => { if (r.some(x => x.isIntersecting)) teken(stand, toon + 100); }, { rootMargin: '200px' });
+  function meerKnop() { const k = knop(T('Show more', 'Meer tonen'), () => teken(stand, toon + 100)); eind.disconnect(); eind.observe(k); return k; }
 
   function teken(nieuw = {}, meer = 50) {
     stand = nieuw; toon = meer;
@@ -192,14 +233,18 @@ function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, ma
     if (stand.apart) deel.push(knop(T('Add it anyway', 'Toch toevoegen'), () => opKeuze(stand.apart)), maak('p', { class: 'hint' }, T('It will open in its own window when it\'s their turn.', 'Hij opent in een eigen venster als het zover is.')));
     if (stand.open) deel.push(maak('p', { class: 'hint' }, uitleg), knop(T('Paste link', 'Plak link'), plakken));
     else if (q && !stand.bezig) deel.push(knop(T('Search on YouTube', 'Zoek op YouTube'), naarYoutube));
-    const eigen = q && !videoId(q) ? zoekInLijst(q) : [];
-    if (q && !videoId(q) && !eigen.length && !stand.bezig && !stand.open && !stand.fout) deel.push(maak('p', { class: 'hint' }, biebBinnen ? T('Not in the list. Try another spelling, or search on YouTube.', 'Staat niet in de lijst. Probeer een andere spelling of zoek op YouTube.') : T('Still loading the song list…', 'De nummerlijst laadt nog…')));
+    const eigen = q && !videoId(q) ? zoekInLijst(q, past) : [];
+    if (q && !videoId(q) && !eigen.length && !stand.bezig && !stand.open && !stand.fout) deel.push(maak('p', { class: 'hint' }, biebBinnen ? T('Not in the list. Try another spelling, or search on YouTube.', 'Staat niet in de lijst. Probeer een andere spelling of zoek op YouTube.') + (kies.taal || kies.jaren ? T(' A filter is on.', ' Er staat een filter aan.') : '') : T('Still loading the song list…', 'De nummerlijst laadt nog…')));
     if (eigen.length) deel.push(maak('ul', { class: 'nummers' }, ...eigen.slice(0, toon).map(rij)));
-    if (eigen.length > toon) deel.push(knop(T('Show more', 'Meer tonen'), () => teken(stand, toon + 100)));
-    if (!q && bladeren && !groep) for (const [en, nl, soorten] of GROEPEN) deel.push(maak('h3', {}, T(en, nl)), maak('ul', { class: 'groepen' }, ...soorten.map(g => maak('li', {}, maak('button', { type: 'button', onclick: () => { groep = g; teken(); } }, T(g[1], g[2]), maak('small', {}, String(g[3].length)))))));
-    if (!q && bladeren && groep) deel.push(
-      maak('div', { class: 'terug' }, maak('button', { type: 'button', class: 'knop icoon terugknop', title: T('All categories', 'Alle categorieën'), 'aria-label': T('All categories', 'Alle categorieën'), onclick: () => { groep = null; teken(); } }), maak('h3', {}, T(groep[1], groep[2]))),
-      maak('ul', { class: 'nummers' }, ...groep[3].map(([artiest, titel, vid]) => rij({ artiest, titel, vid }))));
+    if (eigen.length > toon) deel.push(meerKnop());
+    if (!q && bladeren && !groep) deel.push(maak('ul', { class: 'groepen' }, ...[['', 'alles', 'All songs', 'Alle nummers'], ...GROEPEN].filter(g => !aantallen || aantallen[g[0]]).map(g => maak('li', {}, maak('button', { type: 'button', onclick: () => { groep = g; teken(); } }, lijn2(g[1]), maak('span', {}, T(g[2], g[3])), aantallen && maak('small', {}, aantallen[g[0]].toLocaleString(T('en-US', 'nl-NL'))))))));
+    if (!q && bladeren && groep) {
+      const alle = inhoud(groep);
+      deel.push(maak('div', { class: 'terug' }, maak('button', { type: 'button', class: 'knop icoon terugknop', title: T('All categories', 'Alle categorieën'), 'aria-label': T('All categories', 'Alle categorieën'), onclick: () => { groep = null; teken(); } }), lijn2(groep[1]), maak('h3', {}, T(groep[2], groep[3]))));
+      if (alle.length) deel.push(maak('ul', { class: 'nummers' }, ...alle.slice(0, toon).map(rij)));
+      else deel.push(maak('p', { class: 'hint' }, biebBinnen ? T('Nothing here with these filters.', 'Niets gevonden met deze filters.') : T('Still loading the song list…', 'De nummerlijst laadt nog…')));
+      if (alle.length > toon) deel.push(meerKnop());
+    }
     uit.replaceChildren(...deel);
     uit.scrollTop = meer > 50 ? hoog : 0;
   }
@@ -242,6 +287,8 @@ function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, ma
   biebKlaar.then(() => {
     biebBinnen = true;
     if (!BIEB.length) return teken(stand);
+    tel();
+    if (!veld.value.trim() && !stand.bezig && !stand.fout) { const hoog = uit.scrollTop; teken(stand, toon); uit.scrollTop = hoog; }
     const aantal = (Math.floor((BIEB.length + NUMMERS.length) / 1000) * 1000).toLocaleString(T('en-US', 'nl-NL'));
     veld.placeholder = T(`${aantal} songs`, `${aantal} nummers`);
     if (veld.value.trim() && !stand.bezig && !stand.fout) teken(stand);

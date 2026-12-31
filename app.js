@@ -152,7 +152,11 @@ meter.opStop = () => { if (check) checkStop(); tekenToon(); };
 
 async function meterAan() {
   if (meter.aan) return true;
-  try { await meter.start(); tekenToon(); return true; }
+  try {
+    await meter.start(); tekenToon();
+    if (document.fullscreenElement) document.exitFullscreen();   // het grote scherm blijft staan, zie grootScherm
+    return true;
+  }
   catch (e) {
     toost(e.message === 'geen geluid' ? T('It can\'t measure without the tab\'s sound. Click Detect keys and turn on Also allow tab audio.', 'Zonder tabbladgeluid kan hij niet meten. Klik op Herken toonsoort en zet het delen van geluid aan.') : T('Measuring only works if you share this tab with its audio, in Chrome or Brave on a computer.', 'Meten kan alleen als je dit tabblad deelt, met geluid. Dat werkt in Chrome of Brave op een computer.'));
     return false;
@@ -325,15 +329,27 @@ function kiesSkin(id) {
 /* ---------- zijkanten breder of smaller slepen ---------- */
 // Bewaard als deel van de schermbreedte, zodat het ook na het vergroten van het venster klopt.
 let zijden = bewaar.lees('zijden', null);
+// Rechts wordt nooit breder dan de QR-code op zijn grootst, anders komt er leegte naast.
+const maxRechts = () => innerHeight * .44;
 function plaatsZijden() {
-  if (zijden) for (const k of ['l', 'r']) document.body.style.setProperty('--z' + k, Math.round(Math.max(190, zijden[k] * innerWidth)) + 'px');
+  if (document.body.classList.contains('groot')) return plaatsGroot();
+  for (const k of ['--video', '--zij', '--links']) document.body.style.removeProperty(k);
+  if (zijden) for (const k of ['l', 'r']) document.body.style.setProperty('--z' + k, Math.round(Math.max(190, k === 'r' ? Math.min(zijden.r * innerWidth, maxRechts()) : zijden.l * innerWidth)) + 'px');
   else for (const k of ['l', 'r']) document.body.style.removeProperty('--z' + k);
   plaatsGrepen();
+}
+// Groot scherm: de video zo groot mogelijk, de rest vult alles eromheen.
+// Op een heel breed scherm staat Auto-Tune links en is de video zo hoog als het scherm, anders staat Auto-Tune onder de video.
+function plaatsGroot() {
+  const b = innerWidth, h = innerHeight, vol = h * 16 / 9, breed = b - vol >= h * .56;
+  const zij = breed ? Math.min(h * .46, (b - vol) * .5) : Math.max(b * .17, b - (h * .87) * 16 / 9);
+  document.body.classList.toggle('breed', breed);
+  for (const [k, v] of [['--zij', zij], ['--video', breed ? vol : b - zij]]) document.body.style.setProperty(k, Math.round(v) + 'px');
 }
 function plaatsGrepen() { const v = $('main').getBoundingClientRect(); $('.greep[data-kant=l]').style.left = v.left + 'px'; $('.greep[data-kant=r]').style.left = v.right + 'px'; }
 function zetZijde(kant, breed, ander) {
   const b = innerWidth, max = b - Math.max(ander, 190) - Math.min(480, b * .4);
-  breed = Math.min(Math.max(190, breed), max);
+  breed = Math.min(Math.max(190, breed), max, kant === 'r' ? maxRechts() : max);
   // Is de video al zo hoog als hij kan, dan vangt de andere kant de ruimte op. Zo komt er nooit zwart naast.
   const video = Math.min(b - breed - ander, (innerHeight - parseFloat(getComputedStyle(document.documentElement).fontSize) * 11) * 16 / 9);
   const rest = b - breed - video;
@@ -453,18 +469,20 @@ $('#leeg').onclick = () => {
 };
 function grootScherm() {
   const aan = document.body.classList.toggle('groot');
-  if (aan) document.documentElement.requestFullscreen?.().catch(() => {});
-  else if (document.fullscreenElement) document.exitFullscreen();
+  // Deel je dit tabblad om te meten, dan houdt de browser volledig scherm binnen het tabblad, met zwarte randen.
+  // Dan vult de site zelf het venster en haal je de browserbalk weg met de toets van de browser.
+  if (aan && !meter.aan) document.documentElement.requestFullscreen?.().catch(() => {});
+  else if (!aan && document.fullscreenElement) document.exitFullscreen();
   plaatsZijden();
-  if (aan) toost(T('Space starts and pauses, N is next, F goes back', 'Spatie is start en pauze, N is volgende, F is terug'));
+  if (aan) toost(meter.aan ? /Mac/.test(navigator.platform) ? T('Press Ctrl + Cmd + F to hide the browser bar. F goes back.', 'Druk op Ctrl + Cmd + F om de browserbalk te verbergen. F gaat terug.') : T('Press F11 to hide the browser bar. F goes back.', 'Druk op F11 om de browserbalk te verbergen. F gaat terug.') : T('Space starts and pauses, N is next, F goes back', 'Spatie is start en pauze, N is volgende, F is terug'));
   $('#scherm').textContent = aan ? T('Exit big screen', 'Klein scherm') : T('Big screen', 'Groot scherm');
 }
 $('#scherm').onclick = grootScherm;
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('groot')) grootScherm(); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('groot') && !meter.aan) grootScherm(); });
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, select, dialog')) { if (e.key === 'Escape') e.target.blur(); return; }
   if (e.key === '/') { e.preventDefault(); if (document.body.classList.contains('groot')) grootScherm(); kiezer.veld.focus(); }
-  if (e.key === 'f') grootScherm();
+  if (e.key === 'f' || e.key === 'Escape' && document.body.classList.contains('groot')) grootScherm();
   if (e.key === 'm' && spelerKlaar) speler.isMuted() ? speler.unMute() : speler.mute();
   if (e.key === 'n' && !$('#volgende').disabled) $('#volgende').click();
   if (e.key === ' ' && !e.target.closest('button, a, summary')) { e.preventDefault(); if (check) return; bezig ? (los ? klaar() : pauze()) : begin(); }
@@ -483,7 +501,6 @@ $('#qr').href = adres.href;
 if (window.qrcode) {
   const qr = qrcode(0, 'L'); qr.addData(adres.href); qr.make();
   $('#qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-  $('#t-qr').append($('#qr svg').cloneNode(true), maak('b', {}, T('Scan to sing', 'Scan en zing mee')));
 } else $('#qr').textContent = T('Phone page', 'Telefoonpagina');
 lijn = new Lijn(avond.kamer, avond.sleutel, { luisterNaar: 'vraag', opBericht: vanTelefoon, opStatus: ok => { $('#lijnstatus').textContent = ok ? '' : T('No connection, trying again…', 'Geen verbinding, opnieuw proberen…'); } });
 decor.voeg($('#tussen'), 'groot');

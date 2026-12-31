@@ -71,11 +71,13 @@ class ToonsoortMeter {
     this.stroom = this.ctx = null;
     this.opStop?.();
   }
-  reset() { this.chroma = new Array(12).fill(0); this.n = 0; this.gelijk = 0; this.vorige = null; }
+  reset() { this.chroma = new Array(12).fill(0); this.n = 0; this.stil = 0; this.gelijk = 0; this.vorige = null; }
   meet() {
     if (!this.speeltNu()) return;
     this.an.getFloatFrequencyData(this.buf);
-    if (!telPieken(this.buf, this.ctx.sampleRate, this.chroma)) return;
+    // Staat het geluid uit, dan is er niets te meten. De teller laat het scherm daarover waarschuwen.
+    if (!telPieken(this.buf, this.ctx.sampleRate, this.chroma)) { this.stil++; if (this.stil === 13) this.opStil?.(); return; }
+    this.stil = 0;
     this.n++;
     const u = besteToonladder(this.chroma);
     this.gelijk = u.toon === this.vorige ? this.gelijk + 1 : 0;

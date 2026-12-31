@@ -1,3 +1,15 @@
+// Taal: Engels is de standaard, ?lang=nl is Nederlands. De keuze wordt onthouden.
+const TAAL = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  try { if (q) localStorage.setItem('ak-taal', q); return (q || localStorage.getItem('ak-taal')) === 'nl' ? 'nl' : 'en'; } catch { return q === 'nl' ? 'nl' : 'en'; }
+})();
+const T = (en, nl) => TAAL === 'nl' ? nl : en;
+if (TAAL === 'nl') {
+  document.documentElement.lang = 'nl';
+  for (const el of document.querySelectorAll('[data-nl]')) el.innerHTML = el.dataset.nl;
+  for (const el of document.querySelectorAll('[data-nl-tip]')) { for (const a of ['placeholder', 'aria-label', 'title']) if (el.hasAttribute(a)) el.setAttribute(a, el.dataset.nlTip); }
+}
+
 // Gedeeld door het grote scherm en de telefoons.
 const NOTEN = ['C', 'C#/Db', 'D', 'D#/Eb', 'E', 'F', 'F#/Gb', 'G', 'G#/Ab', 'A', 'A#/Bb', 'B'];
 const majeur = t => NOTEN[t] + ' major';
@@ -99,7 +111,7 @@ class Lijn {
 
 // Eén zoekveld voor alles: de vaste lijst, YouTube en geplakte links.
 // opties.zoekYoutube(q) geeft een lijst video's of gooit een Error met een tekst voor de gebruiker.
-const NAMEN = { autotune: 'Autotune-klassiekers', meezingers: 'Meezingers', nederlands: 'Nederlands' };
+const NAMEN = { autotune: T('Autotune classics', 'Autotune-klassiekers'), meezingers: T('Sing-alongs', 'Meezingers'), nederlands: T('Dutch', 'Nederlands') };
 const plat = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ø]/g, 'o').replace(/\$/g, 's').replace(/[^a-z0-9 ]/g, '');
 for (const n of NUMMERS) n.zoek = ' ' + plat(n.artiest + ' ' + n.titel);
 
@@ -112,8 +124,8 @@ function zoekInLijst(q) {
 
 function nummerKiezer(plek, opKeuze, { zoekYoutube, bladeren = false, vanzelf = false, opTypen }) {
   let beurt = 0, wacht;
-  const veld = maak('input', { type: 'search', placeholder: 'Zoek een nummer', 'aria-label': 'Zoek een nummer of plak een YouTube-link', autocomplete: 'off', enterkeyhint: 'search' });
-  const form = maak('form', { class: 'zoekbalk', role: 'search', onsubmit: e => { e.preventDefault(); clearTimeout(wacht); ophalen(); } }, veld, maak('button', { class: 'knop' }, 'Zoek'));
+  const veld = maak('input', { type: 'search', placeholder: T('Search a song', 'Zoek een nummer'), 'aria-label': T('Search a song or paste a YouTube link', 'Zoek een nummer of plak een YouTube-link'), autocomplete: 'off', enterkeyhint: 'search' });
+  const form = maak('form', { class: 'zoekbalk', role: 'search', onsubmit: e => { e.preventDefault(); clearTimeout(wacht); ophalen(); } }, veld, maak('button', { class: 'knop' }, T('Search', 'Zoek')));
   const uit = maak('div', { class: 'uitkomst' });
   plek.replaceChildren(form, uit);
 
@@ -127,17 +139,17 @@ function nummerKiezer(plek, opKeuze, { zoekYoutube, bladeren = false, vanzelf = 
     const q = veld.value.trim();
     opTypen?.(!!q);
     if (!q) {
-      uit.replaceChildren(...!bladeren ? [] : Object.keys(NAMEN).map(g => maak('details', { class: 'groep' }, maak('summary', {}, NAMEN[g]), maak('ul', { class: 'nummers' }, ...NUMMERS.filter(n => n.groep === g).map(rij)))));
+      uit.replaceChildren(...!bladeren ? [] : Object.keys(NAMEN).map((g, i) => maak('details', { class: 'groep', open: !i }, maak('summary', {}, NAMEN[g]), maak('ul', { class: 'nummers' }, ...NUMMERS.filter(n => n.groep === g).map(rij)))));
       return;
     }
     const deel = [];
     const link = videoId(q);
     const eigen = link ? [] : zoekInLijst(q).slice(0, youtube?.lijst?.length ? 4 : 30);
     if (eigen.length) deel.push(maak('ul', { class: 'nummers' }, ...eigen.map(rij)));
-    if (youtube?.bezig) deel.push(maak('p', { class: 'hint' }, link ? 'Video controleren…' : 'Zoeken op YouTube…'));
+    if (youtube?.bezig) deel.push(maak('p', { class: 'hint' }, link ? T('Checking the video…', 'Video controleren…') : T('Searching YouTube…', 'Zoeken op YouTube…')));
     else if (youtube?.fout) deel.push(maak('p', { class: 'melding' }, youtube.fout));
-    else if (youtube?.lijst) deel.push(maak('h3', {}, 'YouTube'), youtube.lijst.length ? maak('ul', { class: 'nummers' }, ...youtube.lijst.map(rij)) : maak('p', { class: 'hint' }, 'Geen karaokeversie gevonden die hier mag spelen.'));
-    else if (!link) deel.push(maak('button', { type: 'button', class: 'meer', onclick: ophalen }, `Zoek “${q}” op YouTube`));
+    else if (youtube?.lijst) deel.push(maak('h3', {}, 'YouTube'), youtube.lijst.length ? maak('ul', { class: 'nummers' }, ...youtube.lijst.map(rij)) : maak('p', { class: 'hint' }, T('No karaoke version found that can play here.', 'Geen karaokeversie gevonden die hier mag spelen.')));
+    else if (!link) deel.push(maak('button', { type: 'button', class: 'meer', onclick: ophalen }, T(`Search YouTube for “${q}”`, `Zoek “${q}” op YouTube`)));
     uit.replaceChildren(...deel);
   }
 
@@ -148,10 +160,10 @@ function nummerKiezer(plek, opKeuze, { zoekYoutube, bladeren = false, vanzelf = 
     try {
       const vid = videoId(q);
       if (vid) {
-        const v = await controleerVideo(vid).catch(() => { throw new Error('Geen verbinding met YouTube. Probeer het nog een keer.'); });
+        const v = await controleerVideo(vid).catch(() => { throw new Error(T('Can\'t reach YouTube. Try again.', 'Geen verbinding met YouTube. Probeer het nog een keer.')); });
         if (ik !== beurt) return;
-        if (v.bestaatNiet) throw new Error('YouTube kan deze video niet vinden.');
-        if (!v.mag) throw new Error('Deze video mag niet op andere sites spelen. Dat geldt voor bijna alles van Sing King en KaraFun. Kies een andere versie.');
+        if (v.bestaatNiet) throw new Error(T('YouTube can\'t find this video.', 'YouTube kan deze video niet vinden.'));
+        if (!v.mag) throw new Error(T('This video isn\'t allowed on other sites. That goes for almost everything by Sing King and KaraFun. Pick another version.', 'Deze video mag niet op andere sites spelen. Dat geldt voor bijna alles van Sing King en KaraFun. Kies een andere versie.'));
         return kies({ vid, titel: v.titel.slice(0, 90), artiest: '' });
       }
       const lijst = await zoekYoutube(q);

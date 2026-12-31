@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title data-nl="Vraag een nummer aan">Request a song</title>
+<link rel="icon" href="icoon.svg">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body class="telefoon">
+<header><i class="pijl" aria-hidden="true"></i><h1>Autotune Karaoke</h1></header>
+<p id="status" role="status">Connecting…</p>
+<section id="stand"></section>
+<section id="aanvraag">
+  <label class="wie"><span data-nl="Hoe heet je?">What's your name?</span><input id="naam" maxlength="24" autocomplete="given-name"></label>
+  <h2 data-nl="Wat ga je zingen?">What will you sing?</h2>
+  <div id="kiezer"></div>
+</section>
+<dialog id="zeker"><h2></h2><p></p><div><button class="knop" value="ja" data-nl="Zet me in de rij">Put me in the queue</button><button class="knop stil" value="nee" data-nl="Terug">Back</button></div></dialog>
+<script src="nummers.js"></script>
+<script src="kern.js"></script>
+<script src="mee.js"></script>
+</body>
+</html>

@@ -38,7 +38,7 @@ function dichtstbij(midi, toon) {
 }
 
 class Stem {
-  constructor(canvas, toonNu) { this.c = canvas; this.toonNu = toonNu; this.spoor = []; this.niveau = 0; this.midden = 60; }
+  constructor(canvas, toonNu) { this.c = canvas; this.laatste = null; this.toonNu = toonNu; this.spoor = []; this.niveau = 0; this.midden = 60; }
   get aan() { return !!this.stroom; }
   async start(id) {
     this.stop();

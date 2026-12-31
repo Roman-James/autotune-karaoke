@@ -1,14 +1,35 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autotune Karaoke</title>
-<meta name="description" content="Karaoke met wachtrij, telefoons en de toonsoort voor je autotune.">
+<meta name="description" content="Karaoke with a queue, phones and Auto-Tune that follows the key of every song.">
 <link rel="icon" href="icoon.svg">
 <link rel="stylesheet" href="stijl.css">
 </head>
 <body class="bediening">
+<aside id="kast">
+  <header>
+    <h1>Autotune Karaoke</h1>
+    <details id="menu">
+      <summary>Menu</summary>
+      <div class="uitklap">
+        <button id="scherm" data-nl="Groot scherm">Big screen</button>
+        <button id="opnieuw" data-nl="Nummer opnieuw starten">Restart song</button>
+        <button id="soundcheck">Soundcheck</button>
+        <button id="mickeuze" data-nl="Microfoon kiezen">Choose microphone</button>
+        <button id="stemkoppel"></button>
+        <button id="sleutelknop" data-nl="YouTube-zoeken instellen">Set up YouTube search</button>
+        <a id="uitleglink" href="guide.html" target="_blank" data-nl="Ableton-uitleg">Ableton guide</a>
+        <a id="taal" href="?lang=nl" data-nl="English">Nederlands</a>
+        <button id="leeg" data-nl="Nieuwe avond">New night</button>
+      </div>
+    </details>
+  </header>
+  <div id="kiezer"></div>
+</aside>
+
 <main>
   <div id="podium">
     <div id="speler"></div>
@@ -20,92 +41,78 @@
           <h2 id="t-naam"></h2>
           <p id="t-nummer"></p>
           <p id="t-let"></p>
-          <button id="t-start" class="knop groot">Start het nummer</button>
+          <button id="t-start" class="knop groot"></button>
         </div>
         <div id="t-qr"></div>
       </div>
     </section>
   </div>
-  <div id="balk">
-    <details id="toon">
-      <summary title="Toonsoort aanpassen">
-        <span id="toon-kop"></span>
-        <strong id="toon-naam">–</strong>
-        <span id="toon-bron"></span>
-      </summary>
-      <div class="uitklap">
-        <label>Zelf kiezen<select id="toon-kies"></select></label>
-        <button id="meter" class="knop stil">Meter aanzetten</button>
-        <button id="opnieuw-sturen" class="knop stil">Stuur opnieuw naar Auto-Tune</button>
-      </div>
-    </details>
-    <canvas id="stem" hidden role="img" aria-label="Live microfoon: signaal en noot"></canvas>
-    <div id="instellen">
-      <button id="micknop" class="knop stil">Toon microfoon</button>
-      <button id="koppel" class="knop stil">Koppel Auto-Tune</button>
-    </div>
-    <div class="regel">
-      <div class="spelknoppen">
-        <button id="pauze" class="knop stil">Pauze</button>
-        <button id="volgende" class="knop">Volgende</button>
-      </div>
-      <div class="schuif"><button id="demp" title="Muziek dempen" aria-pressed="false">Muziek</button><input id="volume" type="range" min="0" max="100" aria-label="Muziekvolume"></div>
-      <div class="schuif" id="stemregel" hidden><span>Stem</span><input id="stemvolume" type="range" min="0" max="127" aria-label="Stemvolume in Ableton"></div>
-      <button id="effect" class="knop stil" hidden aria-pressed="true">Autotune aan</button>
-    </div>
-  </div>
 </main>
 
 <aside id="zij">
-  <header>
-    <h1>Autotune Karaoke</h1>
-    <details id="menu">
-      <summary>Menu</summary>
-      <div class="uitklap">
-        <button id="scherm">Groot scherm</button>
-        <button id="opnieuw">Nummer opnieuw starten</button>
-        <button id="mickeuze">Microfoon kiezen</button>
-        <button id="stemkoppel">Stemvolume uit Ableton tonen</button>
-        <button id="soundcheck">Soundcheck</button>
-        <button id="sleutelknop">YouTube-zoeken instellen</button>
-        <a href="uitleg.html" target="_blank">Ableton-uitleg</a>
-        <button id="leeg">Nieuwe avond</button>
-      </div>
-    </details>
-  </header>
-  <div id="kiezer"></div>
-  <section id="wachtrij">
-    <h2>Wachtrij</h2>
-    <ol id="rij"></ol>
-  </section>
+  <h2 data-nl="Wachtrij">Queue</h2>
+  <ol id="rij"></ol>
   <section id="gasten">
-    <a id="qr" target="_blank" title="Open de telefoonpagina"></a>
-    <p><b>Scan en vraag een nummer aan</b><span id="lijnstatus">Verbinden…</span></p>
+    <a id="qr" target="_blank"></a>
+    <p><b data-nl="Scan en vraag een nummer aan">Scan to request a song</b><span id="lijnstatus" data-nl="Verbinden…">Connecting…</span></p>
   </section>
 </aside>
 
+<div id="balk">
+  <details id="toon">
+    <summary title="Change the key" data-nl-tip="Toonsoort aanpassen">
+      <span id="toon-kop"></span>
+      <strong id="toon-naam">–</strong>
+      <span id="toon-bron"></span>
+    </summary>
+    <div class="uitklap">
+      <select id="toon-kies" aria-label="Choose the key" data-nl-tip="Zelf een toonsoort kiezen"></select>
+      <button id="meter" class="knop stil"></button>
+      <p class="klein" data-nl="Luistert naar de muziek in dit tabblad en vindt in ongeveer 20 seconden de toonsoort. Eén keer toestaan, dan werkt het bij elk nummer.">Listens to the music in this tab and finds the key in about 20 seconds. Allow it once and it works for every song.</p>
+      <button id="opnieuw-sturen" class="knop stil" data-nl="Stuur opnieuw naar Auto-Tune">Resend to Auto-Tune</button>
+    </div>
+  </details>
+  <div id="midden">
+    <canvas id="stem" role="img" aria-label="Live microphone: signal and note" data-nl-tip="Live microfoon: signaal en noot"></canvas>
+    <div id="instellen">
+      <button id="micknop" class="knop stil" data-nl="Toon microfoon">Show microphone</button>
+      <button id="herken" class="knop stil" data-nl="Herken toonsoorten">Detect keys</button>
+      <button id="koppel" class="knop stil" data-nl="Koppel Auto-Tune">Connect Auto-Tune</button>
+    </div>
+  </div>
+  <div class="regel">
+    <div class="spelknoppen">
+      <button id="pauze" class="knop stil"></button>
+      <button id="volgende" class="knop"></button>
+    </div>
+    <div class="schuif"><button id="demp" title="Mute the music" data-nl-tip="Muziek dempen" aria-pressed="false"></button><input id="volume" type="range" min="0" max="100" aria-label="Music volume" data-nl-tip="Muziekvolume"></div>
+    <div class="schuif" id="stemregel" hidden><span data-nl="Stem">Voice</span><input id="stemvolume" type="range" min="0" max="127" aria-label="Voice volume in Ableton" data-nl-tip="Stemvolume in Ableton"></div>
+    <button id="effect" class="knop stil" hidden aria-pressed="true"></button>
+  </div>
+</div>
+
 <dialog id="sleutelvak">
   <form method="dialog">
-    <h2>YouTube-zoeken instellen</h2>
-    <p>Hiervoor geeft Google je een gratis sleutel. Dat hoeft maar één keer.</p>
+    <h2 data-nl="YouTube-zoeken instellen">Set up YouTube search</h2>
+    <p data-nl="Hiervoor geeft Google je een gratis sleutel. Dat hoeft maar één keer.">Google gives you a free key for this. You only do it once.</p>
     <ol>
-      <li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Open de YouTube Data API</a>, maak een project als hij daarom vraagt en klik op Enable.</li>
-      <li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Open Credentials</a> en kies Create credentials, API key.</li>
-      <li>Beperk de sleutel tot de YouTube Data API v3 en tot de website <code id="adres"></code></li>
-      <li>Plak de sleutel hier.</li>
+      <li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener" data-nl="Open de YouTube Data API">Open the YouTube Data API</a><span data-nl=", maak een project als hij daarom vraagt en klik op Enable.">, create a project if it asks for one, and click Enable.</span></li>
+      <li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Open Credentials</a><span data-nl=" en kies Create credentials, API key."> and choose Create credentials, API key.</span></li>
+      <li><span data-nl="Beperk de sleutel tot de YouTube Data API v3 en tot de website">Restrict the key to the YouTube Data API v3 and to the website</span> <code id="adres"></code></li>
+      <li data-nl="Plak de sleutel hier.">Paste the key here.</li>
     </ol>
-    <input id="sleutel" autocomplete="off" spellcheck="false" aria-label="YouTube-sleutel" placeholder="AIza…">
+    <input id="sleutel" autocomplete="off" spellcheck="false" aria-label="YouTube key" data-nl-tip="YouTube-sleutel">
     <p class="melding" role="status"></p>
-    <p class="klein">De sleutel blijft in deze browser. Je kunt er 100 keer per dag mee zoeken.</p>
-    <div class="rijtje"><button id="sleutel-op" class="knop" value="op">Test en bewaar</button><button class="knop stil" value="nee" formnovalidate>Sluiten</button></div>
+    <p class="klein" data-nl="De sleutel blijft in deze browser. Je kunt er 100 keer per dag mee zoeken.">The key stays in this browser. It gives you 100 searches a day.</p>
+    <div class="rijtje"><button id="sleutel-op" class="knop" value="op" data-nl="Test en bewaar">Test and save</button><button class="knop stil" value="nee" data-nl="Sluiten">Close</button></div>
   </form>
 </dialog>
 <dialog id="micvak">
   <form method="dialog">
-    <h2>Microfoon kiezen</h2>
-    <p>Kies je audio-interface. Dit is alleen voor het beeld, het geluid blijft via Ableton lopen.</p>
-    <select id="miclijst" aria-label="Microfoon"></select>
-    <div class="rijtje"><button class="knop">Klaar</button><button id="micuit" class="knop stil">Microfoon uit</button></div>
+    <h2 data-nl="Microfoon kiezen">Choose microphone</h2>
+    <p data-nl="Kies je audio-interface. Dit is alleen voor het beeld, het geluid blijft via Ableton lopen.">Pick your audio interface. This is only for the visuals, the sound still runs through Ableton.</p>
+    <select id="miclijst" aria-label="Microphone"></select>
+    <div class="rijtje"><button class="knop" data-nl="Klaar">Done</button><button id="micuit" class="knop stil" data-nl="Microfoon uit">Microphone off</button></div>
   </form>
 </dialog>
 <div id="toost" role="status"></div>

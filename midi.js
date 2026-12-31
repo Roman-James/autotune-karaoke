@@ -5,7 +5,7 @@ const LADDER = [0, 2, 4, 5, 7, 9, 11];
 const autotune = {
   uit: null, aan: [], stand: undefined, effect: true,
   async koppel(opVerandering) {
-    if (!navigator.requestMIDIAccess) throw new Error('Deze browser kent geen midi. Gebruik Chrome op je Mac.');
+    if (!navigator.requestMIDIAccess) throw new Error(T('This browser has no MIDI. Use Chrome on your Mac.', 'Deze browser kent geen midi. Gebruik Chrome op je Mac.'));
     const toegang = await navigator.requestMIDIAccess();
     const kies = () => {
       const poorten = [...toegang.outputs.values()].filter(p => p.state === 'connected');
@@ -14,7 +14,7 @@ const autotune = {
     };
     toegang.onstatechange = kies;
     kies();
-    if (!this.uit) throw new Error('IAC Driver niet gevonden. Zet hem aan in Audio-MIDI-configuratie, stap 1 van de uitleg.');
+    if (!this.uit) throw new Error(T('IAC Driver not found. Turn it on in Audio MIDI Setup, step 1 of the guide.', 'IAC Driver niet gevonden. Zet hem aan in Audio-MIDI-configuratie, stap 1 van de uitleg.'));
   },
   // toon = 0 t/m 11, of null als hij nog onbekend is: dan alle twaalf noten (chromatic).
   zet(toon, opnieuw = false) {

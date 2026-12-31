@@ -17,7 +17,7 @@ Anyone who hasn't sung yet goes before people who already had a turn.
 
 ## Search
 
-`nummers.js` holds 377 karaoke videos that are allowed to play on other sites. For anything else the site searches YouTube. That needs a free Google key, which you enter in the menu. The key stays in your browser and is not in this repository.
+`nummers.js` holds 377 karaoke videos that are allowed to play on other sites. For anything else, press Enter: YouTube opens in its own window with your search. Drag a video onto the karaoke page, or copy its link and go back. No key and no daily limit. The site checks right away whether the video may play here.
 
 ## Tech
 

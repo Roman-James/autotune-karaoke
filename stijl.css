@@ -74,6 +74,7 @@ label { display: grid; gap: .3rem; }
 .nummers small { color: var(--z); font-size: .87rem; }
 .nummers button:hover b { color: var(--a); }
 .meer { width: 100%; margin-top: .7rem; padding: 0; background: none; border: 0; color: var(--a); text-align: left; text-decoration: underline; overflow-wrap: anywhere; }
+#kiezer .breed { display: block; width: 100%; margin: .7rem 0 .3rem; font-size: .95rem; padding: 0 .4rem; }
 .hint { margin-top: .6rem; color: var(--z); }
 .melding { margin-top: .6rem; color: var(--fout); }
 .melding:empty { display: none; }
@@ -168,6 +169,12 @@ input[type=range]::-moz-range-thumb { width: .34rem; height: 1.1rem; border: 0; 
 #effect[aria-pressed=false] { filter: grayscale(1) brightness(.8); }
 #toost { position: fixed; left: 50%; top: 1.2rem; transform: translateX(-50%); max-width: min(90vw, 36rem); padding: .7rem 1.1rem; background: var(--fond); color: var(--t); border: 1px solid var(--t); visibility: hidden; z-index: 7; }
 #toost.aan { visibility: visible; }
+
+/* een video uit het YouTube-venster hierheen slepen */
+#hier { position: fixed; inset: 0; z-index: 9; display: none; place-items: center; background: var(--fond); opacity: .93; border: .5rem solid var(--a); pointer-events: none; }
+#hier b { font: var(--k-dik) calc(2.2rem * var(--k-maat))/1.2 var(--k); text-transform: var(--k-vorm); text-align: center; }
+.sleept #hier { display: grid; }
+.elders #speler, .sleept #speler { pointer-events: none; }
 
 /* groot scherm voor het publiek: de video vult het beeld, de stem loopt eronder mee als de microfoon aan staat */
 .groot { --balk: 0px; --onder: 0px; --video: min(100vw, (100vh - var(--onder)) * 16 / 9); grid-template: 'main zij' calc(var(--video) * 9 / 16) 'midden midden' minmax(0, 1fr) / var(--video) minmax(0, 1fr); }

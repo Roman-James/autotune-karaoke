@@ -1,7 +1,6 @@
 // Het bedieningsscherm. Dit scherm is de baas: het bewaart de wachtrij en vertelt de telefoons hoe het ervoor staat.
 let avond = bewaar.lees('avond', null) || { kamer: nieuwId(8), sleutel: nieuwId(16), rij: [], nu: null, beurten: {} };
 let tonen = bewaar.lees('tonen', {});        // gemeten of zelf gekozen toonladders per video
-const zoekers = new Map();                   // wanneer een telefoon voor het laatst zocht
 const gezien = new Set();                    // aanvragen die al verwerkt zijn
 let lijn = null;
 let speler = null, spelerKlaar = false, bezig = false, los = null, check = null;
@@ -34,17 +33,10 @@ function verwerk() { bewaar.zet('avond', avond); teken(); zend(); }
 
 function zend() {
   const licht = i => i && { id: i.id, wie: i.wie, naam: i.naam, titel: i.titel, artiest: i.artiest };
-  lijn?.stuur('stand', { t: Date.now(), nu: bezig ? licht(avond.nu) : null, klaar: bezig ? null : licht(avond.nu), rij: avond.rij.map(licht), youtube: !!youtube.sleutel, skin: decor.skin, gezien: [...gezien].slice(-40) }, true);
+  lijn?.stuur('stand', { t: Date.now(), nu: bezig ? licht(avond.nu) : null, klaar: bezig ? null : licht(avond.nu), rij: avond.rij.map(licht), skin: decor.skin, gezien: [...gezien].slice(-40) }, true);
 }
 
 function vanTelefoon(b) {
-  if (b.soort === 'zoek') {
-    const nu = Date.now(), wie = kort(b.wie, 20), q = kort(b.q, 60);
-    if (!/^\w+$/.test(wie) || !q || nu - (zoekers.get(wie) || 0) < 2000) return;
-    zoekers.set(wie, nu);
-    youtube.zoek(q, true).then(lijst => ({ lijst }), e => ({ fout: e.message })).then(u => lijn.stuur('gevonden/' + wie, { soort: 'gevonden', id: kort(b.id, 20), ...u }));
-    return;
-  }
   if (b.soort === 'weg') {
     avond.rij = avond.rij.filter(i => !(i.id === b.id && i.wie === b.wie));
     return verwerk();
@@ -82,6 +74,7 @@ document.head.append(maak('script', { src: 'https://www.youtube.com/iframe_api' 
 
 function pakVolgende() {
   if (!avond.nu && avond.rij.length) avond.nu = avond.rij.shift();
+  if (avond.nu?.apart) los = avond.nu.vid;   // deze mag hier niet spelen en krijgt een eigen venster
 }
 function start() {
   pakVolgende();
@@ -311,30 +304,64 @@ function plaatsStem() {
 
 /* ---------- knoppen ---------- */
 const kiezer = nummerKiezer($('#kiezer'), n => {
-  const item = { id: nieuwId(), wie: 'scherm', naam: '', titel: n.titel, artiest: n.artiest, vid: n.vid };
+  const item = { id: nieuwId(), wie: 'scherm', naam: '', titel: n.titel, artiest: n.artiest, vid: n.vid, ...(n.apart && { apart: true }) };
   if (avond.nu || avond.rij.length) naamVoor = item.id;
   voegToe(item);
   kiezer.leeg();
+  toost(T(`Added ${n.titel}`, `${n.titel} staat in de rij`));
   $('#rij input')?.focus();
 }, {
-  vanzelf: !!youtube.sleutel,
-  bladeren: true,
-  zoekYoutube: q => { if (!youtube.sleutel) { $('#sleutelvak').showModal(); throw new Error(T('Set up YouTube search first, or paste a YouTube link here.', 'Stel YouTube-zoeken eerst in, of plak hier een YouTube-link.')); } return youtube.zoek(q); }
+  bladeren: true, magApart: true, openYoutube,
+  uitleg: T('Drag the video you want onto this page. Or copy its link and come back here.', 'Sleep de video die je wilt naar deze pagina. Of kopieer de link en kom hier terug.')
 });
 kiezer.veld.addEventListener('keydown', e => { if (e.key === 'Escape') kiezer.leeg(); });
-$('#adres').textContent = location.origin + '/*';
-$('#sleutelknop').onclick = () => { $('#sleutel').value = youtube.sleutel; $('#sleutelvak').showModal(); };
-$('#sleutel-op').onclick = async e => {
-  e.preventDefault();
-  const s = $('#sleutel').value.trim(), m = $('#sleutelvak .melding');
-  if (!s) { m.textContent = T('Paste your key first.', 'Plak eerst je sleutel.'); return; }
-  m.textContent = T('Testing…', 'Testen…');
-  try {
-    await youtube.vraag(s, 'karaoke');
-    bewaar.zet('sleutel', s); bewaar.zet('teller', { dag: youtube.dag(), n: youtube.gebruikt() + 1 });
-    location.reload();
-  } catch (f) { m.textContent = f.message; }
-};
+['sleutel', 'teller', 'zoek'].forEach(k => localStorage.removeItem('ak-' + k));   // van de oude zoekfunctie
+
+/* ---------- YouTube in een eigen venster ---------- */
+let zoekt = 0;          // tot wanneer we op een keuze uit YouTube wachten
+let klembord = false;   // of een gekopieerde link nog mag meedoen
+let magLezen = false;
+navigator.permissions?.query({ name: 'clipboard-read' }).then(p => { const zet = () => { magLezen = p.state === 'granted'; }; p.onchange = zet; zet(); }, () => {});
+function openYoutube(q) {
+  // Een link die al op het klembord stond, telt straks niet als keuze.
+  if (magLezen) navigator.clipboard.readText().then(t => kiezer.sla(t), () => {});
+  // Het venster komt op de plek van de video, zodat de wachtrij zichtbaar blijft. Speelt er iets, dan mag de tekst niet bedekt raken.
+  const v = $('main').getBoundingClientRect(), rand = outerHeight - innerHeight, boven = screenY + rand, links = screen.availLeft || 0;
+  let x = screenX + v.left, y = boven, b = v.width, h = innerHeight - $('#balk').offsetHeight;
+  if (bezig || b < 480) {
+    const vrijR = links + screen.availWidth - screenX - outerWidth, vrijL = screenX - links;
+    b = Math.max(480, $('#kast').offsetWidth);
+    if (vrijR >= 480) x = screenX + outerWidth; else if (vrijL >= 480) x = screenX - b; else x = screenX;
+  }
+  const w = window.open(zoekAdres(q), 'ytzoek', `popup,left=${Math.round(x)},top=${Math.round(y)},width=${Math.round(b)},height=${Math.round(h)}`);
+  if (!w) return T('The browser blocked the YouTube window. Allow pop-ups for this site and try again.', 'De browser hield het YouTube-venster tegen. Sta pop-ups toe voor deze site en probeer het nog een keer.');
+  zoekt = Date.now() + 15 * 60000; klembord = true;
+}
+// De videospeler vangt slepende bestanden op, dus die gaat even op slot zolang je in het andere venster zit.
+const slot = () => document.body.classList.toggle('elders', Date.now() < zoekt && !document.hasFocus());
+setInterval(slot, 400);
+window.addEventListener('focus', async () => {
+  slot();
+  if (klembord && Date.now() < zoekt && !document.body.classList.contains('sleept')) await kiezer.kijkKlembord();
+});
+let vanHier = false;
+const isLink = e => !vanHier && [...e.dataTransfer.types].some(t => t === 'text/uri-list' || t === 'text/plain');
+const sleepUit = () => document.body.classList.remove('sleept');
+document.addEventListener('dragstart', () => { vanHier = true; });
+document.addEventListener('dragend', () => { vanHier = false; sleepUit(); });
+document.addEventListener('dragenter', e => { if (isLink(e)) { e.preventDefault(); document.body.classList.add('sleept'); } });
+document.addEventListener('dragover', e => { if (isLink(e)) { e.preventDefault(); e.dataTransfer.dropEffect = /link/i.test(e.dataTransfer.effectAllowed) && !/copy|all|uninit/i.test(e.dataTransfer.effectAllowed) ? 'link' : 'copy'; } });
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) sleepUit(); });
+document.addEventListener('drop', e => {
+  if (!isLink(e)) return;
+  e.preventDefault(); sleepUit(); klembord = false;
+  const tekst = e.dataTransfer.getData('text/uri-list') || e.dataTransfer.getData('text/plain');
+  const a = new DOMParser().parseFromString(e.dataTransfer.getData('text/html'), 'text/html').querySelector('a');
+  kiezer.uitLink(tekst, (a?.title || a?.textContent || '').trim());
+});
+// Plakken werkt overal op de pagina.
+document.addEventListener('paste', e => { const t = e.clipboardData.getData('text'); if (!e.target.closest?.('input') && videoId(t)) { e.preventDefault(); kiezer.uitLink(t); } });
+
 $('#t-start').onclick = () => bezig ? klaar() : start();
 $('#pauze').onclick = () => bezig ? pauze() : start();
 $('#opnieuw').onclick = () => { if (bezig) { speler.seekTo(0); speler.playVideo(); } };

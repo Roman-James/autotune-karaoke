@@ -24,7 +24,6 @@
         <button id="soundcheck">Soundcheck</button>
         <button id="mickeuze" data-nl="Microfoon kiezen">Choose microphone</button>
         <button id="stemkoppel"></button>
-        <button id="sleutelknop" data-nl="YouTube-zoeken instellen">Set up YouTube search</button>
         <a id="uitleglink" href="guide.html" target="_blank" data-nl="Ableton-uitleg">Ableton guide</a>
         <a id="taal" href="?lang=nl" data-nl="English">Nederlands</a>
         <button id="leeg" data-nl="Nieuwe avond">New night</button>
@@ -87,22 +86,6 @@
   </details>
 </div>
 
-<dialog id="sleutelvak">
-  <form method="dialog">
-    <h2 data-nl="YouTube-zoeken instellen">Set up YouTube search</h2>
-    <p data-nl="Hiervoor geeft Google je een gratis sleutel. Dat hoeft maar één keer.">Google gives you a free key for this. You only do it once.</p>
-    <ol>
-      <li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener" data-nl="Open de YouTube Data API">Open the YouTube Data API</a><span data-nl=", maak een project als hij daarom vraagt en klik op Enable.">, create a project if it asks for one, and click Enable.</span></li>
-      <li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Open Credentials</a><span data-nl=" en kies Create credentials, API key."> and choose Create credentials, API key.</span></li>
-      <li><span data-nl="Beperk de sleutel tot de YouTube Data API v3 en tot de website">Restrict the key to the YouTube Data API v3 and to the website</span> <code id="adres"></code></li>
-      <li data-nl="Plak de sleutel hier.">Paste the key here.</li>
-    </ol>
-    <input id="sleutel" autocomplete="off" spellcheck="false" aria-label="YouTube key" data-nl-tip="YouTube-sleutel">
-    <p class="melding" role="status"></p>
-    <p class="klein" data-nl="De sleutel blijft in deze browser. Je kunt er 100 keer per dag mee zoeken.">The key stays in this browser. It gives you 100 searches a day.</p>
-    <div class="rijtje"><button id="sleutel-op" class="knop" value="op" data-nl="Test en bewaar">Test and save</button><button class="knop" value="nee" data-nl="Sluiten">Close</button></div>
-  </form>
-</dialog>
 <dialog id="micvak">
   <form method="dialog">
     <h2 data-nl="Microfoon kiezen">Choose microphone</h2>
@@ -112,11 +95,11 @@
   </form>
 </dialog>
 <div id="toost" role="status"></div>
+<div id="hier"><b data-nl="Laat los om toe te voegen">Drop to add it to the queue</b></div>
 
 <script src="lib/qrcode.js"></script>
 <script src="nummers.js"></script>
 <script src="kern.js"></script>
-<script src="youtube.js"></script>
 <script src="toonsoort.js"></script>
 <script src="midi.js"></script>
 <script src="stem.js"></script>

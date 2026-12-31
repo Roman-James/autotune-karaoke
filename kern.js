@@ -109,8 +109,12 @@ class Lijn {
   }
 }
 
+// Zoeken gaat op YouTube zelf: YouTube laat zijn zoekpagina niet in een andere site zetten, dus die opent in een eigen venster.
+// Een gekozen video komt terug door hem naar de site te slepen of door de link te kopiëren.
+const zoekAdres = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(/karaoke|instrumental/i.test(q) ? q : q + ' karaoke');
+
 // Eén zoekveld voor alles: de vaste lijst, YouTube en geplakte links.
-// opties.zoekYoutube(q) geeft een lijst video's of gooit een Error met een tekst voor de gebruiker.
+// opties.openYoutube(q) opent YouTube en geeft een Error-tekst terug als dat niet lukt; opties.uitleg is de hulptekst daarna.
 const NAMEN = { autotune: T('Autotune classics', 'Autotune-klassiekers'), meezingers: T('Sing-alongs', 'Meezingers'), nederlands: T('Dutch', 'Nederlands') };
 const plat = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[ø]/g, 'o').replace(/\$/g, 's').replace(/[^a-z0-9 ]/g, '');
 for (const n of NUMMERS) n.zoek = ' ' + plat(n.artiest + ' ' + n.titel);
@@ -122,62 +126,65 @@ function zoekInLijst(q) {
     .filter(x => x.p >= 0).sort((a, b) => b.p - a.p).map(x => x.n);
 }
 
-function nummerKiezer(plek, opKeuze, { zoekYoutube, bladeren = false, vanzelf = false, opTypen }) {
-  let beurt = 0, wacht;
+function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, magApart = false }) {
+  let beurt = 0, laatste = '', gehad = null;
   const veld = maak('input', { type: 'search', placeholder: T('Search a song', 'Zoek een nummer'), 'aria-label': T('Search a song or paste a YouTube link', 'Zoek een nummer of plak een YouTube-link'), autocomplete: 'off', enterkeyhint: 'search' });
-  const form = maak('form', { class: 'zoekbalk', role: 'search', onsubmit: e => { e.preventDefault(); clearTimeout(wacht); ophalen(); } }, veld, maak('button', { class: 'knop' }, T('Search', 'Zoek')));
+  const form = maak('form', { class: 'zoekbalk', role: 'search', onsubmit: e => { e.preventDefault(); naarYoutube(); } }, veld, maak('button', { class: 'knop' }, T('Search', 'Zoek')));
   const uit = maak('div', { class: 'uitkomst' });
   plek.replaceChildren(form, uit);
 
-  const rij = n => maak('li', {}, maak('button', { type: 'button', onclick: () => kies(n) },
-    n.beeld && maak('img', { src: n.beeld, alt: '', width: 80, height: 45, loading: 'lazy' }),
-    maak('span', {}, maak('b', {}, n.titel), maak('small', {}, n.artiest || n.kanaal || ''))));
-  function kies(n) { opKeuze(n); }
-  function leeg() { veld.value = ''; teken(); }
+  const rij = n => maak('li', {}, maak('button', { type: 'button', onclick: () => opKeuze(n) }, maak('span', {}, maak('b', {}, n.titel), maak('small', {}, n.artiest || ''))));
+  const knop = (tekst, onclick) => maak('button', { type: 'button', class: 'knop breed', onclick }, tekst);
+  function leeg() { beurt++; veld.value = ''; teken(); }
 
-  function teken(youtube) {
-    const q = veld.value.trim();
-    opTypen?.(!!q);
-    if (!q) {
-      uit.replaceChildren(...!bladeren ? [] : Object.keys(NAMEN).map((g, i) => maak('details', { class: 'groep', open: !i }, maak('summary', {}, NAMEN[g]), maak('ul', { class: 'nummers' }, ...NUMMERS.filter(n => n.groep === g).map(rij)))));
-      return;
-    }
-    const deel = [];
-    const link = videoId(q);
-    const eigen = link ? [] : zoekInLijst(q).slice(0, youtube?.lijst?.length ? 4 : 30);
+  function teken(stand = {}) {
+    const q = veld.value.trim(), deel = [];
+    if (stand.bezig) deel.push(maak('p', { class: 'hint' }, T('Checking the video…', 'Video controleren…')));
+    if (stand.fout) deel.push(maak('p', { class: 'melding', role: 'alert' }, stand.fout));
+    if (stand.apart) deel.push(knop(T('Add it anyway', 'Toch toevoegen'), () => opKeuze(stand.apart)), maak('p', { class: 'hint' }, T('It will open in its own window when it\'s their turn.', 'Hij opent in een eigen venster als het zover is.')));
+    if (stand.open) deel.push(maak('p', { class: 'hint' }, uitleg), knop(T('Paste link', 'Plak link'), plakken));
+    else if (q && !stand.bezig) deel.push(knop(T('Search on YouTube', 'Zoek op YouTube'), naarYoutube));
+    const eigen = q && !videoId(q) ? zoekInLijst(q).slice(0, 30) : [];
     if (eigen.length) deel.push(maak('ul', { class: 'nummers' }, ...eigen.map(rij)));
-    if (youtube?.bezig) deel.push(maak('p', { class: 'hint' }, link ? T('Checking the video…', 'Video controleren…') : T('Searching YouTube…', 'Zoeken op YouTube…')));
-    else if (youtube?.fout) deel.push(maak('p', { class: 'melding' }, youtube.fout));
-    else if (youtube?.lijst) deel.push(maak('h3', {}, 'YouTube'), youtube.lijst.length ? maak('ul', { class: 'nummers' }, ...youtube.lijst.map(rij)) : maak('p', { class: 'hint' }, T('No karaoke version found that can play here.', 'Geen karaokeversie gevonden die hier mag spelen.')));
-    else if (!link) deel.push(maak('button', { type: 'button', class: 'meer', onclick: ophalen }, T(`Search YouTube for “${q}”`, `Zoek “${q}” op YouTube`)));
+    if (!q && bladeren) deel.push(...Object.keys(NAMEN).map((g, i) => maak('details', { class: 'groep', open: !i && !stand.open }, maak('summary', {}, NAMEN[g]), maak('ul', { class: 'nummers' }, ...NUMMERS.filter(n => n.groep === g).map(rij)))));
     uit.replaceChildren(...deel);
+    uit.scrollTop = 0;
   }
 
-  async function ophalen() {
-    const q = veld.value.trim(), ik = ++beurt;
-    if (!q) return;
+  // Moet direct in de klik gebeuren, anders houdt de browser het venster tegen.
+  function naarYoutube() {
+    const q = veld.value.trim();
+    if (!q) return veld.focus();
+    if (videoId(q)) return uitLink(q);
+    laatste = q; beurt++;
+    const fout = openYoutube(q);
+    teken(fout ? { fout } : { open: true });
+  }
+
+  // Controleert meteen of de video hier mag spelen, dus niet pas als de zanger klaarstaat.
+  async function uitLink(tekst, titel) {
+    const vid = videoId(tekst), ik = ++beurt;
+    if (!vid) return teken({ fout: T('That isn\'t a YouTube link.', 'Dat is geen YouTube-link.'), open: true });
+    gehad = vid;
     teken({ bezig: true });
     try {
-      const vid = videoId(q);
-      if (vid) {
-        const v = await controleerVideo(vid).catch(() => { throw new Error(T('Can\'t reach YouTube. Try again.', 'Geen verbinding met YouTube. Probeer het nog een keer.')); });
-        if (ik !== beurt) return;
-        if (v.bestaatNiet) throw new Error(T('YouTube can\'t find this video.', 'YouTube kan deze video niet vinden.'));
-        if (!v.mag) throw new Error(T('This video isn\'t allowed on other sites. That goes for almost everything by Sing King and KaraFun. Pick another version.', 'Deze video mag niet op andere sites spelen. Dat geldt voor bijna alles van Sing King en KaraFun. Kies een andere versie.'));
-        return kies({ vid, titel: v.titel.slice(0, 90), artiest: '' });
-      }
-      const lijst = await zoekYoutube(q);
-      if (ik === beurt) teken({ lijst });
+      const v = await controleerVideo(vid).catch(() => { throw new Error(T('Can\'t reach YouTube. Try again.', 'Geen verbinding met YouTube. Probeer het nog een keer.')); });
+      if (ik !== beurt) return;
+      if (v.bestaatNiet) throw new Error(T('YouTube can\'t find this video.', 'YouTube kan deze video niet vinden.'));
+      if (v.mag) return opKeuze({ vid, titel: v.titel.slice(0, 90), artiest: '' });
+      teken({ fout: T('This video isn\'t allowed to play here. That goes for almost everything by Sing King and KaraFun. Pick another version.', 'Deze video mag hier niet spelen. Dat geldt voor bijna alles van Sing King en KaraFun. Kies een andere versie.'), apart: magApart && { vid, titel: (titel || laatste || 'YouTube').slice(0, 90), artiest: '', apart: true } });
     } catch (e) { if (ik === beurt) teken({ fout: e.message }); }
   }
 
-  veld.addEventListener('input', () => {
-    beurt++; clearTimeout(wacht); teken();
-    const q = veld.value.trim();
-    if (videoId(q)) ophalen();
-    // Staat het niet in de vaste lijst, dan zoekt hij na een korte pauze zelf door op YouTube.
-    else if (vanzelf && q.length > 3 && !zoekInLijst(q).length) wacht = setTimeout(ophalen, 1100);
-  });
+  async function plakken() {
+    try { await uitLink(await navigator.clipboard.readText()); }
+    catch { veld.focus(); teken({ fout: T('Paste the link in the search field.', 'Plak de link in het zoekveld.'), open: true }); }
+  }
+  // Na het terugkomen van YouTube: staat er een nieuwe videolink op het klembord, dan is dat de keuze.
+  async function kijkKlembord() {
+    try { const t = await navigator.clipboard.readText(), vid = videoId(t); if (vid && vid !== gehad) await uitLink(t); return true; } catch { return false; }
+  }
+  veld.addEventListener('input', () => { beurt++; teken(); if (videoId(veld.value)) uitLink(veld.value); });
   teken();
-  return { veld, leeg };
+  return { veld, leeg, uitLink, kijkKlembord, sla: t => { gehad = videoId(t) || gehad; } };
 }

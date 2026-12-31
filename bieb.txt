@@ -1814,7 +1814,7 @@ Roxette	Dangerous	sP1EBoaV2lI	236
 Racoon	Oceaan	XTUQzxmK-Io	162
 Taylor Swift	Our Song	CWw0MUJxOLg	212
 Ed Sheeran	Supermarket Flowers	FdNOFiM54V4	231
-Guus Meeuwis	Geef Mij Je Angst	w695Fj0_HLE	222
+Guus Meeuwis	Geef Mij Je Angst	L7Ckvt2jwQ8	261
 The Beatles	Yellow Submarine	1ANevHinhpc	175
 The Beatles	Penny Lane	CbZeefLu_Mg	189
 The Beatles	Lucy In The Sky With Diamonds	zSCSpJ_RBDQ	226
@@ -1823,7 +1823,7 @@ OneRepublic	Rescue Me	fYAkunmHf-Q	178
 Lou Reed	Perfect Day	tJ_zIVV4CdE	238
 The Rasmus	In The Shadows	YaXD-5Ltbyc	249
 Rod Stewart	Rhythm Of My Heart	2d4narluvKg	263
-Stef Bos	Papa	30eoWms7nug	190
+Stef Bos	Papa	CJZtMsyMnok	194
 Liezel Garcia	Gisingin Ang Puso	hXHSpZMKoGI	261
 TJ Monterde	Dating Tayo	DcEI2aEokks	264
 Erik Santos	I'll Never Go	XTWdZrd0-JI	269
@@ -2816,7 +2816,7 @@ The Darkness	I Believe In A Thing Called Love	g_mMdLr2RSE	219
 Taylor Swift	Delicate	DMmvTA3csgA	246
 Jennifer Hudson	And I Am Telling You I'm Not Going	iCOiaVKD21M	303
 Katseye	Animal	9daYl72iZ0A	166
-Andre Hazes	Waarom	pzZFNE9qbtw	240
+Andre Hazes	Waarom	3Nom7Bvq7IE	246
 Meau	Dat Heb Jij Gedaan	Rk_tK3JbPu4	220
 Yano	Banal Na Aso Santong Kabayo	eaJXriSSzts	271
 Frank Sinatra	Have Yourself A Merry Little Christmas	QAPq8cnUUR8	243
@@ -3095,7 +3095,7 @@ Michael Learns To Rock	Take Me To Your Heart	EIwW76OyJ3U	259
 Wicked	Popular	ji1nRX28zYA	224
 Edwin McCain	I Could Not Ask For More	hSO2OFqBysk	246
 Jazmine Sullivan	Bust Your Windows	fJGAaj0mbAY	227
-Flemming	Paracetamollen	YNpmiL5STOk	172
+Flemming	Paracetamollen	z9gzl5pjXns	189
 Hailee Steinfeld, Grey Feat. Zedd	Starving	xwJyxUg68TQ	200
 Pommelien Thijs	Atlas	mCmo5-kt6pk	195
 Linkin Park	The Emptiness Machine (For Solo Singer)	MYm1icAcq4A	206
@@ -4685,7 +4685,7 @@ Ademnood	Linda, Roos & Jessica	zns4Y_vUrb0	241
 Huey Lewis & Gwyneth Paltrow	Cruisin'	9SBGjOU5wHQ	306
 West Side Story	Tonight	34CoNcFSXPY	239
 Lorde	What Was That	B2wqfc7mhNs	220
-Hannah Mae	Waterdicht	27H6HsU1jQI	172
+Hannah Mae	Waterdicht	p4AM9CHoIlg	173
 Jim Reeves	I Won't Forget You	gJ4QQigIo9I	132
 Linkin Park	Somewhere I Belong	iMpti0UvSLQ	221
 Travie McCoy feat. Bruno Mars	Billionaire	D6dVWnKp6jY	198
@@ -5282,7 +5282,7 @@ George Strait	Famous Last Words Of A Fool	A876qNLe2kY	224
 No Mercy	Where Do You Go	7f957cWKtM8	271
 APO Hiking Society	Panalangin	Hzu15dgluSk	212
 Billy Joe Royal	Down in the Boondocks	xqG6UMbTBwk	160
-Klein orkest	Over de muur	fXpTP9fsCeY	217
+Klein orkest	Over de muur	rg-Yevx9FL8	211
 ZZ Top	I'm Bad, I'm Nationwide	8zERnG2gY54	273
 Def Leppard	Bringin' On The Heartbreak	ymDzrW0Qd4Y	274
 Tom Jones	You'll Never Walk Alone	9eeyRC5y0oY	219
@@ -5425,7 +5425,6 @@ Patsy Cline	She's Got You	yqWych0u1T0	185
 The Blues Brothers	Shake A Tailfeather	2B9DMilET-0	170
 Morissette Amon	Gusto Ko Nang Bumitaw	iGfC7oWfnsg	292
 Ana Gabriel	Simplemente Amigos	XsUj1CkFpwg	231
-Trijntje Oosterhuis	Ken je mij	_cfJgwGk0cI	334
 Faron Young	Hello Walls	cpvx09LMhhY	149
 Ella Fitzgerald	Misty	UqowU9alkHw	183
 George Strait	I Cross My Heart	7RvCxsift9o	207
@@ -5865,7 +5864,6 @@ Chronixx	Skankin' Sweet	jJoPkCiBvz8	259
 True Faith	Huwag Na Lang Kaya	MfLJk_rZJyw	215
 Toni Braxton	Breathe Again	t4lVrkFDekw	284
 Kenny Rogers	Daytime Friends	P5DtcOyM5pw	197
-Tenacious D	Fuck Her Gently	QqMaucK9rFM	142
 The Beatles	Things We Said Today	SChaKoPuBfs	161
 The Beatles	If I Needed Someone	AymFCjTZXWU	155
 Queen	Face It Alone	LTFIfo1IgBc	263
@@ -7261,7 +7259,6 @@ Ed Sheeran feat Eminem & 50 Cent	Remember The Name (Explicit)	i2juHVraXus	218
 Kiss	Hard Luck Woman	xI8ZCuUqXdI	205
 Georgie Fame & The Blue Flames	Yeh Yeh	xAzjkwgDq0o	177
 Britney Spears	You Got It All	y1ovZe7N--A	264
-Herman van Veen	Liefde van later	w_JL-jDnVwg	254
 Fiona Apple	Criminal	mYtJqo0GI5A	279
 TLC	Unpretty	dZjMTLAjG_0	316
 Andre Van Duin	La Boheme	3KwpFlRQEcM	225
@@ -7720,7 +7717,6 @@ Andrew E.	Shoot Shoot	f38P6UGuqn8	340
 Bad Manners	Special Brew	OOMhF6DLi6g	236
 Bruno Mars	Too Good to Say Goodbye	jSLNzODGaCw	281
 Zsa Zsa Padilla	Hiram	heCOt8YkMsU	229
-Ramses Shaffy	Zing vecth huil bid lach werk en bewonder	DKXNmt_FDis	235
 Louis Neefs	Benjamin	CKI_nNUdBLM	253
 Ozzy Osbourne	Dreamer	f_16Il1UrWo	296
 Gloria Estefan	Can't Stay Away From You	oVgmNtuKftQ	263
@@ -7793,7 +7789,6 @@ Mariah Carey	Whenever You Call	Y25WFTwuV-0	283
 Jan Smit	Vrienden voor het leven	50nvMH3dOII	177
 Loretta Lynn, Conway Twitty	After The Fire Is Gone	dJGyUoq-iDU	169
 Camille	Rihanna	at5bH1b00zU	182
-Elske de Wall	Heb het leven lief	myICz2_Nbtk	214
 Gins & Melodies ft. Hev Abi	Babaero	UTUn0fN4FZU	185
 Whitney Houston	Star Spangled Banner	dbPNKrU36dU	126
 Celine Dion & Barbra Streisand	Tell Him	7Eyrvj7qHMo	303
@@ -8935,7 +8930,7 @@ Herman Van Veen	Hilversum III	pravGvE0nGg	235
 Angela Aguilar	La llorona	HSWMwNWT9cE	387
 Imago	Spoliarium	CHgI3_8k9wk	335
 Jay Sean Feat. Nicki Minaj	2012	3-qjqanFqtw	239
-Laura Lynn	Jij doet de wolken verdwijnen	hsE1rzlxajA	197
+Laura Lynn	Jij doet de wolken verdwijnen	oZjQduzTa6M	202
 Pommelien Thijs	Onomatopee	JQvt2b0FOgs	181
 Taylor Swift	Jump Then Fall	gaDRziGyAM4	243
 Haim	Want You Back	YTMa6AU9Ow4	249
@@ -9818,7 +9813,6 @@ Dulce	Paano	jTe_wfpdK-g	226
 Modern Talking	No Face, No Name, No Number	K_LD_gmtNzw	243
 Dua Lipa x Angèle	Fever	7rCrlTrz87c	161
 Sam Smith	Palace	VsyaSLC5c4k	197
-Clouseau	Vonken & Vuur	XNNBai6Asxs	184
 Sarah Brightman	Dust In The Wind	Zyb6g-Jyunk	221
 G-Eazy & Halsey	Him & I	du5cnAOQtPM	274
 Golden Earring	Going To The Run	dXK37EWipUA	256
@@ -10284,7 +10278,6 @@ The Rolling Stones	Little Red Rooster	5eJ24GEgFRY	174
 Manfred Mann's Earth Band	Blinded By The Light	DEvrdRKSW5k	241
 Chicago	Look Away	sZrFQXN3J74	236
 Frozen	Laat Het Los	E9W4drgfNcA	219
-	Conchita Wurst Rise like A Phoenix Pitch-2	46Am3c-_NV4	185
 Yami Safdie, Camilo	Querida yo	YjdjOY8mYr0	124
 Sia	Rainbow	qmffo0Sv7wQ	216
 Wifiskeleton	Nope Your Too Late I Already Died	CerVKXKXlLg	123
@@ -10444,7 +10437,6 @@ Matt Monro	Somewhere	giUAOhV6a34	216
 Hall & Oates	You've Lost That Lovin' Feeling	E9tUneCCQg0	263
 Traditional	Silver Bells	WDEI_nC7VpI	160
 Digidi Digidi Hey	Dj. Ilham	OJeDTKSb-qY	219
-Luis Miguel Voi Apagar la Luz (tono	2)	HbzUzhWKzXM	250
 Liever te dik in de kist	Stef Ekkel Rene Karst	H81mg6D7g2A	239
 UB40	Impossible Love	Px2legJZCLk	305
 Corry & Rekels	Jukebox	7ud31p2NmcE	180
@@ -11167,7 +11159,6 @@ Lionel Richie	I Call It Love	06vtnGxVgUI	205
 Amy Winehouse	F**k Me Pumps	_IwC_XkpLTQ	218
 Elvis Presley	Young And Beautiful	qYezxn0yjPQ	139
 Jim Croce	These Dreams	Nht06DdYNIY	202
-	Domino Cluseau	R6_T0hPWBEw	253
 De Havenzangers - Eddy Christiani	Daar bij de waterkant	mXp1svpmbGo	196
 Olly Murs	Kiss Me	kqA7ZT8-jgQ	207
 Styx	Renegade	WsepvRXybz4	277
@@ -11465,7 +11456,6 @@ Jace Everett	Bad Things	EDqrFdW3QEc	173
 Eurythmics	Who's That Girl	2HV3snfTVk4	254
 Calvin Harris & Sam Smith	Desire	1U8rdPSMiM0	187
 Boudewijn de Groot	Welterusten Meneer De President	PaZ_zBEDqUc	154
-	Foto van vroeger Rob de Nijs	am0ygxEA_04	280
 Benny Neyman	Ik weet niet hoe	U-6ztZKZXq8	209
 Barbara Streisand	Woman in Love	Nv62GbJTlDc	246
 Dwight Yoakam	A Thousand Miles From Nowhere	wa9cLxSKugs	249
@@ -11601,6 +11591,7 @@ Buddy Holly	Brown Eyed Handsome Man	WWPoAswfQGU	131
 My Chemical Romance	Foundations Of Decay	XJkomyEYYLM	366
 Claude	C'est La Vie	V_pzrb0xWqg	177
 KAROL G, Marco Antonio Solis	Coleccionando Heridas	TI3nK45Ooo0	207
+Amor Eterno	Rocio Durcal	nEmb3Q-ZiRE	347
 Sunflower	Sierra Burgess	tPdgZpCT1J8	124
 Imen Es	1ère fois	_h7hmOW03ZQ	180
 Lullaby Version	You are my sunshine	EwzMfXHtpmE	224
@@ -11797,7 +11788,6 @@ Relationship	Young Thug ft. Future	draUlsN4Jc0	230
 Bart Herman	Ik Ga Dood Aan Jou	59vq_Ry3O94	185
 Margriet Hermans	Een Vriend	xIZVPOciBi0	193
 Marlene Dietrich	Paff Der Zauberdrachen	gBRFT61O-p8	209
-Lyle Lovett	If I had a boat	Lde3xUOW5Xs	183
 Frank Ocean	Pink + White	SH9_LrasMz8	196
 Arthur Nery	Higa	dOtMv6tCFUA	248
 The Housemartins	Build	BrBxEZkZ7Lw	271
@@ -12354,7 +12344,6 @@ Eminem	Till I Collapse	Ifpb2N7PD9M	336
 Bad English	The Price of Love	A8Y_VzpRp-Y	289
 Peabo Bryson	Can You Stop The Rain	npPyvLJQkvs	339
 Jessie J	Not My Ex	rnTuSigClZ8	233
-Lana Del Rey	Fuck it I love you	sU3VvyoIbrE	231
 Smiths	Back To The Old House	xauLiYWV1bg	194
 Fantasia	I Believe	4huhUNG4P0s	216
 Musiq Soulchild	Halfcrazy	g-DAmJBQh5U	253
@@ -12408,7 +12397,6 @@ KSI feat Trippie Redd	Thick Of It	6JJb1Wzsa4U	181
 Frankie Ruiz	Deseandote	fZe1JZGyi3s	305
 Sugarland	Just Might (Make Me Believe)	ZQT5Ye7oMH4	251
 Eddie Money	Take Me Home Tonight	usLcqIbV8DQ	219
-Sublime	Date Rape	vfSxAp-CJmI	237
 Whitney Houston	One of Those Days	eLd9Y2Neqxs	267
 Travis Scott	Stargazing	B2WulfuOknE	288
 Bonnie Raitt	Not The Only One	TnZGSrsM-NM	266
@@ -13028,7 +13016,6 @@ Roy Drusky	Another	Y6iSgkHtqTU	172
 Ja Zuster Nee Zuster	Hendrik Haan	ZGdvoJTgotU	143
 Willem Barth	Lieve Heer (Heb Medelij)	-vELTP0pLko	226
 Mieke	Een kind zonder moeder	L_S1Anwl99c	199
-Edsilia Rombley	De liefde van je vrienden	nckumA7q86s	231
 	't Dondert En 't Bliksemt	tQRaEF0b26M	194
 Eva	Coeur Noir	txbsvkxwBvk	181
 Janine Berdin	Narda	aW-Zw1yVmlk	233
@@ -13308,8 +13295,6 @@ Benny Neyman	Je Hoeft Me Niet Te Zeggen Hoe Ik Leven Moet	PfLOn12vdz4	203
 Navajita Platea	Noches De Bohemia	0IzWvEM6WTk	275
 Juila Michaels	Issues	Kf65xaj9PGc	176
 Al Martino	I'll never find another you	EZcmcEj6Rmw	197
-	Julio Iglesias Hey	8rpoUqJEEh0	308
-	Ich war noch niemals in New York	iSgLkjNL6Dw	298
 Marco Borsato	Je hoeft niet naar huis vannacht	3Ga25C6u2vA	214
 Andre Hazes	La Mama	aM-dcusBNdw	237
 Klubbb3	Het leven danst sirtaki	Vlon5RSgkgc	206
@@ -14235,7 +14220,6 @@ Jewel Villaflores	Duyog	FWd6TFox5fE	251
 Sade	Is It a Crime	b7wp4xipecs	383
 	Cliff Richard	2umEbb-JXQU	153
 Joe Harris	Drink rode wijn	55bBnGlf3-M	237
-	Christophe Aline Remix	ErpGJjg8c1g	206
 	Core N'grato Luciano Pavarotti	yFtDyUKKQ70	282
 	Noche de Ronda	9DBSaDQvRl8	196
 René Schuurmans	Is Het Leven Niet Mooi	12jYuMf4KKw	190
@@ -14454,7 +14438,6 @@ Katy Perry ft Doechii	I'm His, He's Mine	OocFpAL_7aw	215
 Dilaw/FEMALE KEY	UHAW	dOnnHBIe7iw	258
 Nicole & Hugo	Goeiemorgen morgen	tArknBWXkrg	174
 Bobbejaan Schoepen	Zie ik de lichtjes van de schelde	kzoVsdRrmnw	173
-	Luther Vandross The Impossible Dream	r3ssO0nS8r4	333
 	Howard Carpendale Fremde oder Freunde	_tQyjW4_lW0	270
 	Gerard Joling Love Is In Your Eyes	vVfi8_utLnk	181
 	Tabitha Het spijt me niet	vJ6HDc5y41g	148
@@ -14662,8 +14645,6 @@ Peter Maffay	Die wilden Jahre	QQfd27Z0JGU	230
 Los Angeles Negros	Como quisiera decirte	WQ77OmMB40U	167
 Kim Bum Soo	I Miss You	EPk0fSqhpzA	239
 Into the Woods	Giants in the Sky	efI2jSimJ6E	188
-	Patrizio Buanne A Man Without Love	226imvt_4M0	205
-	Bruine Ogen huilen niet Willy Alberti	Pnr52UHp3Rg	206
 	Als ik je weer zie	XhfQdCB1SGQ	234
 Ja Zuster Nee Zuster Ft Barry Stevens & Carla Lipp	Bello Niet Zo Trekken	o4fWFlelgDA	154
 Ja Zuster Nee Zuster	Jij Hebt Gelogen Gerrit	u28NV5uHdkI	143
@@ -14743,7 +14724,6 @@ YNW Melly	Murder On My Mind	Ysi1QAFy4VE	256
 Hepie & Hepie	Ik Heb Alleen Nog Maar Die Foto	J2az5hfzUdk	219
 Gers Pardoel	Zijn	zvACBdMTtT4	198
 Nino Bravo	Libre	LeQPAPC86gs	252
-Karaoké Les Poppys	Isabelle, je t'aime (Avec choeurs)	pvCchTAsSYY	201
 Ray Charles	I Believe To My Soul	j8Q-Lh3u7P8	194
 Celine Dion/MALE KEY	It's All Coming Back To Me Now	xT5XNFv1Aw4	462
 Air Supply/FEMALE KEY	I Can Wait Forever	6ClmJf_cZ0Y	323
@@ -15763,7 +15743,6 @@ Lil Kleine & Ronnie Flex	Stoff und Schnaps	msvgIHN2uP4	153
 Pcdj Dex 3 Re	The	YeWLB8y-Yz8	508
 Milo J	NIÑO	GCpaD0bCH1E	221
 Thurl Ravenscroft	You're A Mean One, Mr. Grinch	M_r1551qI6k	210
-Pak maar mijn hand	Nick en simon	MvcTCW8wZqY	211
 Paul Severs	Zeg "ns meisje	YafAT7By1m8	180
 Brace & Jeffrey Heesen	Van mij alleen	PRdX5uRlpyA	144
 Tino Martin & Emma Heesters	Loop niet weg	pcM9AwOTZJk	188
@@ -16032,7 +16011,6 @@ Gladys Knight & The Pips	If I Were Your Woman	VYzzAj2tDpA	200
 Icehouse	Crazy	Ysj5JoZzdoE	219
 Matchbox	Rockabilly Rebel	zsmZu9T-CJQ	170
 James Morrison	The Pieces Don't Fit Anymore	SgU-JNYZUl0	260
-Chris Tomlin	Holy Forever	LyJJU5Urtow	334
 Mary J Blige	Not Gon' Cry	9eS4GKcpHI4	301
 Jack Harlow	Tyler Herro	ic2cBfVFQUQ	166
 Priscilla Block	Just About Over You	MpxGK9V3zQg	180
@@ -16324,7 +16302,6 @@ Alan Walker	Different World feat. Sofia Carson, K-391 & CORSAK	o1RsPGIK6Tk	213
 Taylor Swift	King of My Heart	McwjAWowg4s	219
 Johnny Ray	I'll never fall in love again	WS_GRo1EghQ	160
 Jan Smit + Backing Vocals	Tranquilo	vRFkxXXghUg	208
-	Pobre Diablo Julio Iglesias	1ida_mC6WZ0	175
 Danique Graanoogst	Dit ben ik	3fBXnrurId4	231
 	Fire Pointer Sisters	xwSTHQecZOQ	214
 Chappell Roan	California	U0viEtdp16c	211
@@ -16454,7 +16431,6 @@ Matt Dusk	Back In Town	R-7dKlsIX7Y	220
 Ja Zuster Nee Zuster Ft Hetty Blok & Leen Jongewaard	Duiffies Duiffies	64SmPrcluAA	101
 Mouth & McNeal	Ik zie een ster	ctVHje4RKw4	180
 Rocky Vosse	Pretty Belinda	vVus-HYe8tQ	181
-Wende Snijders	Mens durf te leven	yovvq3u8OgY	151
 Frans Bauer	'N Trein Naar Niemandsland	di_0qZ_sdxE	215
 Johnny Jordaan & Willy Alberti	Oh zwarte zigeuner	s9hfO4-4oRY	162
 Boudewijn De Groot	Kinderballade	FJHmScxixTE	256
@@ -16520,7 +16496,6 @@ Hillsong Worship	Still	cZFXweYIk5A	417
 Jeremy Zucker & Chelsea Cutler	You Were Good To Me	fNYTkKpOJdA	217
 Shoti	LDR	notPOAEt_hE	228
 Liesbeth List	Brussel	tcpUuDJwZsg	183
-	Morning star George Baker Selection	nlew7su9nwU	208
 Tante Dees	Wie Sjoen Os Limburg Es	TWK140yE8NQ	142
 Monique Smit	Twijfelaar	SYOdEmM1ER0	182
 Passe Partout	De doodgewoonste dingen	5894PwhkOr8	232
@@ -16959,7 +16934,6 @@ Snik	Medusa	4lqs0ZAzjSw	173
 Maître GIMS	La Même	4FiTTrLbvLM	198
 Jon Bon Jovi	Please Come Home For Christmas	5OHgM8tnQ0g	184
 Maroon 5	Beautiful Goodbye	9l20nDXD9FE	296
-Stray Kids	Megaverse	ZaWuCBIA5Do	208
 Dina Bonnevie	Bakit Ba Ganyan	RVU9nEPogw0	190
 Klimaxx	I'd Still Say Yes	kzaY74eviaM	303
 Aiza Seguerra - OPM Love Song	Pagdating ng Panahon	4eV5atDqtRE	264
@@ -17276,7 +17250,6 @@ Tothapi	Celeste	loCN68XvcjA	204
 Regine Velasquez/MALE KEY	Pangako	tPhKzSoghog	296
 Janine Teñoso	Ang Awit Natin	1zVBEzyL1jY	296
 Kinderen voor Kinderen 41	Ineens is alles anders	GRSzp0SOtzg	226
-	Marc-Anthony-&-Lopez (tono-2)No-Me-Ames	afgVhrZVmtQ	288
 	Viky Leandros Ich liebe das Leben +2	7O-lIUnaZcs	307
 Rob Dekay ( The Passion )	Ik ben maar een mens	dG6AC0Bh5lQ	246
 OG3NE	Dat Ben Jij	eDvUPkeuqn0	253
@@ -17475,7 +17448,6 @@ Julie Andrews	My Favourite Things	orVhXAa-iSs	165
 Lianne La Havas	Bittersweet	-4_ZHAKKrq8	246
 Madison Beer	Home With You	u4TjAMPpfVA	191
 Bamboo - OPM Rock Anthem	Noypi	mJkSGBWLVrI	270
-	Engelbert Humperdinck Killing Me Softly	qqdM5BDvWw0	234
 Bilal Wahib	Paranoia	rbyB5uAmGrI	217
 Maan	Niks is heilig	p6buaOVY62A	195
 Ja Zuster Nee Zuster Ft Loes Luca	Aan De Trapeze	-lXl1cyKx64	167
@@ -18160,7 +18132,6 @@ Set It Off	Partners in Crime (feat. Ash Costello)	KIOFcxl06XI	219
 John Denver/FEMALE KEY	Take Me Home Country Roads	vH8TnLn6HKE	215
 Will Andy	Oh what a kiss	EhYP4uSSXlA	158
 	Isabella Pantoja Porque me Gusta a Morir	MSX2J_pSGW8	323
-Nella Fantasia tone	1 Ennio Morricone	wAPD-NK0GJI	217
 	Te Desean Luis Miguel	lTdrO2rg4xw	270
 BOEF ft Bilal	Vergeten	nmWKJUZ0zxk	179
 Aliyah	Wolk	ILNoSFjBQo0	222
@@ -18668,7 +18639,6 @@ LANY	Super Far	bxBWaMxBhJ8	211
 Peabo Bryson & Roberta Flack	Maybe	TZPA6ojdIWc	232
 Emman Nimedez	Kung Pwede Lang	jRpX1zO-BUA	208
 Will Tura	Er is een plaats in m'n armen	fe06O4ii1LM	210
-	Hij was maar een clown Ben Kramer apre ski	Km_pvYarBFs	207
 	Me Va Julio Iglesias	oqUMOttSGb0	279
 Mark van Overveld	Stil in mij	pNni8NvR8m4	195
 Andre Hazes Junior	Wat is de waarheid	khR5bYaez2o	151
@@ -18941,7 +18911,6 @@ Her's	Harvey	49dnroTzAEQ	212
 Liezel Garcia/MALE KEY	Gisingin Ang Puso	j04f7SQkXDs	266
 Celine Dion/MALE KEY	Because You Loved Me	9bTRpC9zS8s	285
 Jim Brickman/MALE KEY	Your Love	MT5qFMwK22U	237
-	Christophe Aline	TgKOYiBthAY	176
 	Rocio Jurado Viva el Pasodoble	g14XCqEGRxE	298
 	Andre van Duin La Boheme	PeLSVdMc-WQ	246
 Glennis Grace	Ik wil niet zonder jou	HeDig5Nhzv4	297
@@ -19167,7 +19136,6 @@ André Hazes	Wie kan mij vertellen	2Cw0agMy77A	188
 Rene Froger	Doe maar gewoon	rC10JbbiHdA	193
 Lowland Trio	Mijn naam is haas	qcbEFFZBIwo	191
 Jo Vally	Aan elke vrouw	Tbtc47QrFbk	233
-OBZ	Ik ben kachel	AuwytYm8czs	211
 Stef Horn &	Domino	1YDd0jao4TU	181
 Jaman	Blijf bij mij de hele nacht	BkGeIgJAOCM	199
 Annie Heuts	Zwarte Lola	HI9fRjwAmnk	139
@@ -19562,7 +19530,6 @@ Hekje31 x JayKoppig x J.FIZ x Ksix x Dior	Vaag (Remix)	pdFfaaot6ec	187
 Theo Diepenbroek	Oh Darling	3tj3Z4FwKV4	209
 Pipo de clown	Pipo	Z2FNqEZVEZE	179
 Bobby Prins	Santa Maria	CdBeKfKlduI	195
-Willie Nelson	Moments of Forever	6GyYKA2IqOY	228
 De Sjonnies	Heb je roos in je blonde haren	DVEP8oV_sQs	192
 De Wiko's	Op het perron	P2lQlz6riyc	320
 	Daar was laatst een meisje loos	Rf_-wcu9AFk	155
@@ -19695,7 +19662,6 @@ Sieneke	Wat 'n ellende	ONcx7XMoVFY	230
 Sjonnies	Annemarie	XuzmLtobN4g	223
 Henny Vrienten	Als je wint	mJW0KGyaX1s	223
 Dana Winner	Het is een wonder	MXsAFdgVTJ0	191
-Johnny Tillotson	It keeps right on a-hurtin	43ucON3Uhqs	168
 	Justin Wellington Iko Iko	c794yfLnr4E	182
 	Niels Destadsbader Mee Naar Boven	2hK3XmxN3bo	208
 	Louis Neefs Lichtjes van de Schelde	0HKW2_3gLRE	180
@@ -19841,7 +19807,6 @@ Victorious Cast	It's Not Christmas Without You	L37I2BZrH94	154
 Amiel Sol/FEMALE KEY	Sa Bawat Sandali	7Oh-1mVzzFo	319
 Zangeres Zonder Naam	Het Konijntje	hucxkIGM0MQ	167
 Hervé Vilard	Reviens	NsT_7pGq358	233
-	Gerhard Wendland Tanze Mit Mir In Den Morgen	NDTADwYfKbM	179
 	Pino Donaggio Io Che Non Vivo	PZxCUYEMaxs	179
 	Nino d'Angelo Tornero	GOkK2VZLuDI	228
 	Willie Albertie De Glimlach van een Kind	WAiP9uobsC4	186
@@ -20218,7 +20183,6 @@ Macklemore feat. Ryan Lewis and Wanz	Thrift Shop	2zehgcStZlw	245
 Louis Tomlinson	Angels Fly	zVhzIv8ROAU	232
 The Hollies	Yes I Will	iYZC1aixrbM	186
 Stevie Wonder	I Was Made To Love Her	pSBLkkC_8RA	157
-Thomas Benjamin Wild Esq	I've No More Fucks To Give	PgYDohFK_ZY	186
 Luke Bryan	Fast	C2900CgxL3o	203
 Tate McRae	2 hands	6f7ueo_W43M	202
 Juanes	Para tu amor	kQapz2g1NJk	255
@@ -20502,7 +20466,6 @@ Hoàng Thùy Linh	See Tình (Cukak Remix)	weChItqBsHI	178
 Lillix	What I Like About You	KHBewOd6FMk	181
 Cold Chisel	Forever Now	aadovKSq7JM	284
 Toby Keith	Drinks After Work	WU3ITe6K5WQ	224
-	Andy Borg Schwartze Madonna	qytZsBA22S0	204
 Bente	Verander Mij	RrdAT-hFi_Q	207
 Danique	Perfect voor mij	QaO7tMq54Bk	199
 Paul de Munnik & MEAU	Stap maar in bij mij	fboNAafD3I0	183
@@ -20548,7 +20511,6 @@ Oasis	It's Gettin' Better (Man!!)	e0dVBPeHzRs	325
 Blondie	Union City Blue	kVDBjg1BeY0	191
 Missy Higgins	Scar	YZF3baV3lAY	226
 Machine Gun Kelly & Camila Cabello	Bad Things	ApKE5q4Oneg	250
-Red Peters	Closing Song (Get The Fuck Out)	ZVQ8SgNDZkg	205
 Toni Basil	Hey Mickey	Hk2lZXcR4NA	261
 J Cole	KOD	KlGUSUu8a-c	208
 Death Cab For Cutie	What Sarah Said	pGOyfM1pngg	380
@@ -21028,7 +20990,6 @@ Buck Owens	Santa Looked A Lot Like Daddy	d40HC3lChj4	144
 Ed Sheeran feat HER	I Don't Want Your Money	TGAzbkeX_sw	213
 Rage Against The Machine	Testify	AXzkW-mVaRg	211
 Time Bomb	Zach Gordon	ApaQ4fM4VBg	187
-	Marianne Rosenberg Wann	6QUU9Kd1vmg	226
 	Volumia Er is altijd een weg	NLo0UXT8hp4	254
 	Nena Gib Mir Die Hand	TVXId1tqIjs	253
 Numidia	Shape i'm in ( Beste Zangers )	AofoFcrer1s	249
@@ -22352,7 +22313,6 @@ Unpretty - Glee	I Feel Pretty	7Mw04rwsF34	139
 George Strait	I Can Still Make Cheyenne	-kX_vLopmB8	265
 Piano Singalong	When You're Smiling	6zCfYK0vOGM	112
 Mamma Mia 2	When I Kissed The Teacher	dTlHy5Ys3Rk	188
-Celine Dion	I Hymme A I Amour	NUm5bWZrqF0	247
 Hank Williams	Lost Highway	PHa6_Z78NN0	193
 Broadway: Hairspray	Without Love	lfG7j-sUHR8	283
 Elaine Paige, Barbara Dickson	I Know Him So Well	TlEFt1i8IMk	248
@@ -23217,7 +23177,6 @@ Tim McGraw	Southern Girl	v6mnOg9qb2E	282
 Mel Tillis	I Believe In You	9v9JFrxP6wM	164
 Chad Brock, Hank Williams Jr., George Jones	A Country Boy Can Survive	70F8mrRoCKk	252
 E-rotic	Max Don't Have Sex With Your Ex	YARyrk7d8rs	224
-Pennywise	Fuck Authority	bDnaumOoobg	197
 NOFX	The Separation of Church & Skate	nv2Ywc9BhKc	192
 The High Strung	The Luck You Got	Nmd7KRnJz9s	170
 Earth, Wind & Fire	In The Stone	vECeFxsGIKA	251
@@ -23387,7 +23346,6 @@ Qing Madi	American Love	_4ldwZEj3As	191
 Jagged Edge	Promise	FbW4SubCBMU	247
 Mac Ayres	Slow Down	hsaS3bWDwxY	246
 Little Bit	Forget About Me	SATcOvO20m4	252
-DJ Khaled	Wish Wish ft. Cardi B, 21 Savage	Z0MUuyItIPw	209
 Little Mix	Nothing Else Matters	0U4e13or7ik	236
 Destiny's Child	8 Days Of Christmas	q8-IMFkfMco	211
 Banks	Gemini Feed	gBhRX2OoK6s	191
@@ -24378,8 +24336,6 @@ Bart Herman	Bartje is een leuke naam	2Q_O24ThCl0	192
 John Terra	Als je de taal van de liefde verstaat	HOuGnSIsrnU	199
 	Jannus In Gedachten Fluister Ik Jouw Naam	t20nUdXqVU0	246
 	Kerstin Ott Wegen Dir	WQSJmQfJBDY	219
-	Joe Dolan Make Me An Island	l2ybREgYto8	184
-	Blue Spanish Eyes	yU-GI69Itlo	170
 Zoe Livay	Dat ze van hem houd ,	UaRKIHbS250	207
 Laetitia Gerards	Mama kijk ik kan het zelf	IzV5FLKhiWc	256
 Snelle	Radio	iU1JttynpMM	201
@@ -24516,7 +24472,6 @@ M83	Midnight City	BhgBwQVpvvk	241
 Funkadelic	One Nation Under A Groove	OHSwxqVQra4	247
 Tom Jones	Puppet Man	uayfRiy_Z-Q	219
 Troye Sivan	Youth	UnVCTS1mo80	198
-System of a Down	Fuck The System	K-bqhVOUyLg	136
 The Rolling Stones	Let It Bleed	7UIMDuErOsA	324
 Sherrie Austin	Never Been Kissed	-usb-tcW1zw	241
 Cal Smith	Country Bumpkin	aEkIBUoIgzU	229
@@ -25842,7 +25797,6 @@ Steve Lacy	Sunshine ft Foushee	m81hg1mYFgw	294
 Andy Williams	May Each Day	IK5G0ncu3D4	183
 Aerosmith	Sweet Emotion	WVT2dSa78EE	231
 Elvis Presley	Didja' Ever	uypQolj--FA	167
-Vicente Fernandez	Por Tu Maldito Amor	wqLVppON4do	258
 Legally Blonde	Serious	QTnBIpP3CFw	207
 Leonard Cohen	The Partisan	mjKkFI22FdE	218
 Mel Tillis	Coca Cola Cowboy	1kNcyiJCMwE	220
@@ -26020,7 +25974,6 @@ Alison Krauss & Union Station	The Lucky One	6psYlxGQJ7g	196
 blink 182	Anthem	PXynXTvwnUA	218
 Zach Bryan feat. Lana Del Rey	Lies	sOCXUi8FCY0	224
 Jelly Roll	Dreams Don't Die	7CP4f04Fvas	182
-	René Schuurmans Laat de zon in je hart	5obYsQYNu74	215
 Roxeanne Hazes	Vreemde voor mij	MbGT8-HLfzs	202
 Boaz	Angel by my side ( Engelbewaarder )	MQ8w6QytH_0	201
 Kris De Bruyne	Amsterdam	gt-45CR7a5o	158
@@ -26571,7 +26524,6 @@ Air Supply/FEMALE KEY	The One That You Love	VeFIsuivTzo	277
 Air Supply/LOWER KEY	Goodbye	HDKAfuM-NYU	259
 Red Velvet (from START-UP)	Future	zgk-C0FTiiM	237
 Bob Scholte	Breng eens een zonnetje	aUGq4P5w4sM	191
-	Dansez maintenant Dave	1YvGASrv5tg	202
 Golden Earring	Buddy Joe	R4KATxcb8ME	230
 Within Temptation	Mother Earth	0iQcZjhylNE	258
 Bladee	Dont Wanna Hang Out	5u2ZeUrxMjA	102
@@ -27184,7 +27136,6 @@ The 1975	If You're Too Shy Let Me Know	JKjfX_fn0KQ	256
 Traditional Christmas Carol	The First Noel	41SvcdrECWU	303
 Barry White	Never Never Gonna Give You Up	SeFIAqP8fHM	266
 Arctic Monkeys	Knee Socks	d7OIIX-FBnI	256
-Benson Boone	Drunk in my mind	Xtrw-QNi4Nw	252
 Johnny Horton	The Mansion You Stole	Qiid7fg_xjc	191
 Mandy Moore	Crush	mLAwgj0Y3ag	239
 The Bellamy Brothers	Lovers Live Longer	A2l-JTRs0gk	212
@@ -28082,7 +28033,6 @@ Papa Roach	Dead Cell	8MGyW1zeNvY	187
 	Proud Mary	kaUutSINL9E	187
 Hansen tomas	1000 en 1 gedachten.	hU4aTOf7_A4	223
 Matheu	Dans met jou	TFmgV1PvY88	177
-	Banda Bassotti Bella ciao	vGwQWsJP6cs	139
 Kilima Hawaiians	Er Hangt Een Paardenhoofdstel Aan De Muur	WQHPa0G5Efc	211
 Charles Aznavour	La Bohème (Achraf Kallel Remix)	J35yfXZuZQw	273
 Eddy Christiani	Spring Maar Achterop	re5AVqdvXGs	187
@@ -28973,7 +28923,6 @@ Sam Gooris	Mademoiselle Minette	HLQIPTnuDIg	184
 Will Tura	Rock 'n roll in m'n hart	uwyDCMLHzDA	225
 	Alles wat ademt Rob de Nijs	3nD_7gq7xI4	134
 Rene Carol	Rote Rosen, Rote Lippen, Roter Wein	YdqEwqeOIQc	213
-	Whitney houston one moment in time tone +1	DaRB7qokTCY	282
 Van dik hout	Alles of niets	U_fX9pq0jSw	302
 Albert De Booy	Trees Heeft Een Canadees	J9QfErQ5ees	157
 Angelique	Een Beetje Geld Voor Beetje Liefde	w7yF0BT3xW4	186
@@ -29327,7 +29276,6 @@ Aliyah	7 nachtjes	W2-wlpytgSE	203
 Corry konings	Buenos noches mi amigo	LXUeFUmH7Jw	235
 Helen Chapiro	You don't know	owFZjdQKEoc	163
 Spirit	Sofa King	NGbWcJRz5vw	245
-	Si On Chantait	VOzs7ja7K5s	202
 Rikki Borgelt	Amsterdam gaat dood	3u4fCZiplSo	255
 Marc Winter	Waar blijft die ouwerwetse winter	r8boN9fXK-E	203
 Normaal	Ballade van een muzikant	Ea1EuStWIZc	198
@@ -30169,7 +30117,6 @@ Toontje Lager	Verdriet In Het Verschiet	TA3lyIrx0AA	250
 Mike Peterson	De Liefde Die Leeft	1k4ZjL-9EAo	175
 Jimmy Frey	Droom met me mee	N2WIHI9NsPs	217
 Kris Kross Amsterdam ft Donnie en Roxanne	Der Af	4jCsy7BfHn4	167
-	Andy Borg Adios Amor	J5t9F3Ir1lQ	212
 Jo Depoortere	Liefde op het eerste gezicht	9XGNeJgKAec	252
 GiZzieB feat Dimi	Wat Zou Je Doen	ex9NfqB4K1I	232
 Jimmy Frey	De smaak van je lippen	j7SF5LtFycA	179
@@ -30498,7 +30445,6 @@ John Paul Young	Standing in the rain	RnM1TVDj72c	251
 Zo bijzonder	Gers Pardoel - the pharmacy	1rhw169BmIM	205
 Doe Maar	Doe Maar Net Alsof	HKY2WW-DvY0	360
 Toontje Lager	De Deur Staat Altijd Op Een Kier	BvBsmu4lCRo	184
-Esther Van Cartier	Opblaaspop	n2YHGt4Z77k	184
 Pommelien Thijs	Een vrouw die gewoon bestaat	loSsS4hFLHQ	187
 Gert Timmerman	De Stem Van Mijn Hart	6devRxeKyFM	177
 	Potjandorie Lellebel	MsX9Ma4aptg	215
@@ -31003,7 +30949,6 @@ Tammy Wynette	Apartment no.9	Wi6YaqMjN58	177
 Antonio da costa	Soca soca	-lE7qzVkKss	216
 Little Mix	Bounce Back - beat	wROBYuxfrCM	168
 Butterflies	Willem Wordt Wakker	TPOmb6Srkts	114
-	Jürgen Marcus Ein festival der liebe	aQR7M1wf_po	241
 Elton John	Captain Fantastic And The Brown Dirt Cowboy	voIgEOYemGA	362
 Elvis Presley	I Wanna Be Free	8FC2AneOwlQ	151
 Jamie Rivera	Jubilee Song	kCvjmCLaRJ8	237
@@ -31799,7 +31744,6 @@ Nirvana	Been a Son	vifbdII1xVI	147
 Sublime	Pawn Shop	5PowoMV3EBY	366
 Descendents	Good Good Things	jiKPLxDCks8	161
 The Dead South	Banjo Odyssey	Msc-AKIXFhY	222
-N.W.A.	Fuck the Police	N9THxv7b9xA	336
 Molotov	Marciano I	mg95_MldRc4	266
 Ramones	Do You Remember Rock'n'roll Radio	3K8HRS1E2sw	253
 Snow Strippers	Under Your Spell	Pr2uI3MkGhc	237
@@ -32497,7 +32441,6 @@ The Doors	The Soft Parade	YLTw4rWDj-M	530
 Killswitch Engage	Rose of Sharyn	7s_yuKfgEjo	229
 System of a Down	Revenga	yHJ9RzEtTbg	229
 Rainbow Kitten Surprise	Cold Love	_ZrObmJ51Xs	246
-Eminem	Just Don't Give a Fuck	5fYNKWti0KE	252
 Type O Negative	Summer Breeze	mMht_4Mf1H8	499
 Penelope Scott	Rät	OT7hoHL9vNY	206
 King Missile	Detachable Penis	8Fi-qvm23Ek	202
@@ -33056,7 +32999,6 @@ Neutral Milk Hotel	Holland, 1945	_IXpDvdqeZo	201
 Notorious B I G	One More Chance	Chf49WogTUY	291
 Laufey & the Iceland Symphony Orchestra	Best Friend (karaokr	EYgJPvPx16A	207
 Dawn Penn	You Don't Love Me	SuqofZ21PHE	296
-Dirty Dancing	I've Had The Time Of My Life	BNfM044ymNk	321
 Boyce Avenue	My Immortal	9eEcOPwE4Uc	267
 La Mave ft. Nateman	Dominga	uku2TkWHnso	228
 Ron Henley	Iladnasanwakan	5AryhEJT92I	293
@@ -33274,7 +33216,6 @@ Liam Gallagher	Now That I've Found You	T1IA6gJR-ic	212
 Gerry Cinnamon	What Have You Done	C_1NcrTzyIc	165
 Arijit Singh	Aaj Zid	BvTtLw6JgOc	282
 Phoebe Bridgers	Punisher	NG6SdGj-Qi8	194
-Roberto Alagna	Cielito Lindo	pfW4XWZALiY	187
 The Statler Brothers	The Class Of '57	4t3D2iMoacQ	170
 Rascal Flatts	Why	J5fn1_etcug	312
 Waylon Jennings	Can't You See	OfNoO15FY4w	245
@@ -33426,7 +33367,6 @@ Metallica	Leper Messiah	qUVQdqQoONQ	341
 Snoop Dogg	Tha Shiznit	_6_7T1HdK28	282
 Placebo	Sleeping With Ghosts	XnIh_vpDPCI	279
 Primus	Too Many Puppies	rJpBgYKq99c	239
-Alestorm	Fucked with an Anchor	E5WQxOArt34	211
 Kasane Teto	Tetoris	YNl9MIiZi48	159
 Kimi ga Kureta Mono	secret base	fy9ceXOha78	305
 B Komachi Ai (No Guide Melody) Lyric Romanized Oshi no Ko	Sign wa B (Ai solo ver.)	Lzn_A9zc2TM	236
@@ -34253,7 +34193,6 @@ Finch & Tream	Liebe auf der Rückbank	x7RJEo-DJ6E	199
 Dua Lipa and Elton John	Cold Heart	-3_FzXCUqKc	222
 Aayega Aanewala	Mahal	9kpRcinNzHg	404
 Kenny Rogers	I Just Dropped In	58hF_J6PJlY	125
-Kendrick Lamar	Backseat Freestyle	ZYNkx20bD4Y	214
 Young Dolph	100 Shots	ptKijK8pRbU	287
 Hannah Montana	Wherever I Go	8uHKPOf3tHk	230
 Skusta Clee	BEBE	7xQbTnCMrBU	197
@@ -34842,7 +34781,6 @@ The Chi-Lites	You Don't Have To Go	EPs9UqxTInM	266
 David Bowie	Cactus	3QWQxY2bOMg	185
 Will Tura	Vlaanderen m'n land	fJxdOZtBUFg	207
 Het Zwanenkoor	Wij Zijn De Vrouwen Uit De Jordaan	cySRAzmUtz4	322
-Jon Lajoie	High as Fuck	hKSyN3odAr4	176
 Luis Mariano	Le charme de Dolorés	kIgwVUviDww	222
 Ekkstacy	i walk this earth all by myself	6YDaVaKMEIY	162
 Bambee	Bumble Bee	cmlD9_9KxEY	207
@@ -34979,7 +34917,6 @@ Cliff Richard	Dancing Shoes	leF5zT-4rJk	139
 Herman's Hermits	Wonderful World	yvkQf_xrv3Q	127
 Tom Jones	If This Is Love	8oH2um5iGm4	227
 Engelbert Humperdinck	Let's Kiss Tomorrow Goodbye	H-VHVisPCiY	166
-Lainey Wilson	Whirlwind	qB3zTkZ-UYw	260
 Reba McEntire feat. Kelly Clarkson	Because Of You	VcUzFUA3b_w	236
 Spring Awakening	Whispering	uqExKqxBy5E	223
 Johnny Rodriguez	I Wonder If I Ever Said Goodbye	OZO2PpjhGz4	186
@@ -35016,7 +34953,6 @@ Junior Senior	Rhythm Bandits	nIiHbwehIkE	194
 Five Finger Death Punch	Fake	q-pZwaw3Xs4	228
 Jody Watley	Real Love	2EP9YraHJwY	291
 Hedge Hoppers Anonymous	It's Good News Week	uRFibikIj8g	145
-Giovanni Zarrella Arcobaleno (pich	2)	njNvNcrM7Ec	229
 	Tino Martin Het is goed zo	qjWhCFWNQo0	230
 Wesly Bronkhorst	Beter Wordt Het Niet	wCmDxNW09Hk	163
 Zarah Leander	EIne Frau Wird Erst Schön Durch Die Liebe	w3TsFTuq4Zo	212
@@ -35123,7 +35059,6 @@ Belee	Top Diesel	J7Irn2zBuBQ	180
 Kapo	Ruff	5VlRXfYjNP8	149
 Sebastián Yatra, Daddy Yankee, Natti Natasha	Runaway ft. Jonas Brothers	XxHapiksw30	223
 Jung Moon Sung , Jeon Mi Do	When You're In Love	j9yQO6UY_tg	179
-Silva Gunbardhi ft. MANDI ft. Dafi	Te Ka Lali Shpirt	8_Oz3kIhr4A	189
 Höhner	Prinzessin	VjyK7_2EWnM	200
 Fendi Drip	LUCIANO feat UFO361 & LIL BABY	GHHU8t0C5Dg	223
 George Jones	Wild Irish Rose	-nxy1I8XfW0	294
@@ -35274,7 +35209,6 @@ Andy Williams	Try To Remember	O3TnSInEm5A	240
 Eminem	Marsh	AWFn0hgMLkI	236
 Elaine	You're the one	1dlnBt7mT20	203
 Flora Cash	You're Somebody Else	8mo2bbK8saQ	224
-Wheeler Walker, Jr	Fucked By A Country Boy	RN7bGgOEQgY	157
 TV Themes	Maybe Tomorrow (Littlest Hobo)	qeMNQoKJ4_I	155
 ChocQuibTown, Becky G	Que Me Baile	Hz1Ugka6N-c	227
 Rivermaya - OPM	Himala	CRX_Im7S6Ug	220
@@ -35377,7 +35311,6 @@ Tove Lo	bitches ft. Charli XCX, Icona Pop, Elliphant, ALMA	kLUxzqyqA-Y	198
 Basil Valdez - OPM Classic Love Ballad	Kastilyong Buhangin	hdpWA2q4Hd4	246
 Paul Simon	I Know What I Know	DruqTQwdkZc	194
 Rick James	Ghetto Life	xnhMcEt0Qek	260
-Esther van Cartier	Ik Wil Geen Chocolade	4cpcErBjYPU	145
 	Grootste lellebel	-CsB1QjHzIU	205
 James Smith	Tell Me That You Love Me	tg8Ggn9AC_I	193
 Staind	Not Again	IFrS0snJ2tw	261
@@ -35757,6 +35690,7 @@ Alan Parson Project	Eye In The Sky	sZUlX4eUAgg	248
 Eliza	Wasn't Looking	0QaEbTgB13A	246
 Pricetagg ft. CLR	Kontrabida	8ryU3TjhAnU	309
 Gabry Ponte	Tutta l'Italia	sS6HFh7y0WA	195
+(I've Had) The Time Of My Life	Dirty Dancing	pccNIsS9WdY	284
 Major Lazer & Mø	Lean On	9Fhne2Dbdes	170
 Toto	Pamela	O0QX4K-5Rrw	311
 Jodeci	Cry For You	22b-5jOEU7A	307
@@ -35917,7 +35851,6 @@ The Saturdays	What Are You Waiting For	LT1P4Bowv2M	218
 Calum Scott	Come Back Home	yVqb6hXglCM	207
 Prince Royce	Darte un Beso	fULAveYOQlg	218
 Bubba Sparxxx	Deliverance	_jhAQ8Dx7nU	317
-	Gilbert Becaud L important c est la rose	12Cafh8BgSs	225
 Numidia	Eenzame Nacht	aonUpsSPPvc	212
 French Montana	No Stylist ft. Drake	d2ciGQjj39A	193
 Reba McEntire	Today All Over Again	1Bdl0F5-JL0	226
@@ -36529,7 +36462,6 @@ Connie Allen	Rocket 69	I0OEDS1mmF8	165
 Sturgill Simpson	Living The Dream	eR-xpe6Qi64	232
 King Gizzard & The Lizard Wizard	Robot Stop	2NCNDASasYs	328
 Ed Sheeran	The Man	o3Opd2X7mqY	261
-Muck Sticky	Fuck Off	gy0CoXVegq8	113
 Hollow Coves	Purple	8Qrh9l5EO_k	266
 Raimundos	I Saw You Saying (That You Say That You Saw)	UowKWs4VaTA	203
 Bon Jovi	Wild In The Streets	WbdEeHLYh4g	236
@@ -38704,7 +38636,6 @@ Lemon Demon	As Your Father I Expressly Forbid It	JCe_WG612fY	174
 J.J. Cale	Cocaine - Eric Clapton	_KlNc17fkCg	173
 Marva	Salvatore	KrFo8mqGzos	171
 Edith Piaf	Monsieur X	k5xiyahFoq4	207
-	Tante Dees laat zich verleiden	9a58Jd06pKM	273
 Jasper Steverlinck	Domino	QkGDGNS80xc	210
 Pentatonix	Mary, Did You Know	9N_yWTKcVj8	204
 The Holloways	Generator	8h2WVnt7waw	193
@@ -38776,7 +38707,6 @@ Rihanna	American Oxygen	iR7BYr6yz0o	330
 Standard	Amazing Grace	iz3m1bTZWoI	212
 Cold War Kids	Hang Me Up to Dry	5Vbi2i8mzks	226
 Viagra Boys	Man Made of Meat	7qidm2ZGh7w	202
-Dead Kennedys	Too Drunk to Fuck	fhGT1w85tPs	165
 Head Automatica	Beating Heart Baby	VZiK5Y6iQms	224
 Soul Coughing	Circles	ghb6GuLaO20	187
 R.A. The Rugged Man	Definition of a Rap Flow	0kZ8wJN5Smc	226
@@ -39346,8 +39276,6 @@ Lee Greenwood	I Still Believe	07lYf_hK5I4	240
 Bonnie Raitt	All At Once	DT1oOwNM6aQ	311
 5 Seconds Of Summer	Good Girls	fFlWwIcvQ5k	219
 Dragon	Rain	vRlrOgtATxg	220
-Al Bano & Romina Power Sharazan	2	wvp3uA2N5uU	273
-	Chris Wolff Am Strand von Maspalomas	qsHr1E1-UcQ	222
 Maggie Reilly	Everytime We Touch HD 100+ Untertitel! Text!	msjdGHn0TZI	261
 Ian Van Dahl	Castles in the Sky Cover	znvKtjFImO4	188
 Snip & Snap	Blonde Mientje Heeft Een Hart Met Prikkeldraad	0gC-86l4Eak	170
@@ -39521,7 +39449,6 @@ Ministry	Bad Blood	7lfxV64Xmzg	301
 Pharrell Williams	Marilyn Monroe	GFmCAxxrvZc	338
 Kenny Chesney	Flip-Flop Summer	pKLZvWeF4pk	268
 Salvatore Adamo	L' Amour te ressemble	y8lFI2ude1k	220
-	Julio Iglesias El bacalao	YjB24YSyl2s	275
 KaraTube: Gers Pardoel	Ik neem je mee	2fKhFo8HCVE	205
 Benson Boone	The Time Of My Life	wmdp6vVLgAA	217
 The Coasters	Young Blood	3_Oh8ZyamJ8	154
@@ -40147,7 +40074,6 @@ Judas Priest	The Green Manalishi With The Two Pronged Crown	DAww39di36c	208
 Sweet	Action	Mz-1ykLT43c	210
 David Alexander	Feelings	0pt09mfnSmc	216
 Sonu Nigam	Mere Haath Mein w/English Translation	wtr0unT92ek	326
-Taylor Swift	The Prophecy	5VVOzcmfn8I	272
 Heuss L'enfoiré & Jul	Moulaga	bfEx3HtCS8M	186
 Conway Twitty	Julia	09tDMyAKStA	237
 Lana Del Rey	Carmen	Y0sQ5vRpaCs	259
@@ -40181,8 +40107,6 @@ Ella Henderson	Everything I Didn't Say	Rj9wRVlwl4A	220
 Cavetown	I Miss My Mum	tZXBpqMPWfU	185
 Maisie Peters	Sad Girl Summer	ZuYpXFSbK28	174
 Roxette	She's Got The Look	AJwnguHuSFE	239
-Martha Wainwright	Bloody Mother Fucking Asshole	mFykXgVXzY8	205
-Rosalía	Milionària (Fucking Money)	mPol7M-VC6M	167
 Faouzia	Birthday	whd3WNPZ8hM	239
 Perrie	If He Wanted To He Would	I1dOut-PZ0E	206
 Kontra K	Geboren Um Zu Leben feat - NESS	kBPk9mmGjh4	182
@@ -40477,7 +40401,6 @@ Randy Travis	Forever Together	MokWL-sXoTU	195
 Lianne La Havas	Elusive	CI3mvd5cRQU	237
 Josh Wilson	Jesus Is Alive	Z7z_c2NEPCg	228
 Dustin Lynch	Seein' Red	GnG2M5KhCSc	206
-Hannah Mae	Wat wil je van mij	M9RbvmSfjg0	202
 Floyd Collins (F Minor)	How Glory Goes	YFq_GltBQMM	303
 Piano	Skype Tomorrow" from We Are the Tigers	QP_DKBjqIkk	285
 Mariah Carey	Looking In	CJo7YxjI9TI	225
@@ -40546,7 +40469,6 @@ All Time Low	PMA ft. Pale Waves	zUYHnqecGRU	206
 Mahalia	Surprise Me	KVZ4x8bejrI	222
 Los Lobos	Beautiful Maria of My Soul	JXp2Gza-f88	272
 Waylon Jennings	I Ain't Living Long Like This	ljPHE4ik9AM	288
-Calle 13	Baile De Los Pobres (con segundas voces)	XqBQS6He1TE	218
 Mano Negra	Señor Matanza	SUlXDaZp0Ok	231
 Helluva Boss	What Went Wrong	j63LxvemwqQ	203
 Simon And Garfunkle	Scarborough Fair	7PKWnxjWqdA	192
@@ -41391,7 +41313,6 @@ Taio Cruz and Kylie Minogue	Higher	iRF9ZXvN_-U	197
 Aaron Tippin	Without Your Love	HJrtBm19DBM	198
 Elliott Yamin	Fight For Love	SySGbpejQMA	238
 Type O Negative	I Like Goils	YY_eIM4a_UI	168
-	Marianne Rosenberg Er gehort zu mir REMIX	bEMrMwtOhs4	266
 Esther & Desiree	Ik Ook Van Jou	Fgd-hogVoOg	119
 Heikrekels	Blijf Van Me Houden	nQ4_xsXYwQw	186
 Jonas en Jelle	Mijn hart bloedt	GM2WJM0ewMg	198
@@ -41611,7 +41532,6 @@ De Stoempers	Als Ik Nog Een Keer Zou Trouwen	BXFY7jkjhSA	190
 Johnny Jordaan	Nieuwe Feestpotpourri deel 2	qiZAnbcBPxo	203
 In This Moment	The Purge	qN05yhXZX84	241
 Alberto Cortez	Boni Boni Bonita	5Tbh96gRGWs	120
-	EastSide Band, Count On Me	7i52AWBIK0I	325
 Martin Morero	Spijt Is Voor Later	WJIqz6BvFgk	188
 	Tante Leen Als Ik Weet Dat Jij Van Mij Houdt	1A6TPMyjkg4	165
 Margriet, Wim & de Heikrekels	Hé José	kOzHIPZHvCs	166
@@ -41821,7 +41741,6 @@ Jasperina De Jong	De Oudjes	eK0F3DIvhgc	246
 Conny Stuart	Mannen Te Koop (de Mannenwinkel)	0nMXiNLkr4I	231
 Keith Urban	You're My Better Half	GG1cUPbJtWY	247
 Biffy Clyro	Folding Stars	NcZg0itAyd0	264
-	Christophe Aline REMIX 24	lZByoQrkS3I	191
 	Het lied van een dronkaard	ar8_JV1INTE	224
 Rob De Nijs	Voor 1 Nacht	bxwfMS4z5Mc	222
 Neon Jungle	Louder	2kVu6ljvLpw	221
@@ -42070,7 +41989,6 @@ T-Pain	Sho-Time (Pleasure Thang)	34HCUYwXKiU	240
 Louis Tomlinson	Bigger Than Me	FkTz29YCj4U	230
 Striking Matches	Trouble Is As Trouble Does	57rfPruhw_Q	233
 Retromusifun	't Spinnerslied	veQ8xSxfylo	202
-	De troubadour Lenny Kuhr Pitch +2	O4eJV-nozjA	208
 The War On Drugs	Strangest Thing (Live)	pMTnqk7GvjU	388
 Basshunter	1319 Now You're Gone	aEdsq5zrUdc	231
 Gert Timmerman	De Schommelstoel	h2bTiSvPK7Q	173
@@ -43061,7 +42979,6 @@ Anuel AA, Daddy Yankee, Karol G, Ozuna & J Balvin	China	CEcTOrVMM0c	296
 Electric Light Orchestra	Here Is The News	GPGkHpSSLNk	260
 Thinking Fellers Union Local 282	Cup of Dreams	q1wggPwsRGE	401
 Zarah Leander	Wass Wissen Manner Von Liebe	ZZTdW46GvDw	185
-	One Way Wind Remix The Cats	8AaAYMz2LSc	235
 Willy Alberti	Ik Heb Het Geluk Besteld	m0XrYMcilwQ	133
 Willi Rose	Puppchen Du Bist Mein Augenstern	SsEci8T4iNY	139
 Celine Dion	Any Other Way (If There Was)	SvxCePTA7pE	245
@@ -43177,7 +43094,6 @@ Ricky Skaggs	I Don't Care	VUNeXTLQPAU	150
 Children's Music	When The Saints Go Marching In	aFQCZjmH268	158
 Mk ft. Becky Hill	Piece of Me	3U3JC3VANQ0	199
 David Guetta, Chris Willis & Cedric Gervais	Would I Lie To You	2GvzsyQTyjc	215
-Hannah Mae	Deze is voor jou	G3Kmz7esfck	163
 Spooks	Things I´ve Seen	vGh3ZGa19ng	254
 Little Anthony & Imperials	Shimmy, Shimmy, Ko-Ko Bop	Cmgkl8igLkU	285
 Washington, Grover Jr. & Bill Withers	Just The Two Of Us	rJpYRzzI6zc	249
@@ -43336,7 +43252,6 @@ Faith Hill	The Lucky One	_lVU19X-YOg	220
 Engelbert Humperdinck	When I Say Goodnight	gk7Z4jmXAHM	158
 Toby Keith	Get My Drink On	6uB78rQETuQ	196
 	The Drifters Something Tells Me , Pich-2	knafgxfV0Cc	211
-Uncle Dippy	Seks Symbool	6uQIEBd55yU	152
 	Ik ben met jou niet getrouwd	g4FXx9002l0	179
 Joe jackson	Number two	eGoanp9dKEQ	245
 Zayn	Die For Me	NIJgngPVGo8	188
@@ -43451,7 +43366,6 @@ Hillary Duff	So Yesterday	8hu2P6-A7VU	227
 Nujabes ft. Akin Yai & Cise Star	Feather	uWD9XH3RgEM	173
 The Dead South	People Are Strange	HY4hYaedlc4	194
 King Mala	Cult Leader	6ooN9Fmccw0	164
-Pepper Coyote	No Cock Like Horse Cock	AMfkLtMAOB0	141
 Hippo Campus	Buttercup	5XbLpqiTvII	245
 Polaris	Hey Sandy	6HGG02s_nEI	136
 Danny Brown	Ain't it Funny	jJchzKGxJt0	178
@@ -43777,7 +43691,6 @@ Onyx	Slam	i90LlZQDW_w	221
 Mariahlynn	Once Upon a Time	cViHCrhiOrI	163
 Mf Doom	Gas Drawls	AACa9m3VFZU	224
 Bombay Bicycle Club	Always Like This	Zl24z1gkcKI	251
-Fatboy Slim	Fucking in Heaven	e7jF6pyhU-Y	252
 Flight of the Conchords	Mutha'uckas	RVWFvHzNTRI	147
 Riskay ft. Aviance & Real	Smell Yo Dick	MBv_um_FELA	235
 Talking Heads	Dream Operator	xznybaXILEk	279
@@ -44423,7 +44336,6 @@ Grace	Hell Of A Girl	Sa3DNeEGVwk	218
 The Stylistics	Sixteen Bars	jeewYQFP4ec	231
 David Alexander	Cry	8PHiiVyTpe0	269
 Kelly Clarkson	I Forgive You	5v_atitEtCw	229
-The Feelgood Orchestra	Abba Madley	sx0rKsem2fU	379
 Jackson Five	I'll Be There	vnKt_xp6mzA	101
 Kenny Rogers, Dolly Parton	I Believe In Santa Claus	hPVBgzuww-0	193
 Boston	Long Time	pYyZghzFfJU	319
@@ -44528,7 +44440,6 @@ The Vaccines	Back In Love City	tYV_bn5s9gE	229
 Barbra Streisand	All The Way	FQjR1R-9dgY	226
 Tanya Tucker	Pecos Promenade	aDNP_7tvu7M	165
 September	Can't Get Over	qzVbUjsQASs	199
-	Cindy & Bert Spaniens Gitarren +2	3toTa7SKF2A	186
 Wesly Bronkhorst	Ik Ben Een Vechter	Qr5MczxpkdU	168
 The promise of love	Bruce reimer	xek0D-e9aGw	152
 Bonnie Raitt	Steal Your Heart Away	a3KtV-yXDO8	300
@@ -44660,7 +44571,6 @@ Cold	Gone Away (a Song for Starr)	TccQFyoCk00	200
 Alkaline Trio	Queen of Pain	CZL3rXAPosQ	242
 Ramones	Gimme Gimme Shock Treatment	0z8iUWLVeOs	110
 Ramones	You're Gonna Kill That Girl	__3IqBWZYMM	176
-South Park Ost	Uncle Fucka Duet	zz1f9gVt3js	89
 Rancid	Sidekick	RWC34FDkswI	139
 Todos Tus Muertos	El Espejo Punk Rock	2UGMsAGBZfY	276
 Linda Ronstadt & Aaron Neville	All My Life	jxJD22AR_A0	245
@@ -44806,7 +44716,6 @@ Quinn XCII	U & Us	XaNEZ-ttsxg	227
 Kygo with Zara Larsson & Tyga	Like It Is	xH9Qt0gTkE0	200
 Danique & KATNUF	Hoe Kan Het Zo Zijn ,	95TpXfKy65E	193
 Benny Neyman	Steven	YyXKnOmGLD0	218
-The Maverick	Dance the night away	fOIbcquBrfw	328
 Adele Bloemendaal	Vaders Fanfare	1bQAF4i6Od8	222
 Steve Wariner	Drive	bsJCgrRLBqc	167
 Shenandoah	Janie Baker's Love Slave	sxIHXNz4H04	188
@@ -45130,7 +45039,6 @@ Metallica	Holier Than Thou	DQHRtW4eO_w	228
 Five Finger Death Punch	Thanks For Asking	Z6emZJ2AInk	199
 Primus	To Defy the Laws of Tradition	gGaoBMW2wuI	401
 Primus	American Life	Xa-DJu1L-F4	273
-Muse	We Are Fucking Fucked	QvX4nUqPIDY	217
 Jonathan Young	Poor Unfortunate Souls (Metal Disney)	xgASw1n9Noo	176
 The Amazons	Black Magic	13iYCPUM2pU	274
 Them Crooked Vultures	Bandoliers	UnSQ1LSuWtA	343
@@ -45310,7 +45218,6 @@ Foo Fighters	Come Alive	_4jVmrtW45E	315
 Buckner and Garcia	Pac-Man Fever	JFaWgocNdCU	230
 Sonata Arctica	White Pearl, Black Oceans	QBxSXN0aWp8	536
 The Dead Milkmen	Dean's Dream	UzItNiKQJSQ	118
-Pantera	Fucking Hostile	GSunT6W3b0A	182
 Weird Al Yankovic	Stop Forwarding That Crap to Me	lmP8eALG61s	346
 Eminem & Bizarre	Amityville	SDXKrBW8zxA	255
 Method Man	Judgement Day	8q6xTDCbwhM	306
@@ -45949,7 +45856,6 @@ Dance Gavin Dance	Strawberry Swisher Pt2	0NHbCXFtk8I	209
 DJ Snake & Lil Jon	Turn Down For What	igCULn9ylVQ	223
 irma thomas	ruler of my heart	vv9vfvR2zc8	177
 Base Acustica	Napule è	TRiUqh6iw60	188
-Colin Graham	Horse Outside	6n8FnJFeOKQ	205
 Eagles	Ol' 55	Zbyew4MtEQs	276
 Midland	Cheatin By The Rules	gSg8UhalVoo	242
 Gavin James	Tired	XQm4KXAoSkA	234
@@ -46468,7 +46374,6 @@ Gg Allin	You Hate Me and I Hate You	u66GhaK7mUY	117
 2 Minutos	Cancion de Amor	5CcEkW1CCQ4	155
 Orville Peck	Summertime	NOO6OAWXm1w	192
 Fear	I Don't Care About You	d0uY7rzQbQY	125
-Misfits	Angelfuck	-2rnrp3j0ms	118
 Michael Jackson	DS	MGOIo_1utZ8	301
 Garth Brooks	Walking After Midnight	Dn0oKaSExMg	173
 Elton John	This Train Don't Stop	AuevVO5sB7g	288
@@ -47403,7 +47308,6 @@ Jake Hoot and Kelly Clarkson	I Would've Loved You	mx1Vw1A2bPE	269
 Green Day	Stay The Night	qOUTGRX3Cy0	279
 Red Hot Chili Peppers	If You Have To Ask	R-yPM8t4TPk	227
 There For Tomorrow	A Little Faster	b2M46Cqyu4s	188
-Juan Gabriel	No Tengo Dinero	iB3rcQl3QfQ	209
 Patsy Cline	How Can I Face Tomorrow?	dLcYu-lvvqY	151
 Nine Inch Nails	Came Back Haunted	aKKNDXVYOSQ	332
 Gary Numan	Me I Disconnect From You	v8Iaeymago8	200
@@ -48526,7 +48430,6 @@ Joe Diffie	Next Thing Smokin'	osRo3FeLRRw	187
 The Warren Brothers	Where Does It Hurt	4IPk7HGydgg	254
 Rizzle Kicks	Tell Her	vEfGyVNvpI4	218
 Reba McEntire	One Honest Heart	cR3wakIUVEQ	237
-Robbie Williams Angels XXV	1	12CBcglJzA0	266
 Uncle Dippy	Verloren Strijd	VzaP2ezzE5w	291
 	Die goeie oude tijd met een knipoog	iEC6uKwVY0A	239
 Upsilone & Olivia Stone	Isabelle	dbPPwikczZY	161
@@ -48565,7 +48468,6 @@ Papa Levante	Me pongo colorada	xJOYAMqmU9g	257
 La Mafia	Nuestra canción	5w9pYiy1_5s	209
 Rosalia, Ralphie Choo	Omega	8HEshA3ysaU	176
 Carlos Rivera, Becky G, Pedro Capo	Perdiendo la cabeza	QMIAhiTP1Yg	170
-Rocio Durcal	Amor Eterno	PzXqHR3eHUU	440
 Melompat Lebih Tinggi	Lomba Sihir	JhEiw2KqlxM	258
 I"ll Never Go	Khel Pangilinan	z_gXxcyR8NA	259
 Dstance	Niña Bonita	E3wiXgO2e3w	347
@@ -48763,7 +48665,6 @@ U2	Bullet The Blue Sky	IFZ46Ftj-ao	276
 Mr. Bungle	My Ass Is On Fire	ANWwjQm5rxc	472
 Weird Al" Yankovic	Polkamania!	ZWhoy1xizDY	247
 Cocteau Twins	Carolyn's Fingers	PYioAi55v-Q	188
-Rage Against The Machine	Wake Up	V74hKm2nYnw	365
 Sugarcult	Bouncing Off The Walls	GBoDU1bpPBY	161
 The National	Bloodbuzz Ohio	Jygb7xYhxQg	279
 Ozzy Osbourne	Revelation (Mother Earth)	cxlynLawG_s	373
@@ -49025,7 +48926,6 @@ Kelela	A Message	luRVXjJdrZA	232
 Friendly Fires	Skeleton Boy	vqyxQ71BARw	214
 Def Leppard	High 'N' Dry (Saturday Night)	dXkd-P7ihi8	207
 	Guus Meeuwis Brabant	TOMOUK1B7Cs	217
-	Karel Gott Einmal um die ganze Welt	1f6mI99kEDY	177
 Tante Dees	Essepoes Is Jarig	ApavyMX5Cmw	97
 (-2 dt) Kanye West	Runaway	_O4fyKwqSZs	363
 Johnny Jordaan	Opoe's Gebed	yuV278DXdYc	238
@@ -49038,7 +48938,6 @@ Donna Lewis	Without Love	dJxZo_9uDNs	229
 Little Jackie	The World Should Revolve Around Me	rIsUc-5XXHs	199
 Doves	Words	qiFYDISG8fI	345
 Sheena Easton	What Comes Naturally	91yn4azx8WE	291
-	Jimmy Somerville Can t Take My Eyes	8fdd9U7TKHE	263
 Russo	Onder invloed	UhYeZXA1hEE	182
 Peter Koelewijn	Kom Van Dak Af	iIPRCSZAwdY	162
 Sonja	Heerlijk Dat Het Volop Zomer Is	nUuJBS1kXfI	160
@@ -49542,7 +49441,6 @@ Karol G	Bichota	XAbCHogW7xA	177
 Uncle Dippy	Niet Bij De Pakken Neer	4OXlvk-K_xc	177
 Tante Dees	Stukkie Rijden	YHRzR1EBCY8	205
 Sigourney K	Sauvignon	2Jazvm_Fb-U	183
-Johan Cruijff	Oei Oei Oei (Dat Was Me Weer Een Loei)	piGcI7NvDqQ	177
 Cocktail Trio	Petronella Puinpoeiers Pillen	Q1BkKJzFbKk	142
 Herman Berkien	Neem Nooit Een Meid Uit 'N Café	1iAvi-CHK-I	205
 Delta Goodrem	A Little Too Late	MqmVgtufRFs	226
@@ -49692,7 +49590,6 @@ Neck Deep	Torn	JFWvuAVkZzE	245
 Tanya Markova	Stranded	4CCsoKULx7k	281
 Lucio Corsi	Volevo Essere Un Duro	EYHKEaOyCvY	205
 Rita Ora + Liam Payne	For You	PJbZe3uWr5g	247
-Warren Zevon	My Shit's Fucked Up	T3iILoKWMLw	172
 Ben Rector	When a Heart Breaks	L1acNObVO3k	261
 Suzy Bogguss	Aces	Yy5_gc_Qy34	227
 Bobby Brown	Good Enough	Rjuklp7qK_U	262
@@ -49859,7 +49756,6 @@ Me First and the Gimme Gimmes	Mandy	O6RDQYk6UtU	156
 Betty Davis	Nasty Gal	P5YcaDoPYbE	289
 Danzig	Dirty Black Summer	9Aeb4W-dq9k	276
 Lars Frederiksen and the Bastards	To Have and to Have Not	u9-0QIKD4Tg	173
-Hank Williams Iii	P.F.F.	PAdM1A3uSOY	608
 The the	Uncertain Smile	H7X5hxiDOfw	418
 Ramones	I Remember You	Na7XIZKeSqI	146
 Magazine	Shot by Both Sides	QQ11h_I1pm4	250
@@ -49869,7 +49765,6 @@ Kano	T-shirt Weather in the Manor	_LrBeETvE-k	338
 Shonen Knife	Buttercup (I'm a Supergirl)	atJwkTdPs4s	172
 Mack Allen Smith	I'm Not Drunk, I'm Just Drinking	0eQrcP1Qkwo	149
 The Saints	(I'm) Stranded	hnIgt2rjF_k	232
-Gg Allin	I Wanna Fuck Myself	F1givVpmnCs	190
 Angelic Upstarts	Solidarity	VRpB9HYI-Lo	321
 Joy Division	No Love Lost	cANbeau51gc	237
 Lagwagon	MR. Coffee	ld1aN8ilC3U	154
@@ -50400,7 +50295,6 @@ Days N' Daze	Day Gaunts	eWqUNxUT9BM	204
 Girlschool & Motörhead	Please Don't Touch	V6QLNF3If_I	178
 Borknagar	Up North	grrVRST_ZZQ	386
 Sleaford Mods ft. Amy Taylor	Nudge It	nVz566LAd3Y	231
-blink-182	Fuck a Dog	maFPYIN5XPc	96
 Raekwon	Incarcerated Scarfaces	vvykj7DMJHc	297
 The B-52's	Strobe Light	V1P5kdQW5TM	245
 The D.O.C.	The Formula	KNyT_h3Xo5M	271
@@ -51518,7 +51412,6 @@ Base Acustica	Vivere	ggdco7lpSGo	264
 Base Acustica	Guido Piano	wzhcErPBuQ4	223
 Richard Ashcroft	C'mon People We're Making It Now	6FhJnI7Pu_w	251
 Sam Hunt	Ex To See	3SlqsZ01Dao	224
-Kesha & Big Feedia	Raising Hell	OguPGXV0CKI	205
 Loonie ft. Kat Agarrado	Abante	QRfuZjOUbn8	279
 Mike Kosa, Loonie, Smugglaz, Jskeelz	KLBW	vHSLiJVspwI	292
 Shaed & Zayn	Trampoline	Ad5ho0Xz3TY	193
@@ -53093,7 +52986,6 @@ Limp Bizkit	Don't Change	LwljZBWsa-c	184
 G.G. Allin	Son of Evil	d-HBxfgKbIc	200
 Buck-o-nine	My Town	e-EzGCYk614	220
 Hüsker Dü	Something I Learned Today	vnfFRBOrW8Y	129
-Pokey Lafarge	F*ck Me Up	oYKdkjXQhUI	238
 Subhumans	Mickey Mouse is Dead	rozEB__A9YI	170
 Nekrogoblikon	We Need a Gimmick	1UbLr5u-hoA	253
 Beastie Boys	Heart Attack Man	vEVX1YoPMaY	141
@@ -53465,7 +53357,6 @@ Sonic Youth	The Diamond Sea	0IrZ85XSFBs	491
 Pixies	All Over The World	2zy5MyGr6ss	327
 The Airborne Toxic Event	Wishing Well	g3uF_76rrRQ	239
 Jon Lajoie	The Birthday Song	ZBA0ch7F-f4	132
-Jon Lajoie	Fuck Everything	q9QgUB8S49A	223
 Dwight Yoakam	Santa Claus Is Back In Town	As9TU2YBYBM	168
 Modest Mouse	The Ground Walks, With Time in a Box	zyTxkap23BM	372
 Lacy J Dalton	Crazy Blue Eyes	iCU4uTlRXA4	176
@@ -54323,7 +54214,6 @@ Guilt Trip	Tearing Your Life Away	NprzNW2cx5c	197
 Force And Styles	Heart Of Gold	s6mK9ZovAF8	440
 Billy Ward	Can't Do Sixty No More (Fallout)	OGqiMU3_yNA	155
 Therapy?	Die Laughing	szYqwCjjee4	170
-Wheeler Walker Jr	Fuck You Bitch	fWDxEywTtNs	201
 State Fair	Isn't It Kinda Fun	058Dl8IXkQw	177
 Dwight Yoakam	Who'll Stop The Rain	UNZQaOcTkxA	281
 Foo Fighters	Halo	wvTHa5W7M8M	307
@@ -54804,11 +54694,9 @@ Death From Above 1979	Freeze Me	7w9GWZpiNMA	200
 Declan McKenna	British Bombs	WbFJNzjWSoM	298
 Still Woozy	Goodie Bag	0RU9XphlZ9c	164
 Remi Wolf	Anthony Kiedis	cPhbqv73Muo	172
-Lily Allen	Fuck You	ajM8t2t1XQU	226
 Weird Al Yankovic	Frank's 2000" TV	Lwipo3o5Lk4	247
 Portishead	Scorn	QQDU0F8ZxHs	366
 Neutral Milk Hotel	Gardenhead - Leave Me Alone	dKUjsgQuapQ	212
-Cannibal Corpse	I Cum Blood	SBkqfxZcqjc	229
 The Mighty Mighty Bosstones	Where'd You Go?	rw0TQuUEiZY	207
 The Folk Implosion	Natural One	GrlYvy6GIDs	183
 Less Than Jake	History of a Boring Town	RJY36zf_5wo	215
@@ -54884,7 +54772,6 @@ Philippe Robrecht	Magie	tIuTE8d5Ue4	262
 Matt Bianco	Whose Side Are You On	QJANg-poHXY	207
 NOFX	Leaving Jesusland	UvUFWYHUE-4	191
 The Bridge City Sinners	Pick Your Poison	JK3geBeGoJk	148
-Supersuckers	Pretty Fucked Up	KTvlGhy-5pE	193
 Me First and the Gimme Gimmes	Dancing Queen	5SbMfmHn2gk	220
 Alkaline Trio	F*ck You Aurora	-ZIdiGXG5xI	300
 No Use for a Name	Fairytale of Newyork	eygJDV8OX6o	252
@@ -54906,7 +54793,6 @@ Chris Knox	It's Love	ntPoLfxN7vU	161
 Turbonegro	Get It on	dUAFIh3UP_Q	254
 Hüsker Dü	Celebrated Summer	ezz6fikY05g	249
 The Adverts	Gary Gilmore's Eyes	ENOrrAzDGWc	146
-Propagandhi	Stick the Fucking Flag Up Your Goddamn Ass	LmYdjSU6W1Y	182
 The Vibrators	Baby Baby	bi34UkDGLEI	232
 Bad Religion	Cyanide	zvePnnMkOQU	247
 Misfits	American Psycho	j10wvj3YgaU	144
@@ -56020,7 +55906,6 @@ Ayreon	Valley Of The Queens	6mCiUTYFwwY	150
 Phoebe Bridgers	Chelsea	NaJJPwuBcv0	283
 Pixies	La La Love You	F1XGgW7YdDU	174
 Dimmu Borgir	The Serpentine Offering	Z9gm4KD4kAE	312
-Luke Combs From Twisters	Ain't No Love In Oklahoma	rzO-hzJOoE0	237
 Suzan & Freek, Claude	Vas y Ga Maar	XGZLqlasaPk	199
 Patsy Cline	Bill Bailey, Won't You Please Come Home	WMmat9mgBqA	119
 Eddy Arnold	Somebody Like Me	TRqe8LpGQmM	168
@@ -56313,7 +56198,6 @@ Julien Baker	Happy to be Here	jO912qw1lGI	257
 BoDeans	You Don't Get Much	gCBlwVzqjME	290
 Elyar Fox	A Billion Girls	OmgAkAKxrPY	221
 Melissa Steel ft. Wretch 32	You Love Me	cAnIhcSGkoM	236
-	Dave Dansez maintenant	_DOI39xtyTY	202
 	Ik zeg tjeu	nRIsfag8NhA	181
 Niels Destadsbader	Voor ik het vergeet	51t_QHFmEJI	163
 Bart Peeters	Zonde Van De Javanais	HdXmBg3zuGY	206
@@ -57043,7 +56927,6 @@ Boyzone	Because	gs9JI4bhs5Y	176
 McVicar Soundtrack	Roger Daltrey - Waiting For A Friend	9vsEMG75FAY	209
 James Morrison and Joss Stone	My Love Goes On	HPvtoESjrRk	229
 The McGuire Sisters	Sugartime For Solo Female	iklcSOIq-9w	160
-Nicki Minaj feat Lil' Wayne & Drake	Truffle Butter	LW7RC99qO4U	223
 Mariah Carey/Angelica Hale	All I Want For Christmas Is you ( Short Performance Edit )	PewPnsqX6vY	192
 Jane's Addiction	Ocean Size	LRzfbdlXIdo	265
 Porcupine Tree	Way Out Of Here	YDb9fJYsiF0	461
@@ -57056,7 +56939,6 @@ Tegan And Sara	You Wouldn't Like Me	VTflzAh0BbM	189
 Stone Temple Pilots	Heaven & Hot Rods	jStwnI9Hpzs	207
 Testament	More Than Meets the Eye	5uD5WP8QnWA	276
 The National	Anyone's Ghost	itFlrwD8ckI	178
-Michael Sardou	Le Bac G	2TFX6ifP1FM	238
 Mr.Big	Superfantastic	KPMTNUJwVP0	224
 The Outfield	All The Love (In The World)	eMrZyzZ-WEY	212
 Diam's	Jeune demoiselle	vEeO1oSA5G0	257
@@ -57410,7 +57292,6 @@ Hildegard Knef	Meckie Messer	yF5CvCl4UNI	197
 Nadieh	Lovers Eyes	DZnUGhyb3Ls	196
 Banzai	Hora nata	9OinhKyl1FU	229
 Six D	Best Damn Night	Ib1Wy0l7xIE	216
-	Frank Sinatra Let Me Try Again	xtlv4maM2B0	214
 Selvera's	Gebroken Harten	yN60bf7aVfA	172
 Willemien	Daar Op Majorca	4mOIXg2JQF0	160
 Astrid Nijgh	De Nacht	z1DBfAW6wIs	212
@@ -57949,7 +57830,6 @@ Picture Me Broken	Dearest (I'm So Sorry)	tXt7vmJb32M	215
 The Electric Swing Circus	Empires	11RbmEIkjbU	201
 Origa	Inner Universe	1-gVGFLmbSs	296
 Digable Planets	Where I'm From	fzKNMNABzpw	276
-Wu-Tang Clan	Wu-Tang Clan Ain't Nuthing ta Fuck Wit	8fw7tJYnJnw	222
 Melvins	Revolve	G9lzjMfNkSM	285
 Save Ferris	I Know	uuuFvEsDrNE	173
 Heatmiser	Half Right	V-KOCR-rezI	263
@@ -58244,7 +58124,6 @@ Nothing But Thieves	Ban All The Music	AFVRe7N6Y2k	173
 Franz Ferdinand	Auf Achse	2ay5YToXLA8	264
 The Shins	Australia	v4hLBvWC0-8	237
 Franz Ferdinand	Come On Home	FFZ4bQ_dGSk	228
-Luke Combs	When The Wild Things Are	ulUkEA3gq4c	262
 Live To Rise	Soundgarden	LSr0KYZHIm8	282
 The Opposites	Licht Uit	nI79JixJw_I	197
 Frans Theunisz & Nachraove	Sjen Aon De Geng	HXUC9xgNRMk	186
@@ -59393,7 +59272,6 @@ Susan Boyle	Hallelujah	rWjBEGXco3o	245
 Subhumans	Religious Wars	Dmk_cREPLPY	158
 2 Minutos	Arrebato	wE5pb7JgujE	128
 Montell Jordan	What's On Tonight	9h4TsIOgrdk	287
-Jon Lajoie	Everyday Normal Crew	GY0XVt204A4	329
 Jennifer Nettles	There Is A Sucker Born Ev'ry Minute	iIO1mqjuZkQ	147
 Banda Ni Kleggy	Walang-Wala	qw7bHtdXksI	231
 Exile	Ti Amo	t7_2RyigmYY	357
@@ -59459,7 +59337,6 @@ Anthony Hamilton	Pray For Me	m3PJHNTf1-g	281
 DragonForce	The Last Journey Home	DYes_inoSkk	496
 The Butterfly Effect	One Second Of Insanity	Xx6oFsmhMsg	151
 Midnight Oil	Cold Cold Change	aibdu4SIl40	210
-The Exploited	Fuck a Mod	_0UVHkncI0c	142
 Tom MacDonald	Scars	pe18S3oCx_U	233
 The Fourmost	A Little Loving	-4d1zM0CLMw	148
 21st Century Girls	21st Century Girls	i-D2oPI5fRE	214
@@ -59557,7 +59434,6 @@ Tim McGraw	That's Just Me	fgwqRxj9h1Q	191
 The Killers	The Ballad of Michael Valentine	bdylFr5YIts	248
 The Pogues	Greenland Whale Fisheries	XqCycZHaGZI	164
 The Standells	Sometimes Good Guys Don't Wear White	OfMJPMzWcPI	179
-G.G. Allin	Ass Fuckin', Butt Suckin', Cunt Lickin', Masturbation	3VX5wZgYfCc	196
 Andy Williams	Here's That Rainy Day	4hwGS1tsTWE	248
 Losing You (Silent Sword)	Loudness	xJNsi-bigVY	257
 Tanya Tucker	Love's The Answer	IXzp8gE9yso	175
@@ -60157,7 +60033,6 @@ Tokio Hotel	Automatic	JAQTttQaysA	214
 keshi	always	yzPZRImnx2A	192
 Zombies 2	I'm Winning	ty6D-lOlE7k	184
 Joan Sebastian	Diseñame	bzwNVEdmdiM	206
-Lil B	Fuck KD	J0_e3Xmku-4	240
 Backyardigans	Castaways Castaways, We are Castaways	QDNMkghSo_o	105
 Black Eyed Peas	The Time Dirty Bit	kYqNr7zAMS8	326
 Rosemary Clooney	I Can't Give You Anything but Love	Ngf12laIfQs	166
@@ -60777,7 +60652,6 @@ Tate McRae & Khalid	working	7wUBrapYcnw	219
 Christina Aquilera	Fighter	-7GLLBa26ZE	249
 Nursery Rhyme	Rain Rain Go Away	EDC_F5hRacI	128
 Carrie Underwood ft Sons Of Sylvia	What Can I Say	f4-zl73F70Q	247
-Teddy Swims	The Doors	4z0sZ5edV8w	236
 Ferlin Husky	Heavenly Sunshine	PFzZq5Mo0b4	166
 Aidan (Eurovision Song Contest 2026)	Bella	WSPoJdUxYuY	184
 Khalid	Satellite	8tuYQD36aGs	187
@@ -61127,7 +61001,6 @@ Serj Tankian	Left of Center	nrq3Y6-_bZw	196
 Frank Sinatra	I'll Be Around	NI90s0L9yU4	182
 Ninja Sex Party	I Don't Know What We're Talking About	hOpQozmn7rA	240
 Kings X	Dogman	yGGlTlzDlek	257
-Wayne County & the Electric Chairs	Fuck Off	hl1WEMQTT40	176
 Red Suit Jumpsuit Apparatus	Pen And Paper (Something Typical)	rw9W1aHouFw	216
 Kaizers Orchestra	Djevelens Orkester	uiMtXlrAxVY	231
 Supertramp	Poor Boy	1fmQ1j_u2Zs	308
@@ -61588,7 +61461,6 @@ Motörhead	The Hammer	VAtObHn1aVo	167
 Jonas Brothers	Coming Home This Christmas	cJCyX1qcRhs	218
 Weird Al Yankovic	Traffic Jam	ELs5W-Ko044	242
 Reverend Horton Heat	Bad Reputation	F9EIu2o6qQo	155
-The Queers	See You Later Fuckface Punk Rock	hMjU8feCAWY	136
 Rizzle Kicks	Skip To The Good Bit	6EMfq58A2po	211
 Joss Stone	Pillow Talk	OZ_M0m7vdv8	230
 REO Speedwagon	Can't Fight This Feeling Anymore	BVxQoGO3Ypk	288
@@ -61737,7 +61609,6 @@ Kottonmouth Kings	Bump	reWNzjpg7uI	252
 Peter and the Test Tube Babies	Banned From the Pubs	ohfUnz_aaKo	163
 blink-182	Strings	fQIvzrthc_U	169
 Propagandhi	I Want U 2 Want Me	ctfKplYk59o	215
-Anti-Heros	Fuck Hollywood Punk Rock	8lo6GP4sMYU	137
 All Star Tribute	What's Going On	lcozyApO3tY	273
 Frank Boeijen Groep	Zwart Wit	h1KyaMxU_CY	190
 George Jones	Your Heart Turned Left (And I Was On The Right)	7uetfJyCV0k	152
@@ -63055,7 +62926,6 @@ Standard	Who's Sorry Now	9G2UP-sMPmc	181
 Engelbert Humperdinck	The Very Thought of You	1Q7s5DkQ1NM	235
 The McKameys	Ground Breaking	IOPepClHZ1w	140
 Delta Goodrem	Butterfly	whmsDk-bEhk	247
-Pearl Jam	F**kin' Up (Live)	olNrJYrYDB8	402
 Frank Iero and the Cellabration	Stitches	RYv165vLT_k	278
 Badfinger	Name Of The Game	j26Mg1N7QAo	321
 Labrinth	The Feels ft Zendaya	K5JJb8HD4zo	205
@@ -63347,7 +63217,6 @@ Monkees	The Porpoise Song	QcPMqE-UyIc	259
 Kate Bush	Rubberband Girl	S3MnShtt0-E	272
 Sylivia	Y Viva Espana	7tXCnaVY1yE	226
 Colt Ford ft. Jake Owen	Back	byW9S22sPgY	245
-Falling in Reverse	Fuck the Rest	qlczspSBTXU	276
 Symarip	These Boots Are Made for Stompin	H2Eddx95zSE	178
 Backstreet Boys	Just Want To Know	Dk7s9Nvn1AM	246
 Aloe Blacc	Green Lights	T8LKofGxhx8	192
@@ -63488,7 +63357,6 @@ Alexander 23	Girl	kGGr09_0FjQ	145
 Labi Siffre	The Vulture	NMuKPViDsuw	229
 Gladys Knight & The Pips	On And On	sKg2Y7tK6Cc	267
 Jimmy Buffett & Clint Black	Hey, Good Lookin'	FRTLD2boHIY	196
-Anti-Flag	Fuck Police Brutality	g9cJZKKrxh8	141
 2 Minutos	Surfer Punks (Aquaman)	5tkmXD5loBQ	143
 Cheat Codes & Kris Kross Amsterdam	Sex	Qzii0NsCnTY	242
 	Baby Love	UtJzOsTPdhM	269
@@ -63712,7 +63580,6 @@ Bon Jovi	We Don't Run	YH-VE4ri2T0	213
 Kyle & Lil Yachty	iSpy	SjH5f9-4XOM	239
 Against Me!	The Ocean	ivl8o4FhJqY	279
 Cascada	Glorious	e6gLa-zylR4	248
-Taylor Swift	Clara Bow	9wJk6gQ3AR4	238
 Bradley Gaskin	Mr. Bartender	GH3RUas1U_Q	179
 OutKast	Wheelz Of Steel	3pefOPyoxdw	254
 Enisa	Greenlight	iubZmTrc0h8	206
@@ -64313,7 +64180,6 @@ Tift Merritt	Good Hearted Man	uBvrI5_hNac	232
 Ultimo	Ovunque tu sia	W_irG_J785Q	202
 Sharon Cuneta	It Seems Only Yesterday	LQB30vFoLqA	241
 The Sea	Romy Madley Croft	NImYRBY9klw	197
-Hij is alleen	Gorki	nkgZEy_VT0U	187
 Nakatomi	Childeren Of The Night	bZ5oX7fCUCg	240
 Imago	Taralets	iufvv1MHWK4	183
 AJR	The Dumb Song	KNwZ8nrgGr0	242
@@ -65333,7 +65199,6 @@ El Vez	Feliz Navidad	1iYtXT3YzE4	160
 Minus the Bear	My Time	YjMLfE-E6-4	251
 XTC	No Language in Our Lungs	RhxiiTdEP0c	314
 Simple Plan	When I'm With You	h5lZdhUKygs	172
-Taylor Swift	The Manuscript	jxI-gFUGszU	246
 Tammy Wynette	Run Woman Run	aSPHg18YFf4	169
 Tony Gore & Majesty	Final Chapter	zNKfQzKyFR4	163
 L2B	Cybertesla	Zn9sSYuoI0E	182
@@ -65481,7 +65346,6 @@ Perry Como	Hot Diggity	u1bT-IQpLLk	150
 Dave & Stormzy	Clash	faew0l11sUA	255
 Rumer	Goodbye Girl	CqVa2LtxWDQ	226
 Sage Francis	Slow Down Gandhi	mf9jZPTVHA0	281
-Matt Skiba	Good Fucking Bye	7nulnGULyGU	161
 Rocky Sharpe And The Replays	Quarter To Three	M5KhPFVijsg	207
 Pää Kii	Sä Veit Mun Levyt Kirpparille	eolSjqGoxkE	208
 Rudimental x The Game x D Double E	Instajets ft. Backroad Gee	Wen02CyC1ws	169
@@ -65668,7 +65532,6 @@ Bad Boys	Zara Larsson	X4rufV-q6K4	137
 Elvis	Little Sister	ctlT4XUB7tg	153
 Are you even real	Teddy Swims & Giveon	wYOSOcl4QkA	156
 Giuseppe Verdi	Libiamo Ne' lieti Calici (Opera 'La traviata')	RaBJ8gjJN1c	180
-YBN Cordae	Broke As Fuck	LR3YPNZwako	205
 Brandon Flowers	I Can Change	-pnF2mfj0Bc	278
 Glee Cast ft. Heather Morris, Lea Michele & Matthew Morrison	Toxic	fwVWa6Rtews	226
 Zero Boys	Civilization's Dying	1QyDCaxiwAI	138
@@ -66775,7 +66638,6 @@ Tom Grennan	How Does It Feel	2lwhlCLqvtM	157
 Stars	Hold On When You Get Love And Let Go When You Give It	Wzlh1HOdf5o	298
 Murder by Death	Lost River	VgA1w8gNJoM	265
 Twenty One Pilots	Neon Gravestones	rf_JTkAUSPo	242
-Tropical F*ck Storm	Satanic Slumber Party Part 2 (Midnight in Sodom)	ofOfovwX4y0	351
 Bill Henderson + Opt	At Long Last Love	lTzYCndIRuU	158
 Big & Rich	Between Raising Hell And Amazing Grace	suU3-ydmLdI	243
 LeAnn Rimes	Tic Toc	u24sayZ7u9w	236
@@ -66896,7 +66758,6 @@ Vanessa Williams & Chayenne	You Are My Home	N9tzgXgwPBs	318
 Neil Diamond	You've Lost That Lovin' Feeling	sGztGf9umuQ	286
 Florence + The Machine	Rabbit Heart (Raise It Up)	CyGuwJ5wj5Q	227
 Perturbator	Sentient	xLb4fOZiplw	331
-Ashnikko	Fuck Me in Shibuya	p01_ypcCxL8	230
 Foster The People	Pseudologia Fantastica	mjQbPu3nv3g	334
 Billy Idol	Shooting Star	Jnskn8R6dq0	281
 Christmas	It Won't Seem Like Christmas Without You	2LHt3G9NfEA	185
@@ -66909,7 +66770,6 @@ P1Harmony	Unique	eHF2TPxxt08	185
 Le Tigre	Hot Topic	oWpg0SDLsNs	252
 Flying Burrito Brothers	Do Right Woman	mNxYeLhhI4I	255
 Magic Gang	Believe In Yourself	6dIXtQ_W-PY	159
-Future	Fuck Up Some Commas	RMT-bNWYzgg	260
 Lighthouse Family	Restless	o5oJoPpdl6I	275
 Clutch	Drink to the dead	OsdqAdFtRaA	364
 Smokie	Don't Play Your Rock 'n Roll (To Me)	RF6UtjXZgZQ	218
@@ -67265,7 +67125,6 @@ Jewel	Kiss The Flame	5xQ2TL3wWcM	212
 Barry Blue	Do You Wanna Dance	cIToaIDQOLA	247
 The Flatliners	Eulogy	IYjKnQLsOmQ	200
 Necro	Dead Body Disposal	D1YXcjqbHsE	352
-The Meatmen	I'm Gonna Fuck You Up	ZTKPHRyBRuU	115
 Jonas Brothers	Just Friends	mFb4qEvql8s	201
 Alan Jackson	A Woman's Love	dCjTFpzkpP0	268
 Amie Comeaux	Who's She To You	E58DRNBecYI	191
@@ -67900,7 +67759,6 @@ Black, Clint & Steve Wariner	Been There	ELHK4XSgUwE	345
 Iggy Pop	Hideaway	kVIwSuoW45U	302
 Sarah Brand	Red Dress	MdoxJYMU3AE	202
 T-Baby	It's So Cold in the D	z2PgSmq67KQ	241
-G.G. Allin	Fuck Authority	5FmRxMSr_TM	213
 Tracy Byrd	When Mama Ain't Happy	Wm4MVttYNfA	216
 Labrinth	Express Yourself	R477cP2roFs	260
 Pink ft Wrabel	90 days	8K7dmw_qNRM	242
@@ -69119,7 +68977,6 @@ The Temptations	Masterpiece	YzQv4tyQh3g	279
 Adrian Zmed	Prowlin' (Grease 2)	-JYWCuAgCCc	202
 Warren Zeiders	Can a Heart Take	EFv-Q3wdQPw	181
 Bloc Party	She's Hearing Voices	iK1MIX1Z8Co	210
-Rachel Bloom	Fuck Me, Ray Bradbury	O_CnEZNYiKM	172
 Nerf Herder	Welcome to My World	j4ZyRg9m5ZQ	133
 The Vandals	Pizza Tran	TIQvj0VG7bc	156
 The Queers	Teenage Bonehead	uxBAXQyH1AE	152
@@ -69683,8 +69540,6 @@ Gazza & Lindisfarne	Fog On The Tyne (Revisited)	GJXoM8-Tul8	228
 (G)I-Dle	Super Lady	ny5TTNILymE	169
 Smash Mouth	Let's Rock	qRTOoc5WCys	182
 Operation Ivy	Smiling	CwNXIv19i5s	119
-Kevin Bloody Wilson	Ho Ho Fucking Ho	MylG3UJx7f8	165
-Guttermouth	Just a Fuck	Ild-zvwh0Qo	98
 Bon Jovi	That's What The Water Made Me	95eFHeefFIY	424
 Joe Nichols	Let It Snow, Let It Snow, Let It Snow	4TaHukzt5Vo	142
 Lady Gaga (A Star Is Born)	Is That Alright	t7Map3qZSxM	206
@@ -70023,7 +69878,6 @@ Carter's Chord	A Little Less Comfortable	hY4lfEt1oCs	223
 Smokey Robinson & The Miracles	One Heartbeat	BGsl5Z0DJ_Y	246
 N'sync with Gloria Estefan	Music Of The Heart	beXdvh2syso	278
 Scorpions	Eye Of The Storm	E9SFLovN5zs	269
-Obk	Te Odio	Qw2lUz-_I_A	245
 Kylie Morgan	Cuss A Little ft. Walker Hayes	4AgyVvtUKWQ	174
 Tove Lo	Sadder Badder Cooler	b0yE7UcuYHQ	180
 Jessie Murph	How Could You	2LZ8TyY0DuY	191
@@ -70197,7 +70051,6 @@ Linea Aspera	Synapse	xESjThNVpj4	257
 The Machines	Don't Be Cruel	fED-o2t_PP0	182
 Tim Timebomb	Salvation	1jx6Ah0oYG0	124
 NOFX	New Years Revolution	iWqTRRHAfwY	145
-Wasted Youth	Fuck Authority	NSx2EMiur4U	113
 Adolescents	Wrecking Crew	Y-k-Fb5jnnQ	150
 Steps	You'll Be Sorry	wr7VVgYRnXo	206
 Sasha Sloan ft Sam Hunt	When Was It Over	zfOcPMnFQXM	231
@@ -70737,7 +70590,6 @@ Willie Nelson	Satan Your Kingdom Must Come Down	FwUDg9cRq8o	192
 Norah Jones	Wish I Could	njyZZ1oitN4	264
 'Moulin Rouge'	Because We Can	PkNNJhInaMw	227
 Cut Capers	Say What	TMOXdOoDfMA	328
-NOFX	Fuck Euphemism	YoPvLle_caA	160
 Rancid Eddie	Chai Latte	MCg1IimlkNw	188
 Sloppy Seconds	Come Back Traci	nso4VH7OBBI	133
 The Adverts	One Chord Wonders	CIniZ0Jn_e4	167
@@ -70857,7 +70709,6 @@ Busted	That's What I Go To School For	PIM922R0j8Y	226
 D.R.I.	Nursing Home Blues	a_ZJrRpwnBQ	231
 Frenzal Rhomb	You Are Not My Friend	2Wt6_p02Vk8	210
 Midnight Juggernauts	Road To Recovery	LYxLdCpfAPQ	239
-The Queers	Stupid Fucking Vegan	MTNN2CwntBA	131
 Ben Pearce	What I Might Do	2FBYVhyYenU	179
 David Guetta & Emeli Sande	What I Did For Love	PN9Q8LOObzA	219
 Dido	End of Night	ecxfFLQU2Cw	239
@@ -71051,7 +70902,6 @@ Quelle Chris	Alive Ain't Always Living	6ocZqL9Kjho	243
 Young Jonn	Elumelu	-rTb5DwARe4	132
 Davido ft Summer Walker	D & G ft. Summer Walker	BXoZNbtT_SU	174
 Latto	Brokey	TrVEh7MEjdA	224
-The Heavy	Bad Muthafucker	Hik_LchHqXw	229
 Kyuss	Conan Troutman	PZU0izPgrkw	133
 Flaming Lips	How	TCL4mTkxf3s	265
 Damjan Zih	Toni Ma Pa Lepo Kapo	WDXC9Iutxh4	206
@@ -71644,7 +71494,6 @@ DJ Alvaro	Tipo Kong Lalake	jdPZETFvtGE	190
 Gene Pitney	I Laughed So Hard I Cried	WGMI1NslDc8	154
 Arab Strap	The First Big Weekend	szkNjXGI3R4	299
 Lorn	Acid Rain	LVmmMcjKPzA	187
-Kenny Rodgers	Lady	_iGHcdTZ5UM	249
 Shai	Yours	eFbw5A1rySo	267
 Gospel vs2	Just As I Am	PrBZ4nYPNCQ	86
 Little Milton	Who's Cheating Who	FPxued1wOt0	177
@@ -71827,7 +71676,6 @@ MC Frontalot	This Old Man	2ksmq9Rlzg4	222
 Elvis	That's All Right	d0Ag027jidU	123
 Cults	High Road	U1EU6nn_a4Y	291
 Missy Elliott	Throw It Back	8hOju2J9uEg	212
-Lil Jon & The East Side Boyz	I Don't Give A Fuck	2DxpWnGoDBo	294
 hellp	yrstruly	LbyZ6K37l70	249
 Demi Lovato & Ariana Grande	Met Him Last Night	EAkwEwtxOWo	210
 Dana Glover	Thinking Over	KI_IsMWgzlM	231
@@ -72809,7 +72657,6 @@ Thinking Fellers Union Local 282	The Piston and The Shaft	jsmkMcbJgpI	312
 Futuristic Sex Robotz	Fuck The MPAA	i7fX2ZrQo8I	236
 Guns N' Roses	November Rain - Melius	eRJ-q3Hs_sM	556
 Supersuckers	Bubblegum and Beer	fuvhKsFpl2g	204
-Fiskales Ad-hok	Angel Fuck	R_eCn_ey3Xc	88
 The Oppressed	I Don't Wanna	Hzn0scIIqmk	186
 Pharrell Williams ft Jay-Z	Entrepreneur	DXXiFgwtUmY	274
 Fuse ODG & Angel	T.I.N.A.	OV0FbGs5tcg	218
@@ -73410,7 +73257,6 @@ Joey Bada$$	Killuminati	JVxgZs3Xl58	154
 Voodoo Glow Skulls	The Band Geek Mafia	7kCHPEYdzoM	216
 Reggie and the Full Effect	Megan is My Friend to the Max	DwqfDDiy8zk	196
 The Clash	North and South	pUK0lLQSUx4	221
-The Crucifucks	Cops for Fertilizer	HnEbp2lCmPI	77
 	Easy	fDmT8qTKby8	386
 Rihanna ft. Nicki Minaj	Raining Men	sBKkH36KjaA	226
 Tampa Red	It's Tight Like That	ta9gD2_M2wc	198
@@ -73575,7 +73421,6 @@ Tom Odell	Smiling All The Way Back Home	RLDIsKRGQO8	174
 Pigeon Detectives	This Is An Emergency	PDzCgx8B0rA	205
 PnB Rock ft Nicki Minaj & Murda Beatz	Fendi	h_bzusaBouc	199
 Stevie Ray Vaughan	Tell Me	j6_LxQOmKqk	178
-Liam Payne & Zedd	Get Low	UI2W7w_ZlJ8	232
 EZ Sing Children's Nursery Rhymes	Row Row Your Boat	F9RnJuQfegQ	117
 Brian McKnight	Just A Little Bit	r79lqdcqHGc	228
 Randy Montana	1,000 Faces	1Q-EDvl35Tc	258
@@ -74250,7 +74095,6 @@ Jade Bird	My Motto	3z6dYmdptuc	191
 Adam Crossley ft. Dala	Beautiful World (We're All Here)	OjOfjrqmY-w	228
 Bush	Baby Come Home	ZgZ8u_Cf3xE	229
 HORSE the band	T.M.N.T. (Teenage Mutant Ninja Turtles)	mKQMXco9PHQ	149
-Pepper	Fuck Around (All Night)	0NDoGu5hpaI	206
 Tim Armstrong	Lady Demeter	bNjx5CSSwFE	145
 Dust	Suicide	oMYNKD_JwtU	278
 The Reels	Prefab Heart	u5RSgvIfIWA	202
@@ -75001,7 +74845,6 @@ The Carpenters	We've Only Just Began	oUR-F_ru3OM	187
 Elvis Presley	Blue Suede	E6OSHDpezvE	140
 Paulina Rub	Fire	p-5nkICtKM8	248
 Johnny Boy	You Are The Generation That Bought More Shoes and You Get What You Deserve	qvBNish4N9s	204
-FelixThe1st x Dreya Mac ft . Finch Fetti	Own Brand Freestyle	JF_viILbuvc	161
 Base Acustica	DUE	25eM7TKTh9I	260
 Greenwheel	Breathe	_gAwrjd86ss	213
 Chely Wright	The Love We Lost	xxbBsa9ET_U	233
@@ -75557,7 +75400,6 @@ Chipmunk ft. Talay Riley	Look For Me	0dfxTTMUVmM	220
 Lightning Seeds	Ready Or Not	EB4gxtD5OYE	237
 Gina G	Fresh	12Fbg-8ePLk	231
 Foxy Shazam	The Rocketeer	kJLqk7pyQSA	170
-Hub City Stompers	Leave Me the Fuck Alone	aJn3r1nFWyY	196
 Dax	Godzilla Remix - Melius	WYNqxlL7DwE	204
 T.S.O.L.	The Triangle	nUefTeeSyaU	218
 Uke-hunt	End of the World	ohI7LIZYf3s	163
@@ -75636,7 +75478,6 @@ John Legend	Hey Girl	jxxbkou8R-c	255
 Daughtry	Renegade	kDSWcYHXg_M	222
 Mandroid Echostar	The Sleeper	QTHpN7F28oo	248
 Descendents	Coolidge	WKV2tR8hCSs	172
-Long Tall Texans	What Part of Fuck Off Don't You Understand	KS0fdr7W7IA	195
 Huntingtons	Talk Dirty to Me	hJCQnBa15qw	196
 Mary Chapin Carpenter	Wherever You Are	dr9K0-8wHWI	230
 Wombats	Backfire At The Disco	VwQXD-1e-Aw	170
@@ -76172,14 +76013,12 @@ The Shamen	Lsi	1uDpibW4gpM	248
 Matt Sassari	Give It to Me	_iFGX35ul1A	120
 The The	Perfect	AMJd5Sc0D5U	336
 The Tossers	No Loot, No Booze, No Fun	CJbz02gQ2y8	190
-Dead Prez	Fuck the Law	IDYNRf8IqHE	128
 Zeke	Runnin' Shine	yn-sTIEGdGs	124
 Wretch 32 & Etta Bond	Forgiveness	opWKxBksO4c	230
 Merle Haggard	I Forget You Every Day	ahS1LgmVf30	194
 Years & Years	Consequences	xj0PjTKQ0qY	196
 U2	The Fly	LblMnz5iOaI	271
 Amberian Dawn	Arctica	GwfILvJC3JQ	302
-Lee Brice	Drinkin Buddies	5eTv_yPrnSo	220
 Santana	Just Feel Better (Ft. Steven Tyler)	PSBkoGR6y6c	256
 Calvin Harris	Faith	Bv6p8qDrowg	211
 Amanda Wilkinson	Gone From Love Too Long	-CPw1VpklZ0	257
@@ -76729,7 +76568,6 @@ Suggs	Camden Town	h4gXEvzUaZo	251
 The Black Angels	Evil Things	QEgrVYQLza8	225
 Guttermouth	Can I Borrow Some Ambition?	vGKCOBZq-ys	145
 Clutch	Nosferatu Madre	IpotFF4TbL4	216
-D.O.A.	Fucked Up Ronnie	WhkCtiUeypA	105
 Melody Shari	Nobody's Business	Ar5Hq3BUO74	196
 Shaggy & Grand Puba	Why You Treat Me So Bad	x5Z5HHlGsdI	238
 Tinie Tempah & Tinashe	Text From Your Ex	AsRIv_AC3To	222
@@ -76958,7 +76796,6 @@ Redman	Slap Da Shit Outcha	MvkrpWMfEYI	182
 (spunge)	Lyrical Content	2yfJY3BhakU	188
 The Mighty Mighty Bosstones	Wrong Thing Right Then	W4FnWY6RDBs	195
 N.W.A.	100 Miles And Runnin'	OD6rAJoByFQ	278
-F.Y.P.	Fuck You & a Half	d3kTQ-Lsw0s	84
 Claudia Church	What's The Matter With You Baby	YK6gm8R-NFY	225
 Chipmunk & Trey Songz	Take Off	zYa8rGZW3UQ	275
 Boyzone	I Love You Anyway	RLJlsPoelL8	216
@@ -77012,7 +76849,6 @@ Dirty Projectors	Rise Above	g6jBeZtiDKM	207
 Sonic Youth	Master Dik	EPgUKdpKx0E	308
 King Gizzard and the Lizard Wizard	Time = $$$	pRw0fFArids	142
 Camp Cope	Lost Season One	7dtmRK83BO4	238
-Erica Banks	Buss It	0Jk6t8PomdY	219
 Jade Anderson	Sugar High	TLqZ9397hPs	203
 Bryan White	Me and the Moon (Have Never Been So Blue)	ME1u4nDkD54	229
 Pebbles	Take Your Time	5DOzzixYD8E	298
@@ -77070,7 +76906,6 @@ Kiss	Great Expectations	E3iuq-bnrbs	277
 Lauren Waterworth	Baby Now That I've Found You	aN-fOsvFN0Q	232
 Foo Fighters	Cheer Up Boys (Your Make Up Is Running)	oCO14N95yqE	241
 Opm	Brighter Side	FJM3QJk3Jbo	218
-Reggie Watts	If You're Fucking, You're Fucking	TK6QPoljqTE	199
 The Mad Conductor	The Parthenon	N2Wd2Q97Qh8	272
 Stuck Lucky	D-D-D-Devastation	VeL1UuYSOjs	99
 Electric Callboy	The Way You Are	x1lOHAeapVU	157
@@ -77179,7 +77014,6 @@ Jeff Bernat	Summer Dresses	tFShvjNJk4s	219
 Ravarna Hunsdon	All By Myself (Live)	SVzvWWPceb4	335
 nina simone	my sweet lord	0cP9OdI1PIM	273
 Gang Of Four	We Live As We Dream, Alone	_D_dC6hVGCA	208
-conner4real	Fuck Off	cPuCoSHGEaM	167
 Train	Something More	f73SM3ZvEtY	276
 Rod Stewart	Superstar	JV_yvRIOlOM	275
 Nicke Borg	Leaving Home	LOekoexPk10	194
@@ -77193,7 +77027,6 @@ Dan + Shay	Parking Brake	x9r71pXcn7s	223
 Interpol	The New	HsGCWyX4MPI	368
 Between the Buried and Me	Mordecai	46u9JNUmMzA	359
 All That Remains	Chiron	ut1qEr4fFYk	265
-The Theme Song & YoungBlaze	Fuck This Shit I'm Out (Remix)	4E7Gf7HfzB4	289
 deadmau5 & Imogen Heap	Telemiscommunications	HwTbJg11p4U	244
 NOFX	P.R.B.O.D.	dEbXzfW9GuY	145
 Groovie Ghoulies	The King Kong Stomp	UTV8pxkfttU	142
@@ -77412,7 +77245,6 @@ Motionless In White ft. Corey Taylor	Playing With God	--Wjjhn_300	227
 Weezer	Weekend Woman	sBRTY2g_Zek	251
 Raya	070 Shake - Escapism	_CMNmuMEcDI	281
 Sam Amidon	1842	8LIE3aSJFU0	321
-6IX9INE ft Bobby Shmurda	Stoopid	3rnQJpZgn5U	157
 Television	Prove It	IImrSpUGUs4	331
 Miracle Legion	The Backyard	qUohCvqmM7I	250
 Betty Davis	He Was A Big Freak	bDhxTPjpph4	273
@@ -77754,7 +77586,6 @@ Harry Chapin	I Wonder What Would Happen To This World	eSIUeZnX4GY	218
 Shannon Noll	Switch Me On	c6OPuygv2IQ	225
 Chase & Status ft. Tinie Tempah	Hitz	AERksMBQ_Hs	209
 Theophilus London	I Stand Alone	u8D2zRISnXU	217
-Childbirth	I Only Fucked You as a Joke	LdEELsv3u20	106
 Chloe Adams	Dirty Thoughts	4nx5aMK7KVg	147
 Jon English	Turn The Page	5N_qnHhR77U	269
 Africanism All Stars	Zookey (Lift Your Leg Up)	WFTJWGyCQh8	246
@@ -78603,7 +78434,6 @@ Perfect Heart	I Wish It Would Rain	KWIch9IZIE4	159
 Jessica Andrews	You Go First (Do You Wanna Kiss)	_p8Xjjbsh5Q	195
 Standard	Do It Again	vZLtEesMiv0	174
 Igorrr	Brutal Swing	-KYdv3MlXvw	281
-Peaches	Fuck the Pain Away	eTZ3GRjOrk4	251
 Roger Joseph Manning Jr	The Land Of Pure Imagination	Mq8OG6lkWo8	366
 La Vela Puerca	El Bandido Saltodemata	9DgVXnmaCmo	173
 Tank from Energy	Halloween	VMucRc8mxLk	224
@@ -78621,7 +78451,6 @@ Johnny Winter	Cheap Tequila	agMVSzAQ588	246
 Chicago	Harry Truman	0blJbCA1Lps	184
 Ariana Grande	Warm	qY538C64nXE	217
 Ali Gatie	Fallout	x3bB6UAW2qU	183
-The Posies	Everybody Is A Fucking Liar	Psq_KpOIp78	188
 Meghan Trainor	Foolish	1T9rTfr4B2I	216
 The La's	Failure	17E4gNQ6DaQ	178
 Carly Rae Jepson	Run Away With Me	R_hSw-iI6ag	256
@@ -78825,7 +78654,6 @@ Will Young	Love Revolution	yin0ItYZbDY	196
 Duncan Lawrence	Arcade	93e-p5arl84	201
 Kate Bush	Wild Man	0XyJ4FkZO1M	266
 The Whip	Movement	T6lt_Z6sQXc	322
-Tijuana Sweetheart	Fuck the Kells	DUKcXQ8_Wx4	209
 The Dickies	Welcome to the Diamond Mine	r9Q87H3-hRM	129
 Chordettes	Wedding	Mju722cDBzo	198
 Tanya Nolan	Smile On My Face	3hlaAfMTvCo	208
@@ -79340,7 +79168,6 @@ Los Straitjackets	Pipeline	FP-8YMP63JA	225
 Codefendants	Sell My Youth	3HW1HQvy0_I	207
 Pixie Lott & Pusha T	What Do You Take Me For	FamZl1U2CO4	189
 John Rich ft The Five	Shut Up About Politics	gSQnSzP_nvs	153
-Paquita la del Barrio	Rata de dos Patas	ckzUyzzNcuI	244
 Josh A	Right Now	TOpLWCil7ZQ	207
 Salad	Granite Statue	IqcRe_zitpc	195
 Nashville: Sam Palladio	It Ain't Yours To Throw Away	rx3hA_kG144	211
@@ -79448,7 +79275,6 @@ Yello	Waba Duba	UaSwMts9KXs	188
 Hatebreed	Kill Count Increase	kQl1Rc2JI50	150
 Atomic Bitchwax	Shit Kicker	UbdVjGrNLIk	230
 The Gallowgate Murders	Cry Rosie	Izlbg5y7ybM	244
-Therapy?	Die Like a Motherfucker	fXHKoqpjoaY	163
 Lydia	I've Never Seen a Witch	zUYYl5Sf6t8	217
 Tex Williams	I'm Haggard Too	2N701gB1-GU	152
 Jose Mari Chan	Tell Me Your Name	8gu-00TM9HA	186
@@ -79470,7 +79296,6 @@ MNEK X Joel Corry	Every Little Word	pfWTGymF-Rg	239
 Iolanthe Musical	If You Go In, You're Sure To Win	NbxkgcflwT4	188
 Jimmy Barnes	Before The Devil Knows You're Dead	CyDwxRYSQE0	264
 Phixx	Strange Love	ftxozzr7NbE	258
-Faderhead	Fistful of Fuck You	Y96BpKj4eRQ	210
 The Flaming Tsunamis	Thalidomide	IaXmxorVAO8	254
 1876	Dgaf	7CX5zO35F0I	161
 Tim McGraw	Nothing To Die For	CBpCmX5vbYw	256
@@ -79515,7 +79340,6 @@ Mickey the Clown	Skateboard Surfin'	Rw0R079AApg	244
 Icecream Hands	Dodgy	KDW5YQQzPEY	169
 The Grates	19-20-20	jr2TZCdQCVE	137
 Manic Hispanic	Every Cholo Hurts	3gXEQZD3zrc	76
-Bad Religion	Fuck Armageddon, This is Hell	A8VYA7NaFrM	173
 Four Seasons	We Can Work It Out	qhXCpeRgVbQ	176
 Unkle Jam	What Am I Waiting For	19p4D4RRN2E	246
 Mcclymonts	Wrapped Up Good	p-DzglhTcKk	233
@@ -79610,7 +79434,6 @@ Nancy Sinatra	Good Time Girl	amHgzssCEs8	209
 Miki Howard	You Better Be Ready To Love Me	LdsVAQDClgM	226
 Standard	Ruby	7KWbRGP1H2Y	330
 Lee Greenwood	You've Got A Good Love Comin'	JL9CIpaVEdc	171
-Jericho	Someday	IQG7UeZZzF8	265
 The Black Keys	Dearest	CYHvEnzRz2M	141
 Dizzee Rascal ft. Pepper	Scream	u8TDxHHeKp0	174
 Supergrass	Seen The Light	wL4ygzxeIe4	162
@@ -79671,7 +79494,6 @@ Ghostland Observatory	Black Box	wZJvLegkEUs	223
 Necro	Light My Fire	okc2TG_Chu0	208
 The Pietasters	Crazy Monkey Woman	QDcAuOILdoM	163
 Blag Dahlia	Contraband	brkpWE2T0B8	291
-Furfriend	Fist Fuck	1tZr143LuO8	327
 The Queers	I Can't Stand You	XcuqnIbUUVY	94
 Collin Raye	You Still Take Me There	w-TGQusSpLM	227
 David Essex	Wonderful	yn2Q6LxWZNU	285
@@ -79713,7 +79535,6 @@ Vitamin C	The Itch	F3_UToO2PZ0	207
 Bobby Brown & Debra Winans	I'm Your Friend	0DIT2VJWvho	295
 Rogue Traders	We're Coming Home	86m2sW6oyDc	219
 J. Michael Harter	Hard Call To Make	XeOmcQ5_uV8	229
-Combichrist	Fuck That Shit	L4zKi1NCgrs	350
 Indar	Udol	IJEvZ6GHFkE	389
 Poison	Suffragette City	gpHmgdwpCis	180
 Linda Lewis	Winter Wonderland	TvqG8jYBzEI	248
@@ -79851,7 +79672,6 @@ Syd Straw	CBGB's	MzzF2w2aV3Y	354
 Mink Deville	Let me dream if I want to	bOfQkYM37ZM	184
 Sea Urchins	Pristine Christine	O6ZMhcun6Fo	181
 Colorblind James Experience	Considering A Move To Memphis	g42kfZriUBA	212
-Lily Allen	Pussy Palace	qQ1ZMQeMgSM	253
 The Four Aces	Organ Grinder's Swing	zYLi1bskHbw	127
 Wynonna	Just Like New	-yS2gj3IOBE	178
 Paula Abdul	My Foolish Heart	ny8vjn4HebI	269
@@ -80304,7 +80124,6 @@ Hop Along	Sirens	pxpJNdHVq9Y	225
 Cut Chemist ft. Astrud Gilberto	The Garden	nHVODHZrzP0	377
 Mia Rodriguez ft. Yung Baby Tate	Billion Dollar Bitch	xEgQxNRBkcw	201
 Jimmy Chamberlin Complex	Life Begins Again	lGWgp3VwvFQ	225
-VentanA	You're a Fucking Asshole	NOPqLufVVnU	261
 IV of Spade	Mundo	HyPZEhs1iRc	358
 Caligula	Roundabout	fyMN3iy7Wi8	201
 Manic Hispanic	Barrio Hero	dQYuKARllCA	182
@@ -80399,7 +80218,6 @@ Catherine Britt	Can't Change A Thing	0sKinjt8x2s	193
 Big Wood	After The Laughter	4EnJwQ65gwA	226
 Carolina Liar	Drown	-GjANGZOyZc	239
 Greta Van Fleet	The Barbarians	8-ijQD0FEDs	320
-Leftöver Crack	System Fucked	s-RTJy01wsE	173
 The Riverdales	Tik Tik Tik	mIRokSaMH-Q	107
 Wes Carr	You	Yl_kRTy1pSs	212
 Rachel Stevens	Funkydory	JBTHKvwS8o4	204
@@ -80438,7 +80256,6 @@ Standard	Mine	Zme2NA9pr-Q	163
 Scarlett Belle	Lover Boy	q4MG5VKLeII	250
 La Trec	Stay (97 Remix)	bq78RR7uxys	232
 Kasabian	Me Plus One	QSL0AWdBEgM	167
-Gogol Bordello	Think Locally, Fuck Globally	FVxSVs2MaFQ	269
 In Tenebris	Holy Ghost	cHVUYh6cVL4	297
 Death In Rome	Toxicity - Melius	pu4fF3_G8qE	235
 Rooster Burns and the Stetson Revolting	Girls	4BqXEme7vFk	146
@@ -80651,7 +80468,6 @@ Jonas Brothers	Inseperable	ZeYVlmBQUnI	183
 Professor Green & Sierra Kusterbeck	Avalon	YA3NS8s0c-A	300
 Dave Luv ft Reo Cragun	Gun Fire	mWgsuwraHlo	182
 Eclipse	Robyn	uMT-_SRWvwg	213
-Butter 08	Butterfucker	OkzuOlkGw9k	225
 Tom Waits and Crystal Gayle	Picking Up After You	j9WnUF-Dkco	236
 Birdeatsbaby	The Sailors Wife	HWcguexMmpA	188
 Yes	Heart of the Sunrise	ECFwr7djCNQ	637
@@ -81146,7 +80962,6 @@ Steel Dragon (Rock Star)	Crown Of Falsehood	LAZ_hPBhIuo	226
 Jim Nesbitt	Truck Drivin' Cat With Nine Wives	ICZcdtUg4V4	160
 Matthew Ebel	Latté Days & Porter Nights	w8bjUoObVQ0	659
 The Jasons	You're Gonna Kill the Living Dead	mZZab08o5Ok	196
-Birdy Skinny	Love	So_iSyGAuCQ	214
 Bruce Springsteen	Death To My Hometown	TwwxuDQGMc8	206
 Jung Kook & Latto	Seven	ZNmAkrDuJUw	191
 Mary J. Blige	Ooh!	MYhsmUc0K8s	194
@@ -81823,7 +81638,6 @@ Oasis	Up In The Sky con Testo	tt7_Osy0yJs	271
 Joan Sebastian	Por Tu Maldito Amor	-7epS_4YzPE	243
 Live Show	kilje canta Just A Gigilo @ Bro's Bar	DjjgdmykitU	259
 Live Show	Floriana canta Baila morena di Zucchero@ Bro's Bar	cR4YnIyIqPA	244
-Megan Thee Stallion & Nicki Minaj	Hot Girl Summer	WbzHazhrKYs	211
 Moneybagg Yo & Megan Thee Stallion	All Dat	HRYOlvpBrBo	161
 ZAYN & Taylor Swift	I Don't Wanna Live Forever Fifty Shades Darker	-8Mzb_Ha87U	266
 Rod Stewart	This	mEnPJdaDytU	313

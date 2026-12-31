@@ -27,7 +27,7 @@ if (kamer && sleutel) {
     opBericht: b => {
       if (stand && b.t < stand.t) return;
       stand = b;
-      if (['titanium', 'blue', 'ice', 'black'].includes(b.skin)) document.documentElement.dataset.skin = b.skin;
+      if (['deck', 'titanium', 'blue', 'ice', 'black'].includes(b.skin)) document.documentElement.dataset.skin = b.skin;
       open = open.filter(v => !b.gezien.includes(v.id));
       teken();
     }

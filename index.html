@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>document.documentElement.dataset.skin = JSON.parse(localStorage.getItem("ak-skin") || "null") || "titanium";</script>
+<script>document.documentElement.dataset.skin = JSON.parse(localStorage.getItem("ak-look") || "null") || "deck";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autotune Karaoke</title>
@@ -75,6 +75,7 @@
     <summary title="Change the key" data-nl-tip="Toonsoort aanpassen">
       <span id="toon-kop"></span>
       <strong id="toon-naam">–</strong>
+      <span id="toon-regel"></span>
     </summary>
     <div class="uitklap">
       <p id="toon-bron"></p>

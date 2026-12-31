@@ -237,7 +237,7 @@ function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, ma
   biebKlaar.then(() => {
     if (!BIEB.length) return;
     const aantal = (Math.floor((BIEB.length + NUMMERS.length) / 1000) * 1000).toLocaleString(T('en-US', 'nl-NL'));
-    veld.placeholder = T(`Search ${aantal} songs`, `Zoek in ${aantal} nummers`);
+    veld.placeholder = T(`${aantal} songs`, `${aantal} nummers`);
     if (veld.value.trim() && !stand.bezig && !stand.fout) teken(stand);
   });
   return { veld, leeg, uitLink, kijkKlembord, sla: t => { gehad = videoId(t) || gehad; } };

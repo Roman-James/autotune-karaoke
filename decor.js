@@ -1,6 +1,7 @@
 // De skins. Elke skin heeft een stilstaande laag die één keer wordt getekend en een dunne bewegende laag.
 // Die beweegt rustig op 24 beelden per seconde, want Ableton draait op dezelfde computer.
 const SKINS = {
+  deck: { naam: 'Deck', noot: '#42bfff', stem: '#fff', raster: 'rgba(120,200,255,.13)', vlak: ['#000', '#000'], groteNoot: '#fff' },
   titanium: { naam: 'Titanium', noot: '#ff7a26', stem: '#ffd9b8', raster: 'rgba(255,140,60,.13)', vlak: ['#070a0d', '#1b2229'], gloed: '#ff5a00' },
   blue: { naam: 'Electric blue', noot: '#fff', stem: '#7fd0ff', raster: 'rgba(140,200,255,.15)', vlak: ['#020828', '#0a37b4'], gloed: '#3f9bff' },
   ice: { naam: 'Ice', noot: '#0067c5', stem: '#02386e', raster: 'rgba(0,90,180,.15)', vlak: ['#fff', '#b4dffa'], groteNoot: '#fff' },
@@ -122,8 +123,12 @@ function melodie(c, b, h, t, S) {
   c.globalAlpha = 1;
 }
 
+// Deck gebruikt het blauwe beeld alleen in het midden, het paneel eromheen is effen grijs.
+VAST.deck = (c, b, h, groot, plat) => { if (groot) VAST.blue(c, b, h, groot, plat); };
+BEWEEGT.deck = (c, b, h, t, groot) => { if (groot) BEWEEGT.blue(c, b, h, t, groot); };
+
 const decor = {
-  skin: 'titanium', lagen: [], vorig: 0,
+  skin: 'deck', lagen: [], vorig: 0,
   voeg(el, soort) {
     const vast = document.createElement('canvas'), los = document.createElement('canvas');
     for (const k of [los, vast]) { k.className = 'decor'; k.setAttribute('aria-hidden', 'true'); el.prepend(k); }
@@ -137,11 +142,11 @@ const decor = {
   },
   vast(l) { const m = this.maat(l.vast, l.el, 2); if (m) VAST[this.skin](...m, l.soort === 'groot', l.soort === 'plat'); },
   los(l, t) {
-    if (l.soort === 'plat') return;
+    if (l.soort === 'plat' || l.soort !== 'groot' && this.skin === 'deck') return;
     const m = this.maat(l.los, l.el, l.soort === 'groot' ? 1.25 : 1.5); if (!m) return;
     m[0].clearRect(0, 0, m[1], m[2]); BEWEEGT[this.skin](...m, t, l.soort === 'groot'); if (l.soort === 'groot') melodie(...m, t, SKINS[this.skin]);
   },
-  zet(skin) { this.skin = SKINS[skin] ? skin : 'titanium'; document.documentElement.dataset.skin = this.skin; const t = performance.now() / 1000; for (const l of this.lagen) { this.vast(l); this.los(l, t); } },
+  zet(skin) { this.skin = SKINS[skin] ? skin : 'deck'; document.documentElement.dataset.skin = this.skin; const t = performance.now() / 1000; for (const l of this.lagen) { this.vast(l); this.los(l, t); } },
   // requestAnimationFrame staat vanzelf stil als het tabblad niet te zien is.
   loop() {
     const lus = nu => { requestAnimationFrame(lus); if (RUSTIG.matches || nu - this.vorig < 40) return; this.vorig = nu; for (const l of this.lagen) if (l.el.clientWidth) this.los(l, nu / 1000); };

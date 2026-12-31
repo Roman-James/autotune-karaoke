@@ -175,6 +175,7 @@ function tekenToon() {
     (meet && meter.stil > 12 ? T('Can\'t hear the music. Turn up the Music slider.', 'Ik hoor de muziek niet. Zet de schuif Muziek hoger.') : meet ? T(`Measuring, heard ${Math.floor(s?.seconden || 0)} seconds`, `Meten, ${Math.floor(s?.seconden || 0)} seconden gehoord`) : !k ? meter.aan ? T('Detected while the song plays', 'Wordt herkend zodra het nummer speelt') : T('Click Detect keys, or choose one', 'Klik op Herken toonsoorten, of kies er een') : k.bron === 'schatting' ? T('Estimate, not measured yet', 'Schatting, nog niet gemeten') : k.bron === 'gemeten' ? T('Measured', 'Gemeten') : T('Set by you', 'Zelf ingesteld'));
   $('#toon-kies').value = k ? k.t : '';
   $('#toon-kies').disabled = !n;
+  $('#toon-regel').textContent = (k ? '= ' + mineur(k.t) + '. ' : '') + $('#toon-bron').textContent.replace(/^.*?(dezelfde noten|Same notes as [^.]*)\. /, '');
   $('#meter').textContent = !meter.aan ? T('Detect keys', 'Herken toonsoorten') : T('Detect again', 'Herken opnieuw');
   // Auto-Tune volgt het nummer dat klaarstaat of speelt.
   if (!check) autotune.zet(k ? k.t : null);
@@ -289,7 +290,7 @@ $('#micuit').onclick = () => { stem.stop(); tekenStem(); };
 /* ---------- skins ---------- */
 $('#skins').append(...Object.entries(SKINS).map(([id, s]) => maak('button', { 'data-kies': id, onclick: () => kiesSkin(id) }, s.naam)));
 function kiesSkin(id) {
-  decor.zet(id); bewaar.zet('skin', decor.skin);
+  decor.zet(id); bewaar.zet('look', decor.skin);
   for (const k of document.querySelectorAll('#skins button')) k.setAttribute('aria-pressed', String(k.dataset.kies === decor.skin));
   if (!stem.aan) stem.teken();
   zend();
@@ -315,7 +316,7 @@ const kiezer = nummerKiezer($('#kiezer'), n => {
   uitleg: T('Drag the video you want onto this page. Or copy its link and come back here.', 'Sleep de video die je wilt naar deze pagina. Of kopieer de link en kom hier terug.')
 });
 kiezer.veld.addEventListener('keydown', e => { if (e.key === 'Escape') kiezer.leeg(); });
-['sleutel', 'teller', 'zoek'].forEach(k => localStorage.removeItem('ak-' + k));   // van de oude zoekfunctie
+['sleutel', 'teller', 'zoek', 'skin'].forEach(k => localStorage.removeItem('ak-' + k));   // van de oude zoekfunctie
 
 /* ---------- YouTube in een eigen venster ---------- */
 let zoekt = 0;          // tot wanneer we op een keuze uit YouTube wachten
@@ -430,7 +431,7 @@ if (window.qrcode) {
 } else $('#qr').textContent = T('Phone page', 'Telefoonpagina');
 lijn = new Lijn(avond.kamer, avond.sleutel, { luisterNaar: 'vraag', opBericht: vanTelefoon, opStatus: ok => { $('#lijnstatus').textContent = ok ? T('Phones can join', 'Telefoons kunnen meedoen') : T('No connection, trying again…', 'Geen verbinding, opnieuw proberen…'); } });
 decor.voeg($('#kast'), 'kolom'); decor.voeg($('#zij'), 'kolom'); decor.voeg($('#balk'), 'plat'); decor.voeg($('#tussen'), 'groot');
-kiesSkin(bewaar.lees('skin', 'titanium')); decor.loop();
+kiesSkin(bewaar.lees('look', 'deck')); decor.loop();
 new ResizeObserver(() => { if (!stem.aan) stem.teken(); }).observe($('#stem'));
 new ResizeObserver(plaatsStem).observe(document.body); document.fonts?.ready.then(() => { if (!stem.aan) stem.teken(); });
 teken(); zend();

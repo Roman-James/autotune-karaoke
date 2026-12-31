@@ -4,7 +4,7 @@ Karaoke with a queue, phones, and Auto-Tune that follows the key of every song.
 
 ![The karaoke screen](docs/scherm.png)
 
-**[Open the karaoke screen](https://roman-james.github.io/autotune-karaoke/)** in Chrome on a computer. Also available [in Dutch](https://roman-james.github.io/autotune-karaoke/?lang=nl).
+**[Open the karaoke screen](https://roman-james.github.io/autotune-karaoke/)** in Chrome or Brave on a computer. Also available [in Dutch](https://roman-james.github.io/autotune-karaoke/?lang=nl).
 
 ## How it works
 
@@ -23,4 +23,4 @@ Anyone who hasn't sung yet goes before people who already had a turn.
 
 Plain HTML, CSS and JavaScript, no build step. The screen and the phones talk through two public MQTT servers. Messages are encrypted with a key that is only in the QR code. Code comments are in Dutch.
 
-Uses [MQTT.js](https://github.com/mqttjs/MQTT.js), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) and the typefaces Michroma, Silkscreen and Archivo.
+Uses [MQTT.js](https://github.com/mqttjs/MQTT.js), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) and the typefaces Michroma, Silkscreen, Aldrich, Saira, Syncopate and Jura.

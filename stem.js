@@ -53,8 +53,10 @@ class Stem {
     // Een microfoon zit vaak op maar één van de twee ingangen: neem de hardste.
     this.an = [0, 1].map(k => { const a = this.ctx.createAnalyser(); a.fftSize = 2048; splits.connect(a, k); return a; });
     this.buf = [new Float32Array(2048), new Float32Array(2048)];
-    const lus = () => { this.lusId = requestAnimationFrame(lus); this.meet(); this.teken(); };
-    lus();
+    // 30 keer per seconde is genoeg voor het oog en scheelt werk naast Ableton.
+    let vorig = 0;
+    const lus = nu => { this.lusId = requestAnimationFrame(lus); if (nu - vorig < 30) return; vorig = nu; this.meet(); this.teken(); };
+    this.lusId = requestAnimationFrame(lus);
   }
   stop() {
     cancelAnimationFrame(this.lusId);
@@ -79,40 +81,32 @@ class Stem {
     if (el.width !== Math.round(b * d) || el.height !== Math.round(h * d)) { el.width = Math.round(b * d); el.height = Math.round(h * d); }
     const c = el.getContext('2d'), nu = performance.now(), toon = this.toonNu();
     c.setTransform(d, 0, 0, d, 0, 0);
-    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0a3fd0'); g.addColorStop(1, '#020a4a');
-    c.fillStyle = g; c.fillRect(0, 0, b, h);
+    const S = SKINS[decor.skin];
+    c.fillStyle = verloop(c, 0, 0, 0, h, ...S.vlak); c.fillRect(0, 0, b, h);
+    c.fillStyle = S.raster; const vak = Math.max(12, h / 7);
+    for (let x = 0; x < b; x += vak) c.fillRect(x, 0, 1, h);
+    if (!this.aan) { for (let y = vak / 2; y < h; y += vak) c.fillRect(0, y, b, 1); return; }
 
-    // Rechts: de lijn van de stem (dun) en de noot waar hij op gezet wordt (dik).
-    const x0 = Math.min(h, b * .4), rij = h / 13, y = m => h / 2 - (m - this.midden) * rij, x = t => b - (nu - t) / 7000 * (b - x0);
+    // De dunne lijn is wat er gezongen wordt, het dikke blok is de noot waar Auto-Tune op uitkomt.
+    const x0 = Math.min(90, h * 1.15), rij = h / 13, y = m => h / 2 - (m - this.midden) * rij, x = t => b - (nu - t) / 7000 * (b - x0);
     c.save(); c.beginPath(); c.rect(x0, 0, b - x0, h); c.clip();
-    for (let m = Math.floor(this.midden - 7); m <= this.midden + 7; m++) {
-      if (toon == null || TOON_LADDER.includes((((m - toon) % 12) + 12) % 12)) { c.fillStyle = 'rgba(160,205,255,.13)'; c.fillRect(x0, y(m) - rij / 2 + .5, b - x0, rij - 1); }
-    }
-    c.fillStyle = '#fff';
-    for (let i = 1; i < this.spoor.length; i++) { const p = this.spoor[i]; if (p.doel != null) c.fillRect(x(this.spoor[i - 1].t), y(p.doel) - Math.max(2, rij * .28), x(p.t) - x(this.spoor[i - 1].t) + 1, Math.max(4, rij * .56)); }
-    c.strokeStyle = '#ffb03a'; c.lineWidth = 2; c.lineJoin = 'round'; c.beginPath();
+    c.fillStyle = S.raster;
+    for (let m = Math.floor(this.midden - 7); m <= this.midden + 7; m++)
+      if (toon == null || TOON_LADDER.includes((((m - toon) % 12) + 12) % 12)) c.fillRect(x0, y(m) - rij / 2 + .5, b - x0, rij - 1);
+    const balkje = (k, q) => { c.fillStyle = k; for (let i = 1; i < this.spoor.length; i++) { const p = this.spoor[i], v = this.spoor[i - 1]; if (p.doel != null) c.fillRect(x(v.t), y(p.doel) - Math.max(2, rij * .3) - q, x(p.t) - x(v.t) + 1, Math.max(4, rij * .6) + 2 * q); } };
+    if (S.gloed) { c.globalAlpha = .3; balkje(S.gloed, 3); c.globalAlpha = 1; }
+    balkje(S.noot, 0);
+    c.strokeStyle = S.stem; c.lineWidth = 2; c.lineJoin = 'round'; c.beginPath();
     let pen = false;
     for (const p of this.spoor) { if (p.m == null) { pen = false; continue; } pen ? c.lineTo(x(p.t), y(p.m)) : c.moveTo(x(p.t), y(p.m)); pen = true; }
     c.stroke(); c.restore();
 
-    // Links: de draaischijf, met de afwijking in cent en rondom het binnenkomende signaal.
-    const cx = x0 / 2, cy = h / 2, r = x0 / 2 - 6, L = this.laatste, vers = L && nu - L.t < 350;
-    c.lineWidth = Math.max(4, r * .1);
-    for (let i = 0; i < 28; i++) {
-      const a = Math.PI * (.75 + i / 28 * 1.5), aan = i / 28 < this.niveau;
-      c.strokeStyle = aan ? i > 25 ? '#ff4a2a' : i > 21 ? '#ffd23f' : '#4fe06a' : 'rgba(255,255,255,.16)';
-      c.beginPath(); c.arc(cx, cy, r - c.lineWidth / 2, a, a + .13); c.stroke();
-    }
-    const ri = r * .74;
-    c.fillStyle = 'rgba(0,6,60,.65)'; c.beginPath(); c.arc(cx, cy, ri, 0, 7); c.fill();
-    if (vers) {
-      const af = Math.max(-1, Math.min(1, L.m - L.doel)), top = -Math.PI / 2;
-      c.strokeStyle = Math.abs(af) < .1 ? '#fff' : '#ffb03a'; c.lineWidth = Math.max(3, r * .08);
-      c.beginPath(); c.arc(cx, cy, ri - 3, Math.min(top, top + af * 2.2) - .03, Math.max(top, top + af * 2.2) + .03); c.stroke();
-    }
-    c.fillStyle = vers ? '#fff' : 'rgba(255,255,255,.35)'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = `${Math.round(r * .5)}px Michroma, Arial`;
-    c.fillText(L ? ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][((L.doel % 12) + 12) % 12] : '–', cx, cy);
+    // Links het binnenkomende signaal als lampjes, met de noot ernaast.
+    const n = Math.max(8, Math.min(16, Math.floor(h / 7))), hoog = (h - 12) / n, L = this.laatste, vers = L && nu - L.t < 350;
+    for (let i = 0; i < n; i++) { const f = i / n, aan = f < this.niveau; c.fillStyle = aan ? f > .9 ? '#ff3b30' : f > .75 ? '#ffc21f' : '#2fd66b' : S.raster; c.fillRect(8, h - 6 - (i + 1) * hoog + 1, 12, hoog - 2); }
+    c.fillStyle = S.stem; c.globalAlpha = vers ? 1 : .45; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${Math.round(Math.min(26, h * .36))}px Michroma, Arial`;
+    c.fillText(L ? ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][((L.doel % 12) + 12) % 12] : '–', (x0 + 20) / 2, h / 2);
+    c.globalAlpha = 1;
   }
 }
 if (typeof module !== 'undefined') module.exports = { vindToon, naarMidi, dichtstbij };

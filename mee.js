@@ -15,9 +15,9 @@ function teken() {
     if (nu) deel.push(maak('p', { class: 'nu' + (nu.wie === wie ? ' ik' : '') }, maak('span', {}, stand.nu ? T('On stage now', 'Nu op het podium') : T('Up now', 'Nu aan de beurt')), maak('b', {}, nu.wie === wie ? T('You, with ', 'Jij, met ') + nu.titel : nu.naam ? nu.naam + T(' with ', ' met ') + nu.titel : nu.titel)));
     stand.rij.forEach((i, n) => { if (i.wie === wie) deel.push(maak('div', { class: 'mijn' },
       maak('p', {}, maak('b', {}, i.titel), maak('span', {}, n === 0 ? T('You\'re next', 'Jij bent hierna') : T(`${n} before you`, `Nog ${n} voor je`))),
-      maak('button', { class: 'knop stil', onclick: () => lijn.stuur('vraag', { soort: 'weg', id: i.id, wie }) }, T('Cancel', 'Toch niet')))); });
+      maak('button', { class: 'knop', onclick: () => lijn.stuur('vraag', { soort: 'weg', id: i.id, wie }) }, T('Cancel', 'Toch niet')))); });
   }
-  for (const v of open) deel.push(maak('div', { class: 'mijn' }, maak('p', {}, maak('b', {}, v.titel), maak('span', {}, 'Versturen…'))));
+  for (const v of open) deel.push(maak('div', { class: 'mijn' }, maak('p', {}, maak('b', {}, v.titel), maak('span', {}, T('Sending…', 'Versturen…')))));
   $('#stand').replaceChildren(...deel);
 }
 
@@ -29,6 +29,7 @@ if (kamer && sleutel) {
       if (b.soort === 'gevonden') return vragen.get(b.id)?.(b);
       if (stand && b.t < stand.t) return;
       stand = b;
+      if (['titanium', 'blue', 'ice', 'black'].includes(b.skin)) document.documentElement.dataset.skin = b.skin;
       open = open.filter(v => !b.gezien.includes(v.id));
       teken();
     }

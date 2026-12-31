@@ -94,6 +94,7 @@ class Stem {
       const top = y(m) - rij / 2, zwart = [1, 3, 6, 8, 10].includes(mod(m)), raak = vers && L.doel === m;
       if (inLadder(m)) { c.fillStyle = S.raster; c.fillRect(x0, top, xn - x0, rij - 1); }
       c.fillStyle = raak ? S.noot : zwart ? '#1c1f22' : inLadder(m) ? '#d6d6d6' : '#85898d'; c.fillRect(xt, top, bt - 1, rij - 1);
+      c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(xt, top, bt - 1, 1); c.fillStyle = 'rgba(0,0,0,.3)'; c.fillRect(xt, top + rij - 3, bt - 1, 2); c.fillRect(x0 - 4, top, 3, rij - 1);
       if (rij > 9 && (raak || mod(m) === 0)) { c.fillStyle = '#000'; c.font = `700 ${Math.round(klem(rij * .72, 8, 15))}px Arial`; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(naam(m), x0 - 5, y(m)); }
     }
     c.save(); c.beginPath(); c.rect(x0, 0, xn - x0, h); c.clip();
@@ -111,9 +112,11 @@ class Stem {
     for (const k of blokken) {
       const l = x(k.van - 17), w = Math.max(3, x(nu - k.tot < 80 ? nu : k.tot + 17) - l), top = y(k.doel) - dik / 2 - .5;
       if (S.gloed) { c.globalAlpha = .25; c.fillStyle = S.gloed; c.fillRect(l - 3, top - 3, w + 6, dik + 6); c.globalAlpha = 1; }
+      c.fillStyle = '#000'; c.fillRect(l + 2, top + 3, w, dik);
       c.fillStyle = S.noot; c.fillRect(l, top, w, dik);
-      c.fillStyle = 'rgba(255,255,255,.45)'; c.fillRect(l, top, w, 1);
-      c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(l, top + dik - 2, w, 2);
+      c.fillStyle = 'rgba(255,255,255,.3)'; c.fillRect(l, top, w, dik * .45);
+      c.fillStyle = 'rgba(255,255,255,.7)'; c.fillRect(l, top, w, 1);
+      c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(l, top + dik * .78, w, dik * .22);
       if (w > dik * 2.2 && dik > 9) { c.fillStyle = '#000'; c.font = `700 ${Math.round(klem(dik * .8, 8, 20))}px Arial`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(naam(k.doel), Math.max(l, x0) + 4, y(k.doel)); }
     }
     c.lineJoin = c.lineCap = 'round'; c.beginPath();

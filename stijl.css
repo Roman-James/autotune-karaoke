@@ -3,11 +3,11 @@
 
 /* Overal dezelfde bouwstenen: een paneel, zwarte schermpjes en opliggende knoppen. Een skin geeft alleen andere kleuren.
    t en z tekst op het paneel, a en b licht op een schermpje, kop de kopbalk, rand de lijnen, band de strook met de naam */
-:root, [data-skin=deck] { --paneel: #6b6b6b; --t: #fff; --z: #e4e4e4; --a: #42bfff; --b: #9adfff; --kop: #333; --kop-t: #fff; --rand: #ddd; --band: rgba(0, 6, 60, .72); --podium-t: #fff; --podium-z: #a9d0ff; --fout: #ffd7cf; }
-[data-skin=titanium] { --paneel: #c3c9cf; --t: #12171d; --z: #333d47; --a: #ff9a4a; --b: #ffcfa6; --kop: #1a2027; --rand: #59636d; --band: rgba(6, 9, 12, .62); --podium-z: #ffc79b; --fout: #8f0000; }
-[data-skin=blue] { --paneel: #06155c; --t: #fff; --z: #b9d6ff; --a: #7fd0ff; --b: #c4e6ff; --kop: #2f343b; --rand: #b9c4d2; }
-[data-skin=ice] { --paneel: #cfe9fb; --t: #04264a; --z: #1f4c78; --a: #7fd8ff; --b: #d3f1ff; --kop: #0b4f8c; --rand: #fff; --band: rgba(235, 248, 255, .78); --podium-t: #04264a; --podium-z: #0b4f8c; --fout: #a00020; }
-[data-skin=black] { --paneel: #1b1d20; --t: #f2f4f7; --z: #b4bac4; --a: #ff5260; --b: #ffb9bf; --kop: #000; --rand: #6b707a; --band: rgba(0, 0, 0, .72); --podium-z: #ff8b95; }
+:root, [data-skin=deck] { --paneel: #6b6b6b; --t: #fff; --z: #e4e4e4; --a: #42bfff; --b: #9adfff; --kop: #333; --kop-t: #fff; --rand: #ddd; --band: rgba(0, 6, 60, .72); --podium-t: #fff; --podium-z: #a9d0ff; --fout: #ffd7cf; --m1: #d4d4d4; --m2: #8f8f8f; --m3: #4e4e4e; }
+[data-skin=titanium] { --paneel: #c3c9cf; --t: #12171d; --z: #333d47; --a: #ff9a4a; --b: #ffcfa6; --kop: #1a2027; --rand: #59636d; --band: rgba(6, 9, 12, .62); --podium-z: #ffc79b; --fout: #8f0000; --m1: #dfe4e9; --m2: #98a1aa; --m3: #4a525a; }
+[data-skin=blue] { --paneel: #06155c; --t: #fff; --z: #b9d6ff; --a: #7fd0ff; --b: #c4e6ff; --kop: #2f343b; --rand: #b9c4d2; --m1: #b7cdf0; --m2: #5f7db8; --m3: #22376f; }
+[data-skin=ice] { --paneel: #cfe9fb; --t: #04264a; --z: #1f4c78; --a: #7fd8ff; --b: #d3f1ff; --kop: #0b4f8c; --rand: #fff; --band: rgba(235, 248, 255, .78); --podium-t: #04264a; --podium-z: #0b4f8c; --fout: #a00020; --m1: #ffffff; --m2: #a9d3ee; --m3: #4b8fbd; }
+[data-skin=black] { --paneel: #1b1d20; --t: #f2f4f7; --z: #b4bac4; --a: #ff5260; --b: #ffb9bf; --kop: #000; --rand: #6b707a; --band: rgba(0, 0, 0, .72); --podium-z: #ff8b95; --m1: #7d838c; --m2: #40444a; --m3: #121316; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -244,7 +244,7 @@ canvas#stem { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* groot scherm voor het publiek: links de toonsoort met alle noten, onder de video de stem, rechts de rij en de QR-code. De maten komen uit plaatsZijden. */
 .groot { grid-template-areas: 'toon main zij' 'toon midden zij'; }
-.groot :is(#kast, #spelen, #toonknoppen), .groot #zij .schuif, .groot #rij .klein { display: none !important; }
+.groot :is(#kast, #spelen), .groot #zij .schuif, .groot #rij .klein { display: none !important; }
 .groot #balk { display: contents; }
 .groot #toon { padding: 1.1rem .8rem .8rem; background: #000; border-right: 1px solid var(--lijn) !important; }
 .groot #midden { background: #000; border-left: 0 !important; border-top: 1px solid var(--lijn); }
@@ -265,11 +265,56 @@ canvas#stem { position: absolute; inset: 0; width: 100%; height: 100%; }
 .groot #rij .wie span { font-size: clamp(1rem, calc(var(--zr) * .05), 2rem); }
 .groot #rij li > i { width: 2.4em; font-size: clamp(1rem, calc(var(--zr) * .05), 2rem); }
 
+/* diepte: het licht valt van boven. Metalen frame om de panelen, schermpjes die erin liggen, knoppen die eruit steken. Alles met harde randen, zonder zachte schaduw. */
+.knop, #rij .klein, #skins button, .filter { background: linear-gradient(#fff, #e3e3e3 6%, #d4d4d4 49%, #bcbcbc 51%, #cfcfcf); border: 1px solid #1a1a1a; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #7c7c7c, inset -2px -2px 0 #a6a6a6; text-shadow: 0 1px 0 rgba(255, 255, 255, .7); }
+.knop:hover, #rij .klein:hover, .filter:hover { background: linear-gradient(#fff, #f6f6f6 6%, #e9e9e9 49%, #d2d2d2 51%, #e4e4e4); }
+.knop:active:not(:disabled), #rij .klein:active, #skins [aria-pressed=true] { background: linear-gradient(#9d9d9d, #c4c4c4 60%, #cfcfcf); box-shadow: inset 2px 2px 0 #6d6d6d, inset -1px -1px 0 #f2f2f2; }
+.knop:disabled { background: linear-gradient(#cdcdcd, #b9b9b9 49%, #aaa 51%, #b6b6b6); color: #4a4a4a; box-shadow: inset 1px 1px 0 #e2e2e2, inset -1px -1px 0 #868686; }
+#skins button { text-shadow: none; }
+#t-wacht { background: linear-gradient(rgba(255, 255, 255, .22), rgba(255, 255, 255, .08) 49%, rgba(0, 0, 0, .12) 51%); border: 1px solid currentColor; box-shadow: none; text-shadow: none; }
+.filter.aan { background: linear-gradient(#fff, color-mix(in srgb, var(--a) 55%, #fff) 6%, var(--a) 49%, color-mix(in srgb, var(--a) 82%, #000) 51%, var(--a)); }
+/* kopbalken: glanzend, met een lichte en een donkere groef eronder */
+#kast header, #zij h2, .telefoon header { background: linear-gradient(color-mix(in srgb, var(--kop) 62%, #fff), color-mix(in srgb, var(--kop) 84%, #fff) 49%, var(--kop) 51%, color-mix(in srgb, var(--kop) 88%, #fff)); border-bottom: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -1px 0 #000, inset 0 -2px 0 rgba(255, 255, 255, .28); text-shadow: 0 -1px 0 rgba(0, 0, 0, .8); }
+/* schermpjes: glas dat dieper ligt dan het frame */
+.scherm, .groot #toon { background: linear-gradient(#000, #0b1015 5px, #10161c 32%, #05080a 32.1%, #020304) !important; }
+.uitkomst.scherm, #rij.scherm { background: linear-gradient(#000, #0c1116 6px, #0a0e12 50%, #030405) !important; }
+.terug { background: linear-gradient(#26303a, #161c22 49%, #0b0f13 51%, #10151a); border-bottom-color: #000; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 1px 0 var(--a); }
+.nummers button, .groepen button, #rij li:not(.leeg) { border-bottom-color: #000 !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .16); }
+#kast .zoekbalk input, input { box-shadow: inset 0 2px 0 #9a9a9a, inset 2px 0 0 #c4c4c4, inset 0 3px 0 #dcdcdc; }
+#kast .zoekbalk .wis { background: #fff; border: 0; box-shadow: inset 0 2px 0 #9a9a9a, inset 0 3px 0 #dcdcdc; }
+/* het frame: de randen die je kunt verslepen zijn metalen profielen */
+body { --profiel: #000 1px, var(--m1) 1px 2px, var(--m2) 2px 4px, var(--m3) 4px 5px, #000 5px; }
+#kast, .groot #balk #toon { border: 0 solid; border-right-width: 6px !important; border-image: linear-gradient(270deg, var(--profiel)) 0 6 0 0 / 0 6px 0 0; }
+#zij, #balk #midden { border: 0 solid; border-left: 6px solid !important; border-image: linear-gradient(90deg, var(--profiel)) 0 0 0 6 / 0 0 0 6px; }
+#balk, .groot #balk #midden { border: 0 solid; border-left-width: 0 !important; border-top: 6px solid !important; border-image: linear-gradient(var(--profiel)) 6 0 0 0 / 6px 0 0 0; }
+.groot #balk #toon { border-right-style: solid !important; }
+#gasten { background: linear-gradient(var(--m1), var(--m2) 8px, color-mix(in srgb, var(--m2) 70%, var(--m3)) 100%); border-top: 1px solid #000; box-shadow: inset 0 1px 0 #fff; }
+#scan { background: linear-gradient(#4a4a4a, #2b2b2b 49%, #111 51%, #1f1f1f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+/* lampjes, segmenten en noten */
+.lamp::before { border-color: #000; background: radial-gradient(circle at 35% 30%, #d0644f, #6d1507 55%, #3a0a03); box-shadow: 1px 1px 0 rgba(255, 255, 255, .35); }
+.lamp.aan::before { background: radial-gradient(circle at 35% 30%, #eaffec, #2fe03d 45%, #0c7a17); box-shadow: 0 0 6px #22d12f, 1px 1px 0 rgba(255, 255, 255, .35); }
+#toon-balk i { background: linear-gradient(#0c0e10, #2b3035); box-shadow: inset 0 0 0 1px #000, 0 1px 0 rgba(255, 255, 255, .12); }
+#toon-balk i.vol.vol { background: linear-gradient(color-mix(in srgb, var(--l, var(--a)) 35%, #fff), var(--l, var(--a)) 45%, color-mix(in srgb, var(--l, var(--a)) 60%, #000)); }
+#toon-balk.zoekt { --l: #ffc21f; } #toon-balk.klaar { --l: #22d12f; }
+#ladder span { position: relative; box-shadow: inset 0 0 0 1px #000, inset 2px 2px 0 #000, 0 1px 0 rgba(255, 255, 255, .16); }
+#ladder span::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .06) 30%, rgba(0, 0, 0, .38)); pointer-events: none; }
+.groot #ladder span::after { background: linear-gradient(rgba(255, 255, 255, .22), rgba(255, 255, 255, .06) 35%, rgba(0, 0, 0, .4)); }
+#ladder em { background: linear-gradient(#4b545c, #2c3238 49%, #1a1e22 51%, #24292e); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 0 0 1px #000; }
+#ladder button:hover:not(:disabled) em { background: linear-gradient(#6b7680, #434b53 49%, #2c3238 51%, #3a4148); }
+#ladder [aria-pressed=true] em { background: linear-gradient(color-mix(in srgb, var(--a) 45%, #fff), var(--a) 49%, color-mix(in srgb, var(--a) 78%, #000) 51%, var(--a)) !important; }
+#ladder button:disabled em { background: linear-gradient(#2a2f34, #16191c); color: #8f979e; }
+.uitklap { background: linear-gradient(#858585, #636363 12px, #575757); border: 1px solid #000; box-shadow: inset 1px 1px 0 #cfcfcf, inset -1px -1px 0 #333, 3px 3px 0 rgba(0, 0, 0, .55); }
+#menu .uitklap > button, #menu .uitklap > a { border-bottom-color: #3f3f3f; box-shadow: 0 1px 0 #8c8c8c; }
+.kaart { box-shadow: inset 0 3px 0 -1px rgba(0, 0, 0, .55), inset 0 4px 0 -1px rgba(255, 255, 255, .3), inset 0 -3px 0 -1px rgba(0, 0, 0, .55), inset 0 -4px 0 -1px rgba(255, 255, 255, .3); }
+/* groot scherm: de knoppen van de toonsoort hebben daar plek voor tekst */
+.groot #toonknoppen { flex-direction: column; align-items: stretch; gap: 4px; margin: 0 0 .5rem; }
+.groot #toonknoppen .knop { display: flex; align-items: center; justify-content: center; gap: .5em; width: auto; min-height: 2.1rem; padding: 0 .5rem; font-size: clamp(.8rem, min(6cqw, 2.6cqh), 1.3rem); }
+
 @media (max-width: 760px) {
   .bediening { --video: 100vw; display: flex; flex-direction: column; height: auto; overflow: visible; }
   main { aspect-ratio: 16 / 9; order: -2; } #balk { order: -1; grid-template: 'toon' 13rem 'midden' 8rem / minmax(0, 1fr); }
   #kast .uitkomst { max-height: 50vh; } #rij { min-height: 8rem; } .greep { display: none; }
-  #kast, #zij { border: 0; } #midden { border-left: 0 !important; }
+  #kast, #zij, #balk #midden { border: 0 !important; }
 }
 
 /* vensters */
@@ -282,7 +327,7 @@ dialog .rijtje, #zeker div { display: grid; gap: .5rem; margin-top: 1.2rem; }
 
 /* telefoon: neemt de skin van het grote scherm over */
 .telefoon { font-size: 1.07rem; display: flex; flex-direction: column; min-height: 100vh; }
-.telefoon header { display: flex; align-items: center; gap: .7rem; padding: .6rem 1rem; background: var(--kop); color: var(--kop-t); border-bottom: 1px solid var(--lijn); }
+.telefoon header { display: flex; align-items: center; gap: .7rem; padding: .6rem 1rem; color: var(--kop-t); }
 .telefoon h1 { font-size: 1rem; }
 #status { padding: .7rem 1rem; border-bottom: 1px solid var(--lijn); color: var(--t); font-size: .95rem; }
 #stand { padding: 0 1rem; }

@@ -158,6 +158,7 @@ const LIJNEN = {
   alles: 'M2 3.5h12M2 8h12M2 12.5h12', mee: 'M3.3 5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0M1 14c0-3.2 1.6-4.8 4.5-4.8S10 10.8 10 14M10.5 2.9a2.2 2.2 0 0 1 0 4.2M12 9.6c2 .6 3 2 3 4.4',
   golf: 'M1 12h4V7h4V3h3v6h3', duet: 'M1.5 8a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0-8.4 0M6.1 8a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0-8.4 0', hart: 'M8 14L2.2 8.2a3.5 3.5 0 0 1 5-5L8 4l.8-.8a3.5 3.5 0 0 1 5 5z',
   vlag: 'M1.5 3h13v10h-13zM1.5 6.3h13M1.5 9.7h13', bier: 'M3 4.5h7.5V14H3zM10.5 6.5H14V11h-3.5M5.5 7.5v3.5M8 7.5v3.5M3 4.5c0-3 3-3 3.7-1.4C8 1.6 10.500 2.200 10.500 4.500', traan: 'M8 1.500C5 6 3.500 8 3.500 10.200a4.500 4.500 0 0 0 9 0C12.500 8 11 6 8 1.500z',
+  gem: 'M4 2.500h8L15 6.500 8 14 1 6.500zM1 6.500h14M8 2.500L5.500 6.500 8 14l2.500-7.500z',
   ster: 'M8 1.500l2 4.300 4.700.600-3.500 3.200.900 4.700L8 12l-4.100 2.300.900-4.700L1.300 6.400 6 5.800z', flits: 'M9.500 1L3 9h4.500L6.500 15 13 7H8.500z', mic: 'M6 1.500h4V9H6zM3 7c0 3.200 2 5 5 5s5-1.800 5-5M8 12v3', plaat: 'M1.500 8a6.500 6.500 0 1 0 13 0a6.500 6.500 0 1 0-13 0M6.500 8a1.500 1.500 0 1 0 3 0a1.500 1.500 0 1 0-3 0',
   bal: 'M2.500 9.500a5.500 5.500 0 1 0 11 0a5.500 5.500 0 1 0-11 0M8 1v3M2.500 9.500h11M8 4c-3 3.500-3 7.500 0 11M8 4c3 3.500 3 7.500 0 11', hoed: 'M1 10c2 3.600 12 3.600 14 0M3.800 11.700L5 4.500C5.800 2.600 7 3.200 8 4c1-.800 2.200-1.400 3 .500l1.200 7.200', zon: 'M5 8a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.500 1.500M11.500 11.500L13 13M13 3l-1.500 1.500M4.500 11.500L3 13',
   stick: 'M4 5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M7 9v6h2V9', masker: 'M2.500 2.500h11V8c0 3.500-2.500 6-5.500 6s-5.500-2.500-5.500-6zM5 6.300h2M9 6.300h2M5.500 9.700c1.500 1.500 3.500 1.500 5 0', ballon: 'M4 5.800a4 4.600 0 1 0 8 0a4 4.600 0 1 0-8 0M8 10.500c-1.500 1.500 1.500 3 0 4.500', boom: 'M8 1L4 6.500h2L2.500 12h11L10 6.500h2zM8 12v3',
@@ -190,7 +191,9 @@ function zoekInLijst(q, past = () => true) {
 function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, magApart = false }) {
   let groep = null, beurt = 0, laatste = '', gehad = null, toon = 50, stand = {};
   const veld = maak('input', { type: 'search', placeholder: T('Search a song', 'Zoek een nummer'), 'aria-label': T('Search a song or paste a YouTube link', 'Zoek een nummer of plak een YouTube-link'), autocomplete: 'off', enterkeyhint: 'search' });
-  const form = maak('form', { class: 'zoekbalk', role: 'search', onsubmit: e => { e.preventDefault(); naarYoutube(); } }, veld, maak('button', { class: 'knop', 'aria-label': T('Search on YouTube', 'Zoek op YouTube') }, T('Search', 'Zoek')));
+  // Het kruisje maakt het veld leeg en gaat terug naar de categorieën.
+  const wis = maak('button', { type: 'button', class: 'knop wis', title: T('Clear', 'Wissen'), 'aria-label': T('Clear search', 'Zoekopdracht wissen'), hidden: '', onclick: () => wissen() }, '×');
+  const form = maak('form', { class: 'zoekbalk', role: 'search', onsubmit: e => { e.preventDefault(); naarYoutube(); } }, veld, wis, maak('button', { class: 'knop', 'aria-label': T('Search on YouTube', 'Zoek op YouTube') }, T('Search', 'Zoek')));
   const uit = maak('div', { class: 'uitkomst scherm' });
   // Twee filters, die overal op werken: op de categorieën, op een open lijst en op zoeken.
   const kies = { taal: '', jaren: '' };
@@ -218,6 +221,7 @@ function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, ma
   const rij = n => maak('li', {}, maak('button', { type: 'button', onclick: () => opKeuze(n) }, maak('span', {}, maak('b', {}, n.titel), maak('small', {}, n.artiest || ''))));
   const knop = (tekst, onclick) => maak('button', { type: 'button', class: 'knop breed', onclick }, tekst);
   // Na het kiezen blijft de categorie open staan, op dezelfde plek.
+  function wissen() { beurt++; veld.value = ''; groep = null; teken(); veld.focus(); }
   function leeg() { beurt++; if (!veld.value && groep) return; const hoog = veld.value ? 0 : uit.scrollTop; veld.value = ''; teken(); uit.scrollTop = hoog; }
 
   // Scrol je naar het einde, dan komt de rest er vanzelf bij.
@@ -228,6 +232,7 @@ function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, ma
     stand = nieuw; toon = meer;
     const hoog = uit.scrollTop;
     const q = veld.value.trim(), deel = [];
+    wis.hidden = !veld.value;
     if (stand.bezig) deel.push(maak('p', { class: 'hint' }, T('Checking the video…', 'Video controleren…')));
     if (stand.fout) deel.push(maak('p', { class: 'melding', role: 'alert' }, stand.fout));
     if (stand.apart) deel.push(knop(T('Add it anyway', 'Toch toevoegen'), () => opKeuze(stand.apart)), maak('p', { class: 'hint' }, T('It will open in its own window when it\'s their turn.', 'Hij opent in een eigen venster als het zover is.')));
@@ -282,6 +287,7 @@ function nummerKiezer(plek, opKeuze, { openYoutube, uitleg, bladeren = false, ma
   async function kijkKlembord() {
     try { const t = await navigator.clipboard.readText(), vid = videoId(t); if (vid && vid !== gehad) await uitLink(t); return true; } catch { return false; }
   }
+  veld.addEventListener('keydown', e => { if (e.key === 'Escape' && veld.value) { e.preventDefault(); e.stopImmediatePropagation(); wissen(); } });
   veld.addEventListener('input', () => { beurt++; teken(); if (videoId(veld.value)) uitLink(veld.value); });
   teken();
   biebKlaar.then(() => {

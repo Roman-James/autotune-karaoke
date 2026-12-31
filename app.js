@@ -328,42 +328,48 @@ function kiesSkin(id) {
 
 /* ---------- zijkanten breder of smaller slepen ---------- */
 // Bewaard als deel van de schermbreedte, zodat het ook na het vergroten van het venster klopt.
-let zijden = bewaar.lees('zijden', null);
+// Het grote scherm onthoudt zijn eigen breedtes; daar staat links de toonsoort in plaats van de nummerlijst.
+let zijden = bewaar.lees('zijden', null), grootZijden = bewaar.lees('zijden-groot', null);
+const groot = () => document.body.classList.contains('groot');
 // Rechts wordt nooit breder dan de QR-code op zijn grootst, anders komt er leegte naast.
 const maxRechts = () => innerHeight * .44;
+// Smaller dan dit past niet elk woord meer, in het Engels en het Nederlands.
+const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+const minLinks = () => rem() * (groot() ? 11 : 15.7), minRechts = () => Math.min(rem() * 12.5, maxRechts());
+const minVideo = () => Math.min(rem() * 46, innerWidth * .55), maxVideo = () => (innerHeight - rem() * 8) * 16 / 9;
 function plaatsZijden() {
-  if (document.body.classList.contains('groot')) return plaatsGroot();
-  for (const k of ['--video', '--zij', '--links']) document.body.style.removeProperty(k);
-  if (zijden) for (const k of ['l', 'r']) document.body.style.setProperty('--z' + k, Math.round(Math.max(190, k === 'r' ? Math.min(zijden.r * innerWidth, maxRechts()) : zijden.l * innerWidth)) + 'px');
-  else for (const k of ['l', 'r']) document.body.style.removeProperty('--z' + k);
+  const b = innerWidth, z = groot() ? grootZijden || grootBegin() : zijden;
+  document.body.classList.toggle('versleept', !!z);
+  if (z) {
+    const r = Math.max(minRechts(), Math.min(z.r * b, maxRechts())), l = Math.max(minLinks(), Math.min(z.l * b, b - r - minVideo()));
+    document.body.style.setProperty('--zl', Math.round(l) + 'px'); document.body.style.setProperty('--zr', Math.round(r) + 'px');
+  } else for (const k of ['l', 'r']) document.body.style.removeProperty('--z' + k);
   plaatsGrepen();
 }
-// Groot scherm: de video zo groot mogelijk, de rest vult alles eromheen.
-// Op een heel breed scherm staat Auto-Tune links en is de video zo hoog als het scherm, anders staat Auto-Tune onder de video.
-function plaatsGroot() {
-  const b = innerWidth, h = innerHeight, vol = h * 16 / 9, breed = b - vol >= h * .56;
-  const zij = breed ? Math.min(h * .46, (b - vol) * .5) : Math.max(b * .17, b - (h * .87) * 16 / 9);
-  document.body.classList.toggle('breed', breed);
-  for (const [k, v] of [['--zij', zij], ['--video', breed ? vol : b - zij]]) document.body.style.setProperty(k, Math.round(v) + 'px');
+// Groot scherm: smalle kolommen en een grote video. Wat op een breed scherm overblijft gaat eerst naar de QR-code, dan naar de noten.
+function grootBegin() {
+  const b = innerWidth, h = innerHeight, l = Math.max(minLinks(), b * .125), r = Math.max(minRechts(), Math.min(b * .165, maxRechts()));
+  const over = Math.max(0, b - l - r - Math.min(h * .85 * 16 / 9, maxVideo())), rechts = Math.min(r + over, maxRechts());
+  return { l: (l + over - (rechts - r)) / b, r: rechts / b };
 }
 function plaatsGrepen() { const v = $('main').getBoundingClientRect(); $('.greep[data-kant=l]').style.left = v.left + 'px'; $('.greep[data-kant=r]').style.left = v.right + 'px'; }
 function zetZijde(kant, breed, ander) {
-  const b = innerWidth, max = b - Math.max(ander, 190) - Math.min(480, b * .4);
-  breed = Math.min(Math.max(190, breed), max, kant === 'r' ? maxRechts() : max);
-  // Is de video al zo hoog als hij kan, dan vangt de andere kant de ruimte op. Zo komt er nooit zwart naast.
-  const video = Math.min(b - breed - ander, (innerHeight - parseFloat(getComputedStyle(document.documentElement).fontSize) * 11) * 16 / 9);
-  const rest = b - breed - video;
-  zijden = kant === 'l' ? { l: breed / b, r: rest / b } : { l: rest / b, r: breed / b };
+  // De andere kant blijft precies staan: alleen de video wordt groter of kleiner. Kan die niet groter, dan stopt het slepen.
+  const b = innerWidth, min = Math.max(kant === 'l' ? minLinks() : minRechts(), b - ander - maxVideo()), max = Math.min(b - ander - minVideo(), kant === 'r' ? maxRechts() : b);
+  breed = Math.max(min, Math.min(breed, max));
+  const z = kant === 'l' ? { l: breed / b, r: ander / b } : { l: ander / b, r: breed / b };
+  if (groot()) grootZijden = z; else zijden = z;
   plaatsZijden();
 }
+function bewaarZijden() { if (groot()) bewaar.zet('zijden-groot', grootZijden); else bewaar.zet('zijden', zijden); }
 for (const g of document.querySelectorAll('.greep')) {
-  const kant = g.dataset.kant, maten = () => ({ l: $('#kast').offsetWidth, r: $('#zij').offsetWidth });
+  const kant = g.dataset.kant, maten = () => ({ l: $('main').getBoundingClientRect().left, r: $('#zij').offsetWidth });
   let begin = null;
   g.onpointerdown = e => { e.preventDefault(); g.setPointerCapture(e.pointerId); begin = { x: e.clientX, ...maten() }; document.body.classList.add('schuift'); };
   g.onpointermove = e => { if (begin) zetZijde(kant, begin[kant] + (kant === 'l' ? 1 : -1) * (e.clientX - begin.x), begin[kant === 'l' ? 'r' : 'l']); };
-  g.onlostpointercapture = () => { begin = null; document.body.classList.remove('schuift'); bewaar.zet('zijden', zijden); };
-  g.ondblclick = () => { zijden = null; bewaar.zet('zijden', null); plaatsZijden(); };
-  g.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault(); const m = maten(); zetZijde(kant, m[kant] + (kant === 'l' ? 1 : -1) * d * 20, m[kant === 'l' ? 'r' : 'l']); bewaar.zet('zijden', zijden); };
+  g.onlostpointercapture = () => { begin = null; document.body.classList.remove('schuift'); bewaarZijden(); };
+  g.ondblclick = () => { if (groot()) grootZijden = null; else zijden = null; bewaarZijden(); plaatsZijden(); };
+  g.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault(); const m = maten(); zetZijde(kant, m[kant] + (kant === 'l' ? 1 : -1) * d * 20, m[kant === 'l' ? 'r' : 'l']); bewaarZijden(); };
 }
 
 /* ---------- knoppen ---------- */
@@ -500,9 +506,9 @@ const adres = new URL('join.html', location.href); adres.search = TAAL === 'nl' 
 $('#qr').href = adres.href;
 if (window.qrcode) {
   const qr = qrcode(0, 'L'); qr.addData(adres.href); qr.make();
-  $('#qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  $('#qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 12, scalable: true });
 } else $('#qr').textContent = T('Phone page', 'Telefoonpagina');
-lijn = new Lijn(avond.kamer, avond.sleutel, { luisterNaar: 'vraag', opBericht: vanTelefoon, opStatus: ok => { $('#lijnstatus').textContent = ok ? '' : T('No connection, trying again…', 'Geen verbinding, opnieuw proberen…'); } });
+lijn = new Lijn(avond.kamer, avond.sleutel, { luisterNaar: 'vraag', opBericht: vanTelefoon, opStatus: ok => { $('#lijnstatus').textContent = ok ? '' : T('Reconnecting…', 'Verbinden…'); } });
 decor.voeg($('#tussen'), 'groot');
 kiesSkin(bewaar.lees('look', 'deck')); decor.loop();
 new ResizeObserver(() => { if (!stem.aan) stem.teken(); }).observe($('#stem'));

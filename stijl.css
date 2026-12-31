@@ -49,6 +49,7 @@ input { caret-color: #000; }
 .zoekbalk input { flex: 1; min-width: 0; }
 .zoekbalk .knop { flex: none; width: 2.5rem; padding: 0; font-size: 0; }
 .zoekbalk .knop::before { content: ''; display: inline-block; width: 1rem; height: 1rem; background: currentColor; -webkit-mask: var(--loep) center / contain no-repeat; mask: var(--loep) center / contain no-repeat; --loep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.5 10.5L15 15'/%3E%3C/svg%3E"); }
+#kiezer .wis { width: 2.2rem; background: #fff; border: 0; font: 400 1.5rem/1 Arial, sans-serif; } #kiezer .wis::before { content: none; } #kiezer .wis:hover { color: #0a5fb0; }
 input[type=search]::-webkit-search-cancel-button { display: none; }
 .teken { flex: none; display: inline-block; width: 1.1rem; height: 1.1rem; }
 .teken svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
@@ -80,6 +81,7 @@ input[type=search]::-webkit-search-cancel-button { display: none; }
 
 /* Het bedieningsscherm: links nummers, midden de video (altijd 16:9) met daaronder Auto-Tune en de stem, rechts de wachtrij. */
 .bediening { --onder: 11rem; --video: min(100vw - var(--zl) - var(--zr), (100vh - var(--onder)) * 16 / 9); --zl: 16rem; --zr: 15rem; position: relative; height: 100vh; display: grid; grid-template: 'kast main zij' calc(var(--video) * 9 / 16) 'kast balk zij' minmax(0, 1fr) / minmax(var(--zl), 1fr) var(--video) min(44vh, max(var(--zr), min((100vw - var(--video)) / 2, 100vw - var(--video) - var(--zl)))); overflow: hidden; }
+.versleept { --onder: 8rem; grid-template-columns: minmax(var(--zl), 1fr) var(--video) var(--zr); }
 #kast { grid-area: kast; } main { grid-area: main; } #zij { grid-area: zij; } #balk { grid-area: balk; }
 main { position: relative; min-width: 0; min-height: 0; background: #000; }
 #podium, #speler, #tussen { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -113,7 +115,7 @@ details > summary::-webkit-details-marker { display: none; }
 #kast #kiezer, #kast .zoekbalk { gap: 0; }
 #kast .zoekbalk { height: 2.9rem; border-bottom: 1px solid var(--lijn); }
 #kast .zoekbalk input { padding: 0 .8rem; border: 0; }
-#kast .zoekbalk .knop { width: 2.9rem; min-height: 0; }
+#kast .zoekbalk .knop { width: 2.9rem; min-height: 0; } #kast .zoekbalk .wis { width: 2.2rem; }
 #kast .terug { margin: 0 -.8rem; padding: .5rem .8rem; }
 #kast :focus-visible, #zij :focus-visible, #balk :focus-visible { outline: 2px solid var(--a); outline-offset: -2px; box-shadow: none; }
 
@@ -152,11 +154,15 @@ input[type=range]::-moz-range-thumb { width: .34rem; height: 1.4rem; border: 0; 
 #rij li:hover .klein, #rij li:focus-within .klein { display: grid; }
 #rij input { padding: .35rem .5rem; border-width: 1px; }
 @media (hover: none) { #rij .klein { display: grid; } }
-#gasten { flex: none; padding-bottom: .6rem; background: #fff; color: #000; text-align: center; border-top: 1px solid var(--lijn); }
-#qr { display: block; width: min(100%, 44vh); margin: 0 auto; line-height: 0; }
+/* zoals het menu van 2Advanced: grijs metaal, de code in een kader en daaronder een zwarte balk met vakjes */
+#gasten { container-type: inline-size; flex: none; padding: .55rem .4rem .4rem; background: linear-gradient(#fff, #fff) 0 .2rem / 100% 1px no-repeat, #8d8d8d; border-top: 1px solid var(--lijn); }
+#qr { display: block; width: min(100%, 44vh); margin: 0 auto; line-height: 0; background: #fff; border: 2px solid #000; outline: 1px solid #fff; }
 #qr svg { display: block; width: 100%; height: auto; }
-#gasten p { padding: 0 .6rem; line-height: 1.25; }
-#lijnstatus { color: #a00020; font-size: .85rem; }
+#scan { display: flex; width: min(100%, 44vh); height: 2.1em; margin: calc(.4rem + 1px) auto 0; background: #1b1b1b; color: #fff; border: 1px solid #fff; font: 400 min(5.6cqw, 1.9rem)/1 Michroma, Arial, sans-serif; white-space: nowrap; }
+#scan::before { content: ''; flex: none; width: 2.4em; border-right: 1px solid #fff; background: currentColor; -webkit-mask: var(--pijl) center / 1.4em no-repeat, linear-gradient(#000, #000) right / 1px 100% no-repeat; mask: var(--pijl) center / 1.4em no-repeat, linear-gradient(#000, #000) right / 1px 100% no-repeat; --pijl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 7'%3E%3Cpath d='M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM2 4h1v1H2zM1 5h1v1H1zM0 6h1v1H0zM5 0h1v1H5zM6 1h1v1H6zM7 2h1v1H7zM8 3h1v1H8zM7 4h1v1H7zM6 5h1v1H6zM5 6h1v1H5z'/%3E%3C/svg%3E"); }
+#scan p { flex: 1; align-self: center; text-align: center; text-transform: uppercase; letter-spacing: .06em; }
+#lijnstatus:empty, #scan:has(#lijnstatus:not(:empty)) p:first-child { display: none; }
+#lijnstatus { color: #ff9c8c; }
 
 /* onder de video: de toonsoort met alle twaalf mogelijkheden, en de stem */
 #balk { position: relative; display: grid; grid-template: 'toon midden' minmax(0, 1fr) / minmax(0, 1.2fr) minmax(0, 1fr); background: var(--paneel); border-top: 1px solid var(--lijn); min-width: 0; min-height: 0; }
@@ -165,7 +171,7 @@ input[type=range]::-moz-range-thumb { width: .34rem; height: 1.4rem; border: 0; 
 #toon-info > div { min-width: 0; }
 #toon-kop { font: 400 clamp(.78rem, 6.5cqh, 1.05rem)/1.3 Michroma, Arial, sans-serif; white-space: nowrap; }
 #toon-kop::before { width: .5rem; height: .5rem; margin-right: .4rem; }
-#toon-naam { display: block; font: 400 clamp(1.25rem, 15cqh, 2.9rem)/1.15 Michroma, Arial, sans-serif; color: var(--a); white-space: nowrap; }
+#toon-naam { display: block; font: 400 clamp(1.1rem, min(15cqh, 7cqw), 2.9rem)/1.15 Michroma, Arial, sans-serif; color: var(--a); white-space: nowrap; }
 #toon-regel { font-size: clamp(.8rem, 7cqh, 1.15rem); line-height: 1.25; color: var(--b); white-space: nowrap; }
 #toon-meet { flex: none; max-width: 62%; text-align: right; }
 #toon-tijd { font-size: clamp(.8rem, 7cqh, 1.15rem); font-weight: 700; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -236,30 +242,28 @@ canvas#stem { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sleept #hier { display: grid; }
 .elders #speler, .sleept #speler { pointer-events: none; }
 
-/* groot scherm voor het publiek: alles blijft in beeld en is van een afstand te lezen. De maten komen uit plaatsGroot. */
-.groot { grid-template: 'main zij' calc(var(--video) * 9 / 16) 'balk zij' minmax(0, 1fr) / minmax(0, 1fr) var(--zij); }
-.groot #kast, .groot #spelen, .groot #zij .schuif, .groot #rij .klein, .groot .greep, .groot #toonknoppen, .groot #micknop, .groot:not(.mic) #midden { display: none !important; }
-.groot #balk { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
-.groot:not(.mic) #balk { grid-template: 'toon' minmax(0, 1fr) / minmax(0, 1fr); }
-.groot.breed { grid-template: 'balk main zij' minmax(0, 1fr) / minmax(0, 1fr) var(--video) var(--zij); }
-.groot.breed #balk { grid-template: 'toon' minmax(0, 1fr) 'midden' minmax(0, 1.2fr) / minmax(0, 1fr); border-top: 0; border-right: 1px solid var(--lijn); }
-.groot.breed:not(.mic) #balk { grid-template: 'toon' minmax(0, 1fr) / minmax(0, 1fr); }
-.groot.breed #midden { border-left: 0 !important; border-top: 1px solid var(--lijn); }
-.groot.breed #zij { border-left-width: 0; box-shadow: -1px 0 var(--lijn); }
-.groot.breed #toon-info { flex-direction: column; gap: 1cqw; } .groot.breed #toon-meet { max-width: none; text-align: left; }
-.groot.breed :is(#toon-kop, #toon-regel, #toon-tijd, #toon-gok) { font-size: 4.8cqw; }
-.groot.breed #toon-naam { font-size: 9.5cqw; }
-.groot.breed #toon-balk { height: 4cqw; margin: 2cqw 0; }
-.groot.breed #ladder button { font-size: 3.9cqw; }
-/* onder de video is het laag: dan alleen de toonsoort, groot */
-@container (max-height: 8rem) { .groot:not(.breed) :is(#ladder, #toon-regel) { display: none; } .groot:not(.breed) #toon-naam { font-size: min(27cqh, 9.5cqw); } .groot:not(.breed) :is(#toon-kop, #toon-tijd, #toon-gok) { font-size: min(15cqh, 4.6cqw); } .groot:not(.breed) #toon-balk { height: 12cqh; margin: auto 0 4cqh; } }
-.groot #zij h2 { height: auto; padding-block: .5em; font-size: clamp(1.1rem, calc(var(--zij) * .055), 2.4rem); }
-.groot #qr { width: min(100%, 50vh); }
-.groot #gasten p, .groot #rij .leeg { font-size: clamp(1rem, calc(var(--zij) * .048), 2rem); }
+/* groot scherm voor het publiek: links de toonsoort met alle noten, onder de video de stem, rechts de rij en de QR-code. De maten komen uit plaatsZijden. */
+.groot { grid-template-areas: 'toon main zij' 'toon midden zij'; }
+.groot :is(#kast, #spelen, #toonknoppen), .groot #zij .schuif, .groot #rij .klein { display: none !important; }
+.groot #balk { display: contents; }
+.groot #toon { padding: 1.1rem .8rem .8rem; background: #000; border-right: 1px solid var(--lijn) !important; }
+.groot #midden { background: #000; border-left: 0 !important; border-top: 1px solid var(--lijn); }
+.groot #toon-info { flex-direction: column; gap: .5rem; } .groot #toon-meet { max-width: none; text-align: left; }
+.groot :is(#toon-kop, #toon-regel, #toon-tijd, #toon-gok) { font-size: clamp(.8rem, min(6.6cqw, 3cqh), 2rem); white-space: normal; }
+.groot #toon-naam { font-size: clamp(1.1rem, min(13cqw, 6cqh), 4.5rem); white-space: normal; }
+.groot #toon-balk { height: 1.6cqh; min-height: .5rem; margin: .5rem 0; }
+/* de twaalf noten als liggende balken, dan is er ruimte voor grote letters */
+.groot #ladder { grid-template: repeat(12, minmax(0, 1fr)) / minmax(0, 1fr); }
+.groot #ladder button { flex-direction: row-reverse; align-items: stretch; font-size: min(3.4cqh, 9cqw); }
+.groot #ladder em { flex: none; display: grid; place-items: center; width: 2.3em; padding: 0; }
+.groot #ladder span { display: block; width: auto; height: auto; background: repeating-linear-gradient(90deg, #000 0 2px, #191c1f 2px 6px); }
+.groot #ladder span::before { display: block; width: var(--kans, 0%); height: 100%; background: repeating-linear-gradient(90deg, #000 0 2px, var(--a) 2px 6px); transition: width .25s linear; }
+.groot #zij h2 { height: auto; padding-block: .5em; font-size: clamp(1.1rem, calc(var(--zr) * .055), 2.4rem); }
+.groot #rij .leeg { font-size: clamp(1rem, calc(var(--zr) * .048), 2rem); }
 .groot #rij { overflow: hidden; }
-.groot #rij b { font-size: clamp(1.2rem, calc(var(--zij) * .068), 2.8rem); }
-.groot #rij .wie span { font-size: clamp(1rem, calc(var(--zij) * .05), 2rem); }
-.groot #rij li > i { width: 2.4em; font-size: clamp(1rem, calc(var(--zij) * .05), 2rem); }
+.groot #rij b { font-size: clamp(1.2rem, calc(var(--zr) * .068), 2.8rem); }
+.groot #rij .wie span { font-size: clamp(1rem, calc(var(--zr) * .05), 2rem); }
+.groot #rij li > i { width: 2.4em; font-size: clamp(1rem, calc(var(--zr) * .05), 2rem); }
 
 @media (max-width: 760px) {
   .bediening { --video: 100vw; display: flex; flex-direction: column; height: auto; overflow: visible; }

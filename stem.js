@@ -53,9 +53,9 @@ class Stem {
     // Een microfoon zit vaak op maar één van de twee ingangen: neem de hardste.
     this.an = [0, 1].map(k => { const a = this.ctx.createAnalyser(); a.fftSize = 2048; splits.connect(a, k); return a; });
     this.buf = [new Float32Array(2048), new Float32Array(2048)];
-    // 30 keer per seconde is genoeg voor het oog en scheelt werk naast Ableton.
+    // Meten kan 30 keer per seconde, dat scheelt werk naast Ableton. Het beeld schuift wel elk frame mee.
     let vorig = 0;
-    const lus = nu => { this.lusId = requestAnimationFrame(lus); if (nu - vorig < 30) return; vorig = nu; this.meet(); this.teken(); };
+    const lus = nu => { this.lusId = requestAnimationFrame(lus); if (nu - vorig > 30) { vorig = nu; this.meet(); } this.teken(); };
     this.lusId = requestAnimationFrame(lus);
   }
   stop() {
@@ -81,32 +81,64 @@ class Stem {
     if (el.width !== Math.round(b * d) || el.height !== Math.round(h * d)) { el.width = Math.round(b * d); el.height = Math.round(h * d); }
     const c = el.getContext('2d'), nu = performance.now(), toon = this.toonNu();
     c.setTransform(d, 0, 0, d, 0, 0);
-    const S = { ...SKINS[decor.skin], ...SKINS[decor.skin].mic, vlak: ['#000', '#000'] };
-    c.fillStyle = verloop(c, 0, 0, 0, h, ...S.vlak); c.fillRect(0, 0, b, h);
-    c.fillStyle = S.raster; const vak = Math.max(12, h / 7);
-    for (let x = 0; x < b; x += vak) c.fillRect(x, 0, 1, h);
-    if (!this.aan) { for (let y = vak / 2; y < h; y += vak) c.fillRect(0, y, b, 1); return; }
+    const S = { ...SKINS[decor.skin], ...SKINS[decor.skin].mic };
+    const klem = (x, a, z) => Math.max(a, Math.min(z, x)), mod = m => ((m % 12) + 12) % 12, naam = m => NOTEN[mod(m)].split('/')[0];
+    const inLadder = m => toon == null || TOON_LADDER.includes(mod(m - toon));
+    const rijen = h < 130 ? 9 : 13, rij = h / rijen, y = m => h / 2 - (m - this.midden) * rij;
+    // Van links naar rechts: het niveau, een toetsenbord, wat er net gezongen is, en de noot van nu.
+    const lm = klem(h * .06, 8, 16), xt = lm + 3, bt = klem(h * .24, 30, 64), x0 = xt + bt, xn = b - klem(h * .55, 62, 150), L = this.laatste;
+    const vers = this.aan && L && nu - L.t < 350, x = t => xn - (nu - t) / 7000 * (xn - x0);
+    c.fillStyle = '#000'; c.fillRect(0, 0, b, h);
 
-    // De dunne lijn is wat er gezongen wordt, het dikke blok is de noot waar Auto-Tune op uitkomt.
-    const x0 = Math.min(90, h * 1.15), rij = h / 13, y = m => h / 2 - (m - this.midden) * rij, x = t => b - (nu - t) / 7000 * (b - x0);
-    c.save(); c.beginPath(); c.rect(x0, 0, b - x0, h); c.clip();
-    c.fillStyle = S.raster;
-    for (let m = Math.floor(this.midden - 7); m <= this.midden + 7; m++)
-      if (toon == null || TOON_LADDER.includes((((m - toon) % 12) + 12) % 12)) c.fillRect(x0, y(m) - rij / 2 + .5, b - x0, rij - 1);
-    const balkje = (k, q) => { c.fillStyle = k; for (let i = 1; i < this.spoor.length; i++) { const p = this.spoor[i], v = this.spoor[i - 1]; if (p.doel != null) c.fillRect(x(v.t), y(p.doel) - Math.max(2, rij * .3) - q, x(p.t) - x(v.t) + 1, Math.max(4, rij * .6) + 2 * q); } };
-    if (S.gloed) { c.globalAlpha = .3; balkje(S.gloed, 3); c.globalAlpha = 1; }
-    balkje(S.noot, 0);
-    c.strokeStyle = S.stem; c.lineWidth = 2; c.lineJoin = 'round'; c.beginPath();
-    let pen = false;
-    for (const p of this.spoor) { if (p.m == null) { pen = false; continue; } pen ? c.lineTo(x(p.t), y(p.m)) : c.moveTo(x(p.t), y(p.m)); pen = true; }
-    c.stroke(); c.restore();
+    for (let m = Math.floor(this.midden - rijen / 2 - 1); m <= this.midden + rijen / 2 + 1; m++) {
+      const top = y(m) - rij / 2, zwart = [1, 3, 6, 8, 10].includes(mod(m)), raak = vers && L.doel === m;
+      if (inLadder(m)) { c.fillStyle = S.raster; c.fillRect(x0, top, xn - x0, rij - 1); }
+      c.fillStyle = raak ? S.noot : zwart ? '#1c1f22' : inLadder(m) ? '#d6d6d6' : '#85898d'; c.fillRect(xt, top, bt - 1, rij - 1);
+      if (rij > 9 && (raak || mod(m) === 0)) { c.fillStyle = '#000'; c.font = `700 ${Math.round(klem(rij * .72, 8, 15))}px Arial`; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillText(naam(m), x0 - 5, y(m)); }
+    }
+    c.save(); c.beginPath(); c.rect(x0, 0, xn - x0, h); c.clip();
+    c.fillStyle = 'rgba(255,255,255,.1)';
+    for (let t = this.aan ? Math.floor(nu / 1000) * 1000 : nu; t > nu - 7000; t -= 1000) c.fillRect(Math.round(x(t)), 0, 1, h);
 
-    // Links het binnenkomende signaal als lampjes, met de noot ernaast.
-    const n = Math.max(8, Math.min(16, Math.floor(h / 7))), hoog = (h - 12) / n, L = this.laatste, vers = L && nu - L.t < 350;
-    for (let i = 0; i < n; i++) { const f = i / n, aan = f < this.niveau; c.fillStyle = aan ? f > .9 ? '#ff3b30' : f > .75 ? '#ffc21f' : '#2fd66b' : S.raster; c.fillRect(8, h - 6 - (i + 1) * hoog + 1, 12, hoog - 2); }
-    c.fillStyle = S.stem; c.globalAlpha = vers ? 1 : .45; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${Math.round(Math.min(26, h * .36))}px Michroma, Arial`;
-    c.fillText(L ? ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][((L.doel % 12) + 12) % 12] : '–', (x0 + 20) / 2, h / 2);
-    c.globalAlpha = 1;
+    // Een blok is een noot waar Auto-Tune op uitkomt, de lijn is wat er echt gezongen wordt.
+    const blokken = [];
+    for (const p of this.spoor) {
+      if (p.doel == null) continue;
+      const v = blokken[blokken.length - 1];
+      if (v && v.doel === p.doel && p.t - v.tot < 120) v.tot = p.t; else blokken.push({ doel: p.doel, van: p.t, tot: p.t });
+    }
+    const dik = rij * .84;
+    for (const k of blokken) {
+      const l = x(k.van - 17), w = Math.max(3, x(nu - k.tot < 80 ? nu : k.tot + 17) - l), top = y(k.doel) - dik / 2 - .5;
+      if (S.gloed) { c.globalAlpha = .25; c.fillStyle = S.gloed; c.fillRect(l - 3, top - 3, w + 6, dik + 6); c.globalAlpha = 1; }
+      c.fillStyle = S.noot; c.fillRect(l, top, w, dik);
+      c.fillStyle = 'rgba(255,255,255,.45)'; c.fillRect(l, top, w, 1);
+      c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(l, top + dik - 2, w, 2);
+      if (w > dik * 2.2 && dik > 9) { c.fillStyle = '#000'; c.font = `700 ${Math.round(klem(dik * .8, 8, 20))}px Arial`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(naam(k.doel), Math.max(l, x0) + 4, y(k.doel)); }
+    }
+    c.lineJoin = c.lineCap = 'round'; c.beginPath();
+    let vorige = null;
+    for (const p of this.spoor) {
+      if (p.m == null) { vorige = null; continue; }
+      vorige != null && Math.abs(p.m - vorige) < 7 ? c.lineTo(x(p.t), y(p.m)) : c.moveTo(x(p.t), y(p.m));
+      vorige = p.m;
+    }
+    if (vers && vorige != null) c.lineTo(xn, y(L.m));
+    c.strokeStyle = 'rgba(0,0,0,.7)'; c.lineWidth = 5; c.stroke(); c.strokeStyle = S.stem === S.noot ? '#fff' : S.stem; c.lineWidth = 2; c.stroke();
+    c.fillStyle = verloop(c, x0, 0, x0 + 50, 0, 'rgba(0,0,0,.85)', 'rgba(0,0,0,0)'); c.fillRect(x0, 0, 50, h);
+    c.restore();
+
+    // Het niveau van de microfoon.
+    const n = Math.max(10, Math.floor(h / 7)), hoog = h / n;
+    for (let i = 0; i < n; i++) { const f = i / n; c.fillStyle = this.aan && f < this.niveau ? f > .9 ? '#ff3b30' : f > .75 ? '#ffc21f' : '#22d12f' : '#191c1f'; c.fillRect(0, h - (i + 1) * hoog + 1, lm, hoog - 2); }
+
+    // Rechts de noot van nu, met daaronder hoeveel Auto-Tune bijstuurt (100 is een halve toon).
+    c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(xn, 0, 1, h);
+    if (!this.aan) return;
+    if (vers) { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(xn + 1, y(L.m)); c.lineTo(xn + 9, y(L.m) - 5); c.lineTo(xn + 9, y(L.m) + 5); c.fill(); }
+    const xm = (xn + 9 + b) / 2, groot = Math.min(klem(h * .24, 18, 60), (b - xn - 14) / 2.1);
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = vers ? S.noot : '#8a8a8a'; c.font = `${Math.round(groot)}px Michroma, Arial`; c.fillText(vers ? naam(L.doel) : '–', xm, h * .44);
+    if (vers) { const s = Math.round((L.doel - L.m) * 100); c.fillStyle = '#fff'; c.font = `${Math.round(klem(h * .09, 10, 24))}px Silkscreen, monospace`; c.fillText((s > 0 ? '+' : '') + s, xm, h * .44 + groot * 1.05); }
   }
 }
 if (typeof module !== 'undefined') module.exports = { vindToon, naarMidi, dichtstbij };

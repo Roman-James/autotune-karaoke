@@ -55,7 +55,7 @@ window.onYouTubeIframeAPIReady = () => {
     width: '100%', height: '100%',
     playerVars: { rel: 0, playsinline: 1, iv_load_policy: 3, origin: location.origin },
     events: {
-      onReady: () => { spelerKlaar = true; zetVolume(); teken(); },
+      onReady: () => { spelerKlaar = true; volumeHerstel(); teken(); },
       onStateChange: e => {
         if (e.data === YT.PlayerState.ENDED) check ? checkVolgende() : klaar();
         $('#pauze').textContent = !bezig ? 'Start' : e.data === YT.PlayerState.PAUSED ? T('Resume', 'Verder') : T('Pause', 'Pauze');
@@ -66,6 +66,8 @@ window.onYouTubeIframeAPIReady = () => {
         const n = avond.nu;
         if (!n) return;
         los = n.vid; bezig = false; verwerk();
+        // Reageert er niemand, dan gaat de rest van de rij gewoon door.
+        if (avond.rij.length) telAf(20, () => { toost(T(`Skipped ${n.titel}, it can't play here.`, `${n.titel} overgeslagen, die mag hier niet spelen.`)); bezig = false; klaar(); if (avond.nu && !avond.nu.apart) telAf(8, start); });
       }
     }
   });
@@ -76,7 +78,23 @@ function pakVolgende() {
   if (!avond.nu && avond.rij.length) avond.nu = avond.rij.shift();
   if (avond.nu?.apart) los = avond.nu.vid;   // deze mag hier niet spelen en krijgt een eigen venster
 }
+// Tussen twee nummers telt hij kort af, zodat de microfoon door kan. Wacht even zet het aftellen stil.
+let aftel = null;
+function telAf(over, doe) {
+  stopAftel();
+  const id = avond.nu.id;
+  aftel = { over, doe };
+  aftel.klok = setInterval(() => {
+    if (bezig || check || avond.nu?.id !== id) { stopAftel(); return teken(); }
+    if (--aftel.over > 0) return teken();
+    stopAftel(); doe();
+  }, 1000);
+  teken();
+}
+function stopAftel() { clearInterval(aftel?.klok); aftel = null; }
+$('#t-wacht').onclick = () => { stopAftel(); teken(); };
 function start() {
+  stopAftel();
   pakVolgende();
   const n = avond.nu;
   if (!n) return;
@@ -88,18 +106,21 @@ function start() {
   meter.reset();
   // Bij elke start opnieuw sturen: is Ableton later opgestart of omgeleid, dan klopt het weer.
   { const k = toonVan(n); autotune.zet(k ? k.t : null, true); }
-  zetVolume();
   speler.loadVideoById(n.vid);
   bezig = true;
   verwerk();
 }
 function klaar() {
+  const door = bezig || !!aftel;
+  stopAftel();
   if (avond.nu && bezig) { const w = avond.nu.naam.toLowerCase(); if (w) avond.beurten[w] = (avond.beurten[w] || 0) + 1; }
   if (spelerKlaar) speler.stopVideo();
   avond.nu = null; bezig = false; los = null;
   pakVolgende();
   meter.reset();
   verwerk();
+  // Een video in een eigen venster mag de browser alleen na een klik openen, dus die wacht op jou.
+  if (door && avond.nu && !avond.nu.apart) telAf(8, start);
 }
 function pauze() {
   if (!bezig || !spelerKlaar || los) return;
@@ -149,6 +170,7 @@ async function soundcheck() {
   const lijst = [...uniek.values()].filter(n => !tonen[n.vid]);
   if (!lijst.length) return toost(T('These songs are already measured.', 'Deze nummers zijn al gemeten.'));
   if (!await meterAan()) return;
+  stopAftel();
   check = { lijst, totaal: lijst.length, nu: null };
   checkVolgende();
 }
@@ -169,14 +191,14 @@ function tekenToon() {
   const k = toonVan(n), s = meter.stand;
   const meet = meter.aan && (bezig || check) && !meter.vast && k?.bron !== 'zelf' && k?.bron !== 'gemeten';
   const doof = meet && meter.stil > 12, sec = Math.floor(s?.seconden || 0), gok = meet && sec > 5 ? s : null;
-  $('#toon-kop').textContent = autotune.uit ? !n ? T('Auto-Tune connected', 'Auto-Tune gekoppeld') : k ? T('Auto-Tune is set to', 'Auto-Tune staat op') : T('Auto-Tune is on all notes', 'Auto-Tune staat op alle noten') : T('Set Auto-Tune to', 'Zet Auto-Tune op');
+  $('#toon-kop').textContent = !n ? autotune.uit ? T('Connected', 'Gekoppeld') : T('Not connected', 'Niet gekoppeld') : autotune.uit ? k ? T('Auto-Tune is set to', 'Auto-Tune staat op') : T('Auto-Tune is on all notes', 'Auto-Tune staat op alle noten') : T('Set Auto-Tune to', 'Zet Auto-Tune op');
   $('#toon-kop').classList.toggle('aan', !!autotune.uit);
-  $('#toon-naam').textContent = k ? majeur(k.t) : gok ? majeur(gok.toon) + '?' : n ? T('Unknown', 'Onbekend') : '–';
+  $('#toon-naam').textContent = k ? majeur(k.t) : gok ? majeur(gok.toon) + '?' : n ? T('Unknown', 'Onbekend') : 'Auto-Tune';
   $('#toon-regel').textContent = k ? '= ' + mineur(k.t) : gok ? '= ' + mineur(gok.toon) + '?' : '';
   // Rechts hoe het meten gaat: hoe lang hij al luistert en waar hij aan denkt.
   $('#toon-tijd').textContent = !n ? '' : doof ? T('No sound', 'Geen geluid') : meet && s ? T(`Listened ${sec} s`, `${sec} s geluisterd`) : meet ? T('Listening', 'Luistert') : k?.bron === 'gemeten' ? T('Measured', 'Gemeten') : k?.bron === 'zelf' ? T('Set by you', 'Zelf gekozen') : k ? T('Estimate', 'Schatting') : T('Not measured', 'Niet gemeten');
   $('#toon-gok').textContent = !n ? '' : doof ? T('Turn the music up', 'Zet de muziek harder') : meet ? !gok ? T('Needs about 20 s', 'Heeft zo\'n 20 s nodig') : s.zeker < .05 ? T(`${NOTEN[s.toon]} or ${NOTEN[s.tweede]}?`, `${NOTEN[s.toon]} of ${NOTEN[s.tweede]}?`) : sec < 20 ? T(`Thinks ${NOTEN[s.toon]}, ${20 - sec} s to go`, `Denkt ${NOTEN[s.toon]}, nog ${20 - sec} s`) : T(`Thinks ${NOTEN[s.toon]}, making sure`, `Denkt ${NOTEN[s.toon]}, checkt nog`) :
-    k?.bron === 'gemeten' || k?.bron === 'zelf' ? '' : meter.aan ? T('Measures during the song', 'Meet tijdens het nummer') : T('Click Detect keys', 'Klik op Herken toonsoort');
+    k?.bron === 'gemeten' || k?.bron === 'zelf' ? '' : meter.aan ? T('Measures during the song', 'Meet tijdens het nummer') : '';
   const klaar = k?.bron === 'gemeten' || k?.bron === 'zelf', vol = klaar ? 20 : meet ? Math.min(20, sec) : 0;
   $('#toon-balk').className = klaar ? 'klaar' : 'zoekt';
   [...$('#toon-balk').children].forEach((i, p) => i.classList.toggle('vol', p < vol));
@@ -187,7 +209,9 @@ function tekenToon() {
     b.setAttribute('aria-pressed', String(k?.t === t)); b.disabled = !n || !!check;
   });
   $('#meter').textContent = !meter.aan ? T('Detect keys', 'Herken toonsoort') : k && bezig ? T('Measure again', 'Meet opnieuw') : T('Detecting is on', 'Herkennen staat aan');
-  $('#meter').classList.toggle('aan', meter.aan);
+  // Loopt het meten, dan is het alleen nog een klein icoon. Moet je er nog iets mee, dan staat het erbij.
+  $('#meter').classList.toggle('icoon', meter.aan);
+  $('#meter').title = !meter.aan ? T('Listen along to find the key of every song', 'Luistert mee om van elk nummer de toonsoort te vinden') : k && bezig ? T('Measure the key of this song again', 'Meet de toonsoort van dit nummer opnieuw') : T('Detecting is on', 'Herkennen staat aan');
   // Auto-Tune volgt het nummer dat klaarstaat of speelt.
   if (!check) autotune.zet(k ? k.t : null);
   $('#koppel').hidden = !!autotune.uit;
@@ -195,16 +219,18 @@ function tekenToon() {
   tekenStem();
 }
 
+const gezienInRij = new Set(avond.rij.map(i => i.id));
 function teken() {
   const n = avond.nu || avond.rij[0], speelt = (bezig && !los) || !!check;
   document.body.classList.toggle('speelt', speelt);
   $('#tussen').hidden = speelt;
-  $('#t-boven').textContent = !n ? '' : bezig ? T('Playing in the other window', 'Speelt in het andere venster') : T('Up now', 'Nu aan de beurt');
+  $('#t-boven').textContent = !n ? '' : bezig ? T('Playing in the other window', 'Speelt in het andere venster') : aftel ? los === n.vid ? T(`Skipping in ${aftel.over}`, `Slaat over in ${aftel.over}`) : T(`Up next, starts in ${aftel.over}`, `Zo aan de beurt, start in ${aftel.over}`) : T('Up now', 'Nu aan de beurt');
+  $('#t-wacht').hidden = !aftel;
   $('#t-naam').textContent = !n ? T('Pick a song', 'Kies een nummer') : n.naam || n.titel;
   $('#t-nummer').textContent = !n ? T('Search on the left, or let someone scan the QR code.', 'Zoek links of laat iemand de QR-code scannen.') : n.naam ? [n.titel, n.artiest].filter(Boolean).join(T(' by ', ' van ')) : n.artiest;
   $('#t-let').textContent = n && los === n.vid && !bezig ? T('This video can\'t play here. It opens in its own window.', 'Deze video mag hier niet spelen. Hij opent in een eigen venster.') : '';
   $('#t-start').hidden = !n;
-  $('#t-start').textContent = bezig ? T('Done, next', 'Klaar, volgende') : T('Start the song', 'Start het nummer');
+  $('#t-start').textContent = bezig ? T('Done, next', 'Klaar, volgende') : aftel && los !== n.vid ? T('Start now', 'Start nu') : T('Start the song', 'Start het nummer');
   if (!bezig) $('#pauze').textContent = 'Start';
   else if (spelerKlaar && speler.getPlayerState() !== 2) $('#pauze').textContent = T('Pause', 'Pauze');
   $('#pauze').disabled = !!check || !!los || !n;
@@ -215,7 +241,7 @@ function teken() {
 
   document.body.classList.toggle('leegpodium', !n);
   const wacht = avond.nu ? avond.rij : avond.rij.slice(1);
-  if ($('#rij input') !== document.activeElement || !$('#rij input')) $('#rij').replaceChildren(...wacht.map((i, p) => maak('li', {},
+  if ($('#rij input') !== document.activeElement || !$('#rij input')) $('#rij').replaceChildren(...wacht.map((i, p) => maak('li', gezienInRij.has(i.id) ? {} : (gezienInRij.add(i.id), { class: 'nieuw' }),
     maak('i', {}, String(p + 1).padStart(2, '0') + '.'),
     i.id === naamVoor ? naamVeld(i) : maak('button', { class: 'wie', title: T('Change name', 'Naam aanpassen'), onclick: () => { naamVoor = i.id; teken(); $('#rij input')?.focus(); } }, maak('b', {}, i.naam || i.titel), maak('span', {}, i.naam ? i.titel : i.artiest || T('Who\'s singing?', 'Wie zingt dit?'))),
     maak('button', { class: 'klein', title: T('Move up', 'Omhoog'), 'aria-label': T(`Move ${i.titel} up`, `Zet ${i.titel} hoger`), onclick: () => schuif(i) }, '↑'),
@@ -245,19 +271,12 @@ function schuif(i) {
 }
 
 /* ---------- geluid ---------- */
-const geluid = bewaar.lees('geluid', { v: 100, demp: false });
-function zetVolume() {
-  bewaar.zet('geluid', geluid);
-  $('#volume').value = geluid.v;
-  $('#volume').style.setProperty('--vol', (geluid.demp ? 0 : geluid.v) + '%');
-  $('#demp').textContent = geluid.demp ? T('Muted', 'Gedempt') : T('Music', 'Muziek');
-  $('#demp').setAttribute('aria-pressed', String(geluid.demp));
-  if (spelerKlaar) { speler.setVolume(geluid.v); geluid.demp ? speler.mute() : speler.unMute(); }
+// Het volume regel je in de videospeler zelf. Wie nog een stand van de oude schuif had, begint één keer weer op vol.
+function volumeHerstel() {
+  if (localStorage.getItem('ak-geluid') == null) return;
+  speler.setVolume(100); speler.unMute(); localStorage.removeItem('ak-geluid');
 }
-$('#volume').oninput = e => { geluid.v = +e.target.value; geluid.demp = false; zetVolume(); };
 if (TAAL === 'nl') { $('#taal').href = '?language=en'; $('#uitleglink').href = 'uitleg.html'; }
-$('#demp').onclick = () => { geluid.demp = !geluid.demp; zetVolume(); };
-zetVolume();
 
 // Stemvolume: stuurt midi-cc 20 op kanaal 16, dat je in Ableton aan de volumeschuif koppelt.
 const stemregel = aan => { $('#stemregel').hidden = !aan; bewaar.zet('stemregel', aan); $('#stemkoppel').textContent = aan ? T('Hide voice volume', 'Stemvolume verbergen') : T('Show Ableton voice volume', 'Stemvolume uit Ableton tonen'); };
@@ -445,7 +464,7 @@ document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, select, dialog')) { if (e.key === 'Escape') e.target.blur(); return; }
   if (e.key === '/') { e.preventDefault(); if (document.body.classList.contains('groot')) grootScherm(); kiezer.veld.focus(); }
   if (e.key === 'f') grootScherm();
-  if (e.key === 'm') $('#demp').click();
+  if (e.key === 'm' && spelerKlaar) speler.isMuted() ? speler.unMute() : speler.mute();
   if (e.key === 'n' && !$('#volgende').disabled) $('#volgende').click();
   if (e.key === ' ' && !e.target.closest('button, a, summary')) { e.preventDefault(); if (check) return; bezig ? (los ? klaar() : pauze()) : begin(); }
 });
@@ -458,10 +477,10 @@ document.addEventListener('click', e => {
 /* ---------- start ---------- */
 bezig = false;
 bewaar.zet('avond', avond);
-const adres = new URL('join.html', location.href); adres.search = TAAL === 'nl' ? '?language=nl' : '?language=en'; adres.hash = avond.kamer + '.' + avond.sleutel;
+const adres = new URL('join.html', location.href); adres.search = TAAL === 'nl' ? '?language=nl' : ''; adres.hash = avond.kamer + '.' + avond.sleutel;
 $('#qr').href = adres.href;
 if (window.qrcode) {
-  const qr = qrcode(0, 'M'); qr.addData(adres.href); qr.make();
+  const qr = qrcode(0, 'L'); qr.addData(adres.href); qr.make();
   $('#qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
   $('#t-qr').append($('#qr svg').cloneNode(true), maak('b', {}, T('Scan to sing', 'Scan en zing mee')));
 } else $('#qr').textContent = T('Phone page', 'Telefoonpagina');

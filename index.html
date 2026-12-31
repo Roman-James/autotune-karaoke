@@ -41,7 +41,7 @@
         <h2 id="t-naam"></h2>
         <p id="t-nummer"></p>
         <p id="t-let"></p>
-        <button id="t-start" class="knop"></button>
+        <button id="t-start" class="knop"></button> <button id="t-wacht" class="knop" hidden data-nl="Wacht even">Wait</button>
       </div>
       <div id="t-qr"></div>
     </section>
@@ -55,11 +55,11 @@
     <button id="pauze" class="knop"></button>
     <button id="volgende" class="knop"></button>
   </div>
-  <div class="schuif"><button id="demp" title="Mute the music" data-nl-tip="Muziek dempen" aria-pressed="false"></button><input id="volume" type="range" min="0" max="100" aria-label="Music volume" data-nl-tip="Muziekvolume"></div>
   <div class="schuif" id="stemregel" hidden><span data-nl="Stem">Voice</span><input id="stemvolume" type="range" min="0" max="127" aria-label="Voice volume in Ableton" data-nl-tip="Stemvolume in Ableton"></div>
   <section id="gasten">
     <a id="qr" target="_blank"></a>
-    <p><b data-nl="Scan en vraag een nummer aan">Scan to request a song</b><span id="lijnstatus"></span></p>
+    <p data-nl="Scan en vraag een nummer aan">Scan to request a song</p>
+    <p id="lijnstatus"></p>
   </section>
 </aside>
 
@@ -67,7 +67,13 @@
   <div id="toon" class="scherm">
     <div id="toon-info">
       <div><p id="toon-kop" class="lamp"></p><strong id="toon-naam">–</strong><p id="toon-regel"></p></div>
-      <div id="toon-meet"><p id="toon-tijd"></p><p id="toon-gok"></p></div>
+      <div id="toon-meet">
+        <div id="toonknoppen">
+          <button id="meter" class="knop klein-knop"></button>
+          <button id="koppel" class="knop klein-knop" data-nl="Koppel Auto-Tune">Connect Auto-Tune</button>
+          <button id="opnieuw-sturen" class="knop klein-knop icoon" hidden data-nl="Stuur opnieuw" title="Send the key to Auto-Tune again" data-nl-tip="Toonsoort nog een keer naar Auto-Tune sturen">Resend key</button>
+        </div>
+        <p id="toon-tijd"></p><p id="toon-gok"></p></div>
     </div>
     <div id="toon-balk" aria-hidden="true"></div>
     <div id="ladder" role="group" aria-label="Choose the key yourself" data-nl-tip="Zelf een toonsoort kiezen"></div>
@@ -75,11 +81,6 @@
   <div id="midden" class="scherm">
     <canvas id="stem" role="img" aria-label="Live microphone: signal and note" data-nl-tip="Live microfoon: signaal en noot"></canvas>
     <button id="micknop" class="knop lamp" data-nl="Toon microfoon">Show microphone</button>
-  </div>
-  <div id="toonknoppen">
-    <button id="meter" class="knop lamp"></button>
-    <button id="koppel" class="knop lamp" data-nl="Koppel Auto-Tune">Connect Auto-Tune</button>
-    <button id="opnieuw-sturen" class="knop" hidden data-nl="Stuur opnieuw" title="Send the key to Auto-Tune again" data-nl-tip="Toonsoort nog een keer naar Auto-Tune sturen">Resend key</button>
   </div>
 </section>
 

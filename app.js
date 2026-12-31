@@ -227,6 +227,7 @@ function teken() {
   $('#t-boven').textContent = !n ? '' : bezig ? T('Playing in the other window', 'Speelt in het andere venster') : aftel ? los === n.vid ? T(`Skipping in ${aftel.over}`, `Slaat over in ${aftel.over}`) : T(`Up next, starts in ${aftel.over}`, `Zo aan de beurt, start in ${aftel.over}`) : T('Up now', 'Nu aan de beurt');
   $('#t-wacht').hidden = !aftel;
   $('#t-naam').textContent = !n ? T('Pick a song', 'Kies een nummer') : n.naam || n.titel;
+  $('#t-naam').classList.toggle('lang', $('#t-naam').textContent.length > 26);
   $('#t-nummer').textContent = !n ? T('Search on the left, or let someone scan the QR code.', 'Zoek links of laat iemand de QR-code scannen.') : n.naam ? [n.titel, n.artiest].filter(Boolean).join(T(' by ', ' van ')) : n.artiest;
   $('#t-let').textContent = n && los === n.vid && !bezig ? T('This video can\'t play here. It opens in its own window.', 'Deze video mag hier niet spelen. Hij opent in een eigen venster.') : '';
   $('#t-start').hidden = !n;
@@ -244,9 +245,9 @@ function teken() {
   if ($('#rij input') !== document.activeElement || !$('#rij input')) $('#rij').replaceChildren(...wacht.map((i, p) => maak('li', gezienInRij.has(i.id) ? {} : (gezienInRij.add(i.id), { class: 'nieuw' }),
     maak('i', {}, String(p + 1).padStart(2, '0') + '.'),
     i.id === naamVoor ? naamVeld(i) : maak('button', { class: 'wie', title: T('Change name', 'Naam aanpassen'), onclick: () => { naamVoor = i.id; teken(); $('#rij input')?.focus(); } }, maak('b', {}, i.naam || i.titel), maak('span', {}, i.naam ? i.titel : i.artiest || T('Who\'s singing?', 'Wie zingt dit?'))),
-    maak('button', { class: 'klein', title: T('Move up', 'Omhoog'), 'aria-label': T(`Move ${i.titel} up`, `Zet ${i.titel} hoger`), onclick: () => schuif(i) }, '↑'),
-    maak('button', { class: 'klein', title: T('Remove', 'Weghalen'), 'aria-label': T(`Remove ${i.titel}`, `Haal ${i.titel} weg`), onclick: () => { avond.rij = avond.rij.filter(x => x !== i); verwerk(); } }, '×'))));
-  if (!wacht.length) $('#rij').replaceChildren(maak('li', { class: 'leeg' }, T('Nobody in the queue yet.', 'Nog niemand in de rij.')));
+    maak('button', { class: 'klein icoon omhoog', title: T('Move up', 'Omhoog'), 'aria-label': T(`Move ${i.titel} up`, `Zet ${i.titel} hoger`), onclick: () => schuif(i) }),
+    maak('button', { class: 'klein icoon weg', title: T('Remove', 'Weghalen'), 'aria-label': T(`Remove ${i.titel}`, `Haal ${i.titel} weg`), onclick: () => { avond.rij = avond.rij.filter(x => x !== i); verwerk(); } }))));
+  if (!wacht.length) $('#rij').replaceChildren(maak('li', { class: 'leeg' }, n ? T('Nobody else in the queue yet. Pick a song on the left or scan the code below.', 'Verder nog niemand in de rij. Kies links een nummer of scan de code hieronder.') : T('The queue is empty. Songs you pick show up here.', 'De rij is leeg. Gekozen nummers komen hier te staan.')));
   tekenToon();
 }
 // Wie een nummer op het scherm toevoegt, kan er meteen een naam bij typen.
@@ -485,7 +486,7 @@ if (window.qrcode) {
   $('#t-qr').append($('#qr svg').cloneNode(true), maak('b', {}, T('Scan to sing', 'Scan en zing mee')));
 } else $('#qr').textContent = T('Phone page', 'Telefoonpagina');
 lijn = new Lijn(avond.kamer, avond.sleutel, { luisterNaar: 'vraag', opBericht: vanTelefoon, opStatus: ok => { $('#lijnstatus').textContent = ok ? '' : T('No connection, trying again…', 'Geen verbinding, opnieuw proberen…'); } });
-decor.voeg($('#kast'), 'kolom'); decor.voeg($('#zij'), 'kolom'); decor.voeg($('#balk'), 'plat'); decor.voeg($('#tussen'), 'groot');
+decor.voeg($('#tussen'), 'groot');
 kiesSkin(bewaar.lees('look', 'deck')); decor.loop();
 new ResizeObserver(() => { if (!stem.aan) stem.teken(); }).observe($('#stem'));
 new ResizeObserver(plaatsZijden).observe(document.body); new ResizeObserver(plaatsGrepen).observe($('main')); plaatsZijden(); document.fonts?.ready.then(() => { if (!stem.aan) stem.teken(); });
